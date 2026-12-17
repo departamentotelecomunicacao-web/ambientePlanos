@@ -254,7 +254,7 @@ const OPERATORS_DEFAULT = [
    link: '#ofertas', '#planos', '#operadoras', 'whatsapp' ou uma URL
    ═══════════════════════════════════════════════════════ */
 const BANNERS_DEFAULT = [
-  { img:'img/banners/banner-todas-operadoras-largo.webp', imgMobile:'img/banners/banner-todas-operadoras.webp', fit:'full', theme:'azul',
+  { img:'img/banners/banner-todas-operadoras-faixa.webp', imgMobile:'img/banners/banner-todas-operadoras.webp', fit:'full', theme:'azul',
     alt:'Todas as telecomunicações em um só lugar: Claro, NIO, TIM, Vivo e Algar.',
     tag:'', highlight:'', title:'', sub:'', cta:'', link:'#operadoras', showCta:false }
 ];

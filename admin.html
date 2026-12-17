@@ -331,6 +331,25 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .wh-list a:hover{background:#E0F1FB;}
 .wh-list .off{padding:8px 10px;border-radius:9px;background:#F1F5F9;color:var(--muted);font-weight:600;}
 
+/* prévia do plano (mesmo visual do site) */
+.pl-card{border:1.5px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden;background:#fff;}
+.pl-card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--op);}
+.pl-card.feat{border-color:var(--yellow);box-shadow:0 0 0 2px #FFF0B8;}
+.pl-card .rib{position:absolute;right:12px;top:12px;font-size:.62rem;font-weight:800;background:var(--yellow);color:var(--ink);border-radius:5px;padding:3px 7px;}
+.pl-card .chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;color:var(--op);background:var(--op-soft);border-radius:50px;padding:3px 10px;}
+.pl-card .chip::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--op);}
+.pl-card .cat{font-size:.68rem;color:var(--soft);margin-left:6px;}
+.pl-card .gb{font-family:'Sora',sans-serif;font-weight:800;font-size:2.1rem;letter-spacing:-1px;margin:10px 0 2px;color:var(--ink);}
+.pl-card .nm{font-weight:700;font-size:.92rem;margin-bottom:8px;}
+.pl-card .hl{font-size:.8rem;font-weight:700;color:#0F7A3B;margin-bottom:6px;}
+.pl-card ul{list-style:none;font-size:.78rem;color:var(--soft);display:flex;flex-direction:column;gap:3px;margin-bottom:12px;}
+.pl-card ul li::before{content:'• ';color:var(--op);}
+.pl-card .pr{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed var(--border);padding-top:10px;}
+.pl-card .pr b{font-family:'Sora',sans-serif;font-size:1.5rem;}
+.pl-card .pr small{font-size:.7rem;color:var(--soft);text-align:right;}
+.pl-card .bt{display:block;text-align:center;margin-top:12px;border-radius:10px;padding:10px;font-weight:800;font-size:.84rem;background:var(--op);color:#fff;}
+.pl-card.feat .bt{background:var(--yellow);color:var(--ink);}
+.plan-row .plan-row-info{cursor:pointer;}
 /* categorias */
 .cat-row{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
 .cat-row input{flex:1;}
@@ -367,7 +386,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   .topbar-logo{height:30px;}
 }
 </style>
-<script src="plans-data.js?v=5"></script>
+<script src="plans-data.js?v=6"></script>
 </head>
 <body>
 
@@ -458,64 +477,16 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
     </div>
     <div class="where"><span class="wi">📍</span><div>Aparecem em <a href="index.html#ofertas" target="_blank">Página inicial › Ofertas imperdíveis</a> (categoria 🔥 ou marcados como destaque), em <a href="movel.html" target="_blank">Telefonia móvel</a> (lista de planos, filtros e recomendador) e em <a href="internet.html" target="_blank">Internet e Fibra</a> (categorias Banda larga e Combo).</div></div>
     <div class="stats-row" id="statsRow"></div>
-    <div class="section-title">Planos cadastrados</div>
-    <div class="plan-list" id="planList"></div>
-
-    <div class="section-title" id="formTitle">➕ Adicionar novo plano</div>
-    <div class="card" id="planForm">
-      <div class="form-grid">
-        <div class="f-group">
-          <label class="f-label" for="fOp">Operadora <span>*</span></label>
-          <select id="fOp" onchange="onOpChange()"></select>
-          <input type="text" id="fOpNew" placeholder="Nome da nova operadora (ex: TIM)" style="display:none;margin-top:6px;"/>
-          <span class="hint" id="fOpHint" style="display:none;">A operadora também será criada na aba “Operadoras e serviços”.</span>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="fCat">Categoria <span>*</span></label>
-          <select id="fCat" onchange="catHint()">
-            <option value="imperdivel">🔥 Oferta Imperdível</option>
-            <option value="movel">📱 Móvel</option>
-            <option value="internet">🌐 Banda Larga</option>
-            <option value="combo">📦 Combo</option>
-            <option value="passaporte">✈️ Passaporte</option>
-          </select>
-          <span class="hint" id="fCatHint"></span>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="fName">Nome do plano <span>*</span></label>
-          <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB – Portabilidade"/>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="fSpeed">Velocidade / GB <span>*</span></label>
-          <input type="text" id="fSpeed" placeholder="Ex: 30GB ou 800MB+30GB"/>
-          <span class="hint">Aparece em destaque no card. Ex.: 30GB, 800MB, 800MB+30GB</span>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="fPrice">Preço mensal (R$) <span>*</span></label>
-          <input type="number" id="fPrice" placeholder="49.99" step="0.01" min="0"/>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="fSub">Subtítulo / descrição curta <span>*</span></label>
-          <input type="text" id="fSub" placeholder="Ex: Melhor custo-benefício para empresas"/>
-        </div>
-        <div class="f-group full">
-          <label class="f-label" for="fFeatures">Benefícios <span>*</span> <span style="color:var(--muted);font-weight:500;">(um por linha)</span></label>
-          <textarea id="fFeatures" placeholder="Ligações ilimitadas&#10;30 GB de internet&#10;WhatsApp ilimitado"></textarea>
-        </div>
-        <div class="f-group full">
-          <label class="f-label" for="fHighlight">Benefício em destaque</label>
-          <input type="text" id="fHighlight" placeholder="Ex: 30 GB total + apps ilimitados"/>
-          <span class="hint">Aparece com ✓ verde logo abaixo do nome do plano.</span>
-        </div>
-        <div class="f-group full">
-          <label class="checkbox-row"><input type="checkbox" id="fFeatured"/> ⭐ Marcar como DESTAQUE (borda e botão amarelos, aparece primeiro)</label>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-ghost" onclick="clearForm()">Limpar / cancelar</button>
-        <button class="btn btn-primary" id="addPlanBtn" onclick="addPlan()">➕ Adicionar plano</button>
-      </div>
+    <div class="toolbar">
+      <input type="search" id="plSearch" class="grow" placeholder="🔎 Buscar plano pelo nome, franquia ou benefício" oninput="renderList()">
+      <select id="plOp" onchange="renderList()"></select>
+      <select id="plCat" onchange="renderList()">
+        <option value="all">Todas as categorias</option>
+        <option value="imperdivel">🔥 Oferta imperdível</option><option value="movel">📱 Móvel</option><option value="internet">🌐 Banda larga</option><option value="combo">📦 Combo</option><option value="passaporte">✈️ Passaporte</option>
+      </select>
+      <button class="btn btn-primary" onclick="openPlanEditor(-1)">➕ Novo plano</button>
     </div>
+    <div class="plan-list" id="planList"></div>
 
     <div class="danger-zone">
       <p><strong>⚠️ Zona de risco:</strong> restaura a lista de planos padrão original, apagando as alterações de planos salvas.</p>
@@ -651,7 +622,78 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 </div>
 </div>
 
-<div class="drawer-bg" id="drawerBg" onclick="closeProductEditor()"></div>
+<div class="drawer-bg" id="drawerBg" onclick="closeDrawers()"></div>
+<aside class="drawer" id="planDrawer" aria-label="Editar plano">
+  <div class="drawer-head">
+    <h3 id="formTitle">➕ Novo plano</h3>
+    <button class="btn btn-ghost" onclick="closePlanEditor()">Cancelar</button>
+    <button class="btn btn-primary" onclick="addPlan()" id="addPlanBtnTop">✓ Salvar plano</button>
+  </div>
+  <div class="drawer-body">
+    <div id="planFormWrap">
+    <div class="ed-sec" id="planForm">
+      <h4>📝 Dados do plano <small>os campos com * são obrigatórios</small></h4>
+      <div class="form-grid">
+        <div class="f-group">
+          <label class="f-label" for="fOp">Operadora <span>*</span></label>
+          <select id="fOp" onchange="onOpChange()"></select>
+          <input type="text" id="fOpNew" placeholder="Nome da nova operadora (ex: TIM)" style="display:none;margin-top:6px;"/>
+          <span class="hint" id="fOpHint" style="display:none;">A operadora também será criada na aba “Operadoras e serviços”.</span>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fCat">Categoria <span>*</span></label>
+          <select id="fCat" onchange="catHint()">
+            <option value="imperdivel">🔥 Oferta Imperdível</option>
+            <option value="movel">📱 Móvel</option>
+            <option value="internet">🌐 Banda Larga</option>
+            <option value="combo">📦 Combo</option>
+            <option value="passaporte">✈️ Passaporte</option>
+          </select>
+          <span class="hint" id="fCatHint"></span>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fName">Nome do plano <span>*</span></label>
+          <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB – Portabilidade"/>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fSpeed">Velocidade / GB <span>*</span></label>
+          <input type="text" id="fSpeed" placeholder="Ex: 30GB ou 800MB+30GB"/>
+          <span class="hint">Aparece em destaque no card. Ex.: 30GB, 800MB, 800MB+30GB</span>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fPrice">Preço mensal (R$) <span>*</span></label>
+          <input type="number" id="fPrice" placeholder="49.99" step="0.01" min="0"/>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fSub">Subtítulo / descrição curta <span>*</span></label>
+          <input type="text" id="fSub" placeholder="Ex: Melhor custo-benefício para empresas"/>
+        </div>
+        <div class="f-group full">
+          <label class="f-label" for="fFeatures">Benefícios <span>*</span> <span style="color:var(--muted);font-weight:500;">(um por linha)</span></label>
+          <textarea id="fFeatures" placeholder="Ligações ilimitadas&#10;30 GB de internet&#10;WhatsApp ilimitado"></textarea>
+        </div>
+        <div class="f-group full">
+          <label class="f-label" for="fHighlight">Benefício em destaque</label>
+          <input type="text" id="fHighlight" placeholder="Ex: 30 GB total + apps ilimitados"/>
+          <span class="hint">Aparece com ✓ verde logo abaixo do nome do plano.</span>
+        </div>
+        <div class="f-group full">
+          <label class="checkbox-row"><input type="checkbox" id="fFeatured"/> ⭐ Marcar como DESTAQUE (borda e botão amarelos, aparece primeiro)</label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closePlanEditor()">Cancelar</button>
+        <button class="btn btn-primary" id="addPlanBtn" onclick="addPlan()">➕ Adicionar plano</button>
+      </div>
+    </div>
+    </div>
+    <div class="drawer-side">
+      <div class="pv-card"><div class="lbl">Prévia do cartão no site</div><div id="plPrev"></div></div>
+      <div class="pv-card"><div class="lbl">📍 Onde aparece</div><div class="wh-list" id="plWhere"></div></div>
+    </div>
+  </div>
+</aside>
+
 <aside class="drawer" id="prodDrawer" aria-label="Editar produto">
   <div class="drawer-head">
     <h3 id="edTitle">Produto</h3>
@@ -856,11 +898,18 @@ function renderAll(){ renderList(); renderProducts(); renderCats(); renderBanner
 function renderList() {
   const el = document.getElementById('planList');
   if (!plans.length) { el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:.86rem;">Nenhum plano cadastrado. Adicione abaixo.</div>'; renderStats(); return; }
-  el.innerHTML = plans.map((p, i) => `
+  const q=(document.getElementById('plSearch').value||'').toLowerCase().trim();
+  const fo=document.getElementById('plOp'), curOp=fo.value||'all';
+  fo.innerHTML='<option value="all">Todas as operadoras</option>'+knownOps().map(o=>`<option value="${o}">${esc(getOpLabel(o))} (${plans.filter(p=>opSlug(p.op)===o).length})</option>`).join('');
+  fo.value=[...fo.options].some(o=>o.value===curOp)?curOp:'all';
+  const fc=document.getElementById('plCat').value||'all';
+  const vis=plans.map((p,i)=>({p,i})).filter(({p})=>(fo.value==='all'||opSlug(p.op)===fo.value)&&(fc==='all'||p.cat===fc)&&(!q||[p.name,p.speed,p.sub,p.highlight,...(p.features||[])].join(' ').toLowerCase().includes(q)));
+  if(!vis.length){ el.innerHTML='<div class="empty">Nenhum plano com esse filtro.</div>'; renderStats(); return; }
+  el.innerHTML = vis.map(({p, i}) => `
     <div class="plan-row${i===editingIndex?' editing':''}">
       ${p.featured ? '<div class="featured-dot" title="Destaque"></div>' : '<div style="width:8px"></div>'}
       <div class="op-badge" style="background:${opSoft(p.op)};color:${opColor(p.op)};border:1px solid ${opSoft(p.op,.25)}">${esc((p.opLabel||getOpLabel(p.op)).toUpperCase())}</div>
-      <div class="plan-row-info">
+      <div class="plan-row-info" onclick="openPlanEditor(${i})" title="Clique para editar">
         <div class="plan-row-name">${esc(p.name)}</div>
         <div class="plan-row-meta"><span class="meta-badge ${esc(p.cat)}">${catLabels[p.cat]||esc(p.cat)}</span><span>${esc(p.speed)}</span><span>${esc(p.sub)}</span></div>
       </div>
@@ -868,7 +917,8 @@ function renderList() {
       <div class="row-actions">
         <button class="btn btn-ghost btn-icon" onclick="movePlan(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
         <button class="btn btn-ghost btn-icon" onclick="movePlan(${i},1)" title="Descer" ${i===plans.length-1?'disabled':''}>↓</button>
-        <button class="btn btn-ghost btn-icon" onclick="editPlan(${i})" title="Editar">✏️</button>
+        <button class="btn btn-ghost btn-icon" onclick="openPlanEditor(${i})" title="Editar">✏️</button>
+        <button class="btn btn-ghost btn-icon" onclick="dupPlan(${i})" title="Duplicar">⧉</button>
         <button class="btn btn-danger btn-icon" onclick="deletePlan(${i})" title="Excluir">🗑</button>
       </div>
     </div>`).join('');
@@ -922,7 +972,7 @@ function addPlan() {
     plans.push({ _id: nextId++, ...data });
     notify(`Plano "${name}" adicionado. Clique em 💾 Salvar e publicar.`, 'ok');
   }
-  clearForm(); renderList(); markDirty();
+  clearForm(); renderList(); markDirty(); closePlanEditor(true);
 }
 function deletePlan(i) {
   if (!confirm(`Excluir o plano "${plans[i].name}"?`)) return;
@@ -946,10 +996,9 @@ function editPlan(i) {
   document.getElementById('fHighlight').value = p.highlight || '';
   document.getElementById('fFeatured').checked = !!p.featured;
   editingIndex = i;
-  document.getElementById('addPlanBtn').textContent = '💾 Atualizar plano';
-  document.getElementById('formTitle').textContent = '✏️ Editando plano';
-  renderList();
-  document.getElementById('planForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('addPlanBtn').textContent = '💾 Atualizar plano'; document.getElementById('addPlanBtnTop').textContent='✓ Salvar alterações';
+  document.getElementById('formTitle').textContent = '✏️ Editando: '+p.name;
+  renderList(); planPrev();
 }
 const CAT_WHERE={
   imperdivel:'Aparece na Página inicial (Ofertas imperdíveis) e no topo de Telefonia móvel.',
@@ -959,6 +1008,52 @@ const CAT_WHERE={
   passaporte:'Aparece em Telefonia móvel (filtro Passaporte / roaming).'
 };
 function catHint(){ const el=document.getElementById('fCatHint'); if(el) el.textContent='📍 '+(CAT_WHERE[document.getElementById('fCat').value]||''); }
+function openPlanEditor(i){
+  if(i>=0) editPlan(i); else clearForm();
+  document.getElementById('drawerBg').classList.add('open');
+  document.getElementById('planDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('fName').focus(),260);
+}
+function closePlanEditor(saved){
+  const d=document.getElementById('planDrawer'); if(!d.classList.contains('open')) return;
+  d.classList.remove('open'); document.getElementById('drawerBg').classList.remove('open'); document.body.style.overflow='';
+  if(!saved) clearForm();
+}
+function closeDrawers(){ if(edIdx>=0) closeProductEditor(); else closePlanEditor(); }
+function dupPlan(i){
+  const c={ ...clone(plans[i]), _id:nextId++, name:plans[i].name+' (cópia)', featured:false };
+  plans.splice(i+1,0,c); markDirty(); renderList(); openPlanEditor(i+1);
+}
+function planFromForm(){
+  const v=id=>document.getElementById(id).value;
+  const opRaw=v('fOp'), op=opRaw==='__new__'?opSlug(v('fOpNew')):opSlug(opRaw);
+  const feats=v('fFeatures').split('\n').map(l=>l.trim()).filter(Boolean);
+  return { op, opLabel:opRaw==='__new__'?(v('fOpNew')||'Nova operadora'):getOpLabel(op), cat:v('fCat'), name:v('fName').trim(), speed:v('fSpeed').trim(), priceNum:parseFloat(String(v('fPrice')).replace(',','.'))||0, sub:v('fSub').trim(), features:feats, highlight:v('fHighlight').trim()||feats[0]||'', featured:document.getElementById('fFeatured').checked };
+}
+function planPrev(){
+  const el=document.getElementById('plPrev'); if(!el) return;
+  const p=planFromForm(), c=opColor(p.op||'x');
+  const feats=p.features.filter(f=>f!==p.highlight).slice(0,3);
+  el.innerHTML=`<div class="pl-card${p.featured?' feat':''}" style="--op:${c};--op-soft:${opSoft(p.op||'x')}">
+    ${p.featured?'<span class="rib">★ Recomendado</span>':''}
+    <span class="chip">${esc(p.opLabel||'Operadora')}</span><span class="cat">${catLabels[p.cat]||''}</span>
+    <div class="gb">${esc(p.speed||'—')}</div>
+    <div class="nm">${esc(p.name||'Nome do plano')}</div>
+    ${p.highlight?`<div class="hl">✓ ${esc(p.highlight)}</div>`:''}
+    <ul>${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    <div class="pr"><b>${p.priceNum?fmtBRL(p.priceNum):'R$ —'}</b><small>por linha/mês</small></div>
+    <span class="bt">Eu quero →</span>
+  </div>`;
+  const w=[], live=p.cat==='imperdivel'||p.featured;
+  if(live) w.push('<a href="index.html#ofertas" target="_blank">Página inicial › Ofertas imperdíveis <span>↗</span></a>');
+  if(p.cat!=='internet') w.push(`<a href="movel.html?op=${encodeURIComponent(p.op)}#ofertas" target="_blank">Telefonia móvel › ${esc(p.opLabel||'')} <span>↗</span></a>`);
+  if(p.cat==='internet'||p.cat==='combo') w.push('<a href="internet.html" target="_blank">Internet e Fibra <span>↗</span></a>');
+  w.push('<div class="hint" style="margin-top:4px">'+esc(CAT_WHERE[p.cat]||'')+' Os links abrem o site publicado: salve e publique antes para ver a versão nova.</div>');
+  document.getElementById('plWhere').innerHTML=w.join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{ const f=document.getElementById('planFormWrap'); if(f){ f.addEventListener('input',planPrev); f.addEventListener('change',planPrev); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('planDrawer').classList.contains('open')) closePlanEditor(); });
 function clearForm() {
   ['fName','fSpeed','fPrice','fSub','fFeatures','fHighlight'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('fFeatured').checked = false;
@@ -968,9 +1063,9 @@ function clearForm() {
   document.getElementById('fCat').value = 'imperdivel';
   catHint();
   editingIndex = -1;
-  document.getElementById('addPlanBtn').textContent = '➕ Adicionar plano';
-  document.getElementById('formTitle').textContent = '➕ Adicionar novo plano';
-  renderList();
+  document.getElementById('addPlanBtn').textContent = '➕ Adicionar plano'; document.getElementById('addPlanBtnTop').textContent='✓ Adicionar plano';
+  document.getElementById('formTitle').textContent = '➕ Novo plano';
+  renderList(); planPrev();
 }
 
 /* ═══════════════════════ IMAGENS (upload com compressão) ═══════════════════════ */
