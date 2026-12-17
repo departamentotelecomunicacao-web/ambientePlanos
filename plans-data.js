@@ -254,18 +254,9 @@ const OPERATORS_DEFAULT = [
    link: '#ofertas', '#planos', '#operadoras', 'whatsapp' ou uma URL
    ═══════════════════════════════════════════════════════ */
 const BANNERS_DEFAULT = [
-  { img:'', imgMobile:'', fit:'center', theme:'azul',
-    tag:'Oferta especial', highlight:'10GB', title:'com até 30% OFF',
-    sub:'Planos móveis empresariais com portabilidade e bônus de internet.',
-    cta:'Contrate', link:'#ofertas' },
-  { img:'', imgMobile:'', fit:'center', theme:'escuro',
-    tag:'Fatura Expert', highlight:'-30%', title:'na sua conta de telefonia',
-    sub:'Auditamos suas faturas e encontramos cobranças indevidas. Você só paga sobre a economia.',
-    cta:'Fale com um especialista', link:'whatsapp' },
-  { img:'', imgMobile:'', fit:'center', theme:'amarelo',
-    tag:'Conectividade', highlight:'Link', title:'dedicado e banda larga',
-    sub:'Internet corporativa com SLA para manter sua empresa sempre online.',
-    cta:'Ver operadoras', link:'#operadoras' }
+  { img:'img/banners/banner-todas-operadoras.webp', imgMobile:'', fit:'full', theme:'azul',
+    alt:'Todas as telecomunicações em um só lugar: Claro, NIO, TIM, Vivo e Algar.',
+    tag:'', highlight:'', title:'', sub:'', cta:'', link:'#operadoras', showCta:false }
 ];
 
 /* ═══════════════════════════════════════════════════════

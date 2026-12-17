@@ -150,7 +150,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .s-img.contain img{object-fit:contain;}
 .fit-left img{object-position:left center;} .fit-right img{object-position:right center;}
 .fit-top img{object-position:center top;} .fit-bottom img{object-position:center bottom;}
-.s-img.fit-contain img{object-fit:contain;}
+.s-img.fit-contain img,.s-img.fit-full img{object-fit:contain;}
 .s-cta{position:absolute;left:5%;bottom:13%;}
 .mob .s-cta{left:50%;transform:translateX(-50%);}
 .s-art{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:0 6%;color:#fff;overflow:hidden;font-family:'Outfit',sans-serif;}
@@ -242,7 +242,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   .topbar-logo{height:30px;}
 }
 </style>
-<script src="plans-data.js"></script>
+<script src="plans-data.js?v=4"></script>
 </head>
 <body>
 
@@ -792,7 +792,7 @@ function bannerFields(i){
     <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(b.cta)}" placeholder="Ex: Contrate" oninput="bSet(${i},'cta',this.value)"></div>
     <div class="f-group"><label class="f-label">Ao clicar, levar para</label>${linkSel}</div>`;
   if(isImg) return `
-    <div class="f-group full"><label class="f-label">Imagem para computador <span>*</span> <span style="color:var(--muted);font-weight:500">(1600 × 533 px)</span></label>
+    <div class="f-group full"><label class="f-label">Imagem para computador <span>*</span> <span style="color:var(--muted);font-weight:500">(qualquer proporção · ex.: 1920 × 1080 px)</span></label>
       <div class="img-field"><input type="text" value="${esc(imgLabel(b.img))}" placeholder="Cole o link da imagem ou envie um arquivo" onchange="bImgUrl(${i},'img',this.value)">
       <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'img',this.files[0])"></label></div></div>
     <div class="f-group full"><label class="f-label">Imagem para celular <span style="color:var(--muted);font-weight:500">(opcional · 1200 × 900 px)</span></label>
@@ -800,7 +800,7 @@ function bannerFields(i){
       <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'imgMobile',this.files[0])"></label>
       ${b.imgMobile?`<button class="btn btn-danger btn-icon" title="Remover" onclick="bSet(${i},'imgMobile','',true)">✕</button>`:''}</div></div>
     <div class="f-group"><label class="f-label">Enquadramento</label><select onchange="bSet(${i},'fit',this.value,true)">
-      ${[['center','Preencher · centro'],['left','Preencher · esquerda'],['right','Preencher · direita'],['top','Preencher · topo'],['bottom','Preencher · base'],['contain','Mostrar inteira (fundo desfocado)']].map(o=>`<option value="${o[0]}" ${(b.fit||'center')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+      ${[['full','Tela inteira (largura total, sem cortes)'],['center','Preencher · centro'],['left','Preencher · esquerda'],['right','Preencher · direita'],['top','Preencher · topo'],['bottom','Preencher · base'],['contain','Mostrar inteira (fundo desfocado)']].map(o=>`<option value="${o[0]}" ${(b.fit||'center')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
     <div class="f-group"><label class="f-label">Descrição da imagem (acessibilidade)</label><input type="text" value="${esc(b.alt)}" placeholder="Ex: Oferta Vivo 10GB" oninput="bSet(${i},'alt',this.value)"></div>
     ${common}
     <div class="f-group full"><label class="checkbox-row"><input type="checkbox" ${b.showCta?'checked':''} onchange="bSet(${i},'showCta',this.checked,true)"> Mostrar o botão por cima da imagem (desmarque se a arte já tiver um botão)</label></div>`;
@@ -839,7 +839,7 @@ function renderBanners(){
 function refreshPreview(i){ const el=document.getElementById('bPrev'+i); if(el){ el.innerHTML=bannerPreview(i); scalePreviews();} }
 function bSet(i,k,v,rerenderFields){ banners[i][k]=v; markDirty(); if(rerenderFields&&(k==='imgMobile'||k==='img')) renderBanners(); else refreshPreview(i); }
 function bLink(i,v){ const u=document.getElementById('bUrl'+i); if(v==='__url'){ u.style.display='block'; u.focus(); banners[i].link=u.value; } else { u.style.display='none'; banners[i].link=v; } markDirty(); }
-function bImgUrl(i,k,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; banners[i][k]=v; markDirty(); renderBanners(); }
+function bImgUrl(i,k,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; if(k==='img'&&v&&!banners[i].img) banners[i].fit='full'; banners[i][k]=v; markDirty(); renderBanners(); }
 async function bUpload(i,k,file){
   if(!file) return;
   try{
@@ -847,11 +847,7 @@ async function bUpload(i,k,file){
     const r = await compressImage(file, k==='img'?1600:1200, k==='img'?800:900, 70, false);
     banners[i][k]=r.dataUrl; banners[i]._mode='img';
     let extra='';
-    if(k==='img'){
-      const off=Math.abs((r.w/r.h)/3-1);
-      if(off>.15){ banners[i].fit='contain'; extra=' · fora da proporção 3:1, exibida inteira com fundo desfocado'; }
-      else if(banners[i].fit==='contain') banners[i].fit='center';
-    }
+    if(k==='img'){ banners[i].fit='full'; extra=' · exibida em tela inteira'; }
     markDirty(); renderBanners();
     notify(`Imagem otimizada: ${r.w}×${r.h}px · ${r.kb} KB${extra}`, r.kb>90?'err':'ok');
   }catch(e){ notify('❌ '+e.message,'err'); }
@@ -866,7 +862,7 @@ function bMode(i,m){
 function bMove(i,d){ const j=i+d; if(j<0||j>=banners.length) return; [banners[i],banners[j]]=[banners[j],banners[i]]; markDirty(); renderBanners(); }
 function bDelete(i){ if(!confirm('Excluir este banner?')) return; banners.splice(i,1); markDirty(); renderBanners(); }
 function addBanner(){
-  banners.push({ img:'', imgMobile:'', fit:'center', theme:'azul', tag:'Nova oferta', highlight:'20GB', title:'por R$ 39,99', sub:'Descreva a oferta em uma frase curta.', cta:'Eu quero', link:'#ofertas', showCta:false });
+  banners.push({ img:'', imgMobile:'', fit:'full', theme:'azul', tag:'Nova oferta', highlight:'20GB', title:'por R$ 39,99', sub:'Descreva a oferta em uma frase curta.', cta:'Eu quero', link:'#ofertas', showCta:false });
   markDirty(); renderBanners();
   setTimeout(()=>document.getElementById('banner-'+(banners.length-1)).scrollIntoView({behavior:'smooth',block:'start'}),50);
 }

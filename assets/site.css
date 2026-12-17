@@ -953,3 +953,13 @@ body.has-cart .cmp-tray{bottom:96px;}
 .page-tabs a.on{color:var(--fe-blue-ink);border-bottom-color:var(--fe-blue);}
 .page-first{padding-top:44px;}
 .see-all{display:flex;justify-content:center;margin-top:26px;}
+
+/* ═══════════ v3 — banner em tela inteira (largura total, altura da própria arte, sem cortes) ═══════════ */
+.hero-viewport:has(.slide-img.fit-full){height:auto;}
+.hero-viewport:has(.slide-img.fit-full) .hero-track{height:auto;align-items:stretch;}
+.hero-viewport:has(.slide-img.fit-full) .slide{height:auto;}
+.hero-viewport:has(.slide-img.fit-full) .slide-art{min-height:clamp(360px,33vw,470px);}
+.slide-img.fit-full{position:relative;inset:auto;display:block;aspect-ratio:auto;}
+.slide-img.fit-full .bg-blur{display:none;}
+.slide-img.fit-full picture{width:100%;height:auto;aspect-ratio:auto;max-width:none;}
+.slide-img.fit-full img{width:100%;height:auto;object-fit:initial;}
