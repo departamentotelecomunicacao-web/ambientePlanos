@@ -592,8 +592,8 @@ svg{flex-shrink:0;}
 .footer p,.footer li{font-size:.9rem;line-height:1.75;}
 .footer h4{font-family:'Sora',sans-serif;font-size:.92rem;margin-bottom:12px;color:#fff;}
 .footer ul{list-style:none;}
-.footer a,.footer button.fl{text-decoration:none;color:rgba(255,255,255,.72);background:none;border:none;cursor:pointer;font:inherit;padding:0;text-align:left;}
-.footer a:hover,.footer button.fl:hover{color:var(--fe-yellow);}
+.footer a:not(.btn),.footer button.fl{text-decoration:none;color:rgba(255,255,255,.72);background:none;border:none;cursor:pointer;font:inherit;padding:0;text-align:left;}
+.footer a:not(.btn):hover,.footer button.fl:hover{color:var(--fe-yellow);}
 .footer .btn{margin-top:14px;}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:rgba(255,255,255,.55);}
 
@@ -1063,3 +1063,8 @@ body.has-cart .cmp-tray{bottom:96px;}
 .cart-contact input:focus{border-color:var(--fe-blue);box-shadow:0 0 0 4px rgba(0,163,228,.14);}
 .cart-contact .cc-safe{display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--muted);margin-top:12px;}
 .cart-contact .cc-safe::before{content:'🔒';font-size:.8rem;}
+
+/* v6 — botão WhatsApp do rodapé */
+.footer .btn-wa{display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;border-radius:12px;padding:11px 18px;font-family:'Sora',sans-serif;font-weight:700;font-size:.9rem;box-shadow:0 8px 22px rgba(37,211,102,.28);text-decoration:none;}
+.footer .btn-wa:hover{background:#1FBF5B;color:#fff;transform:translateY(-1px);}
+.footer .btn-wa svg{width:18px;height:18px;fill:#fff;}
