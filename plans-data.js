@@ -254,7 +254,7 @@ const OPERATORS_DEFAULT = [
    link: '#ofertas', '#planos', '#operadoras', 'whatsapp' ou uma URL
    ═══════════════════════════════════════════════════════ */
 const BANNERS_DEFAULT = [
-  { img:'img/banners/banner-todas-operadoras.webp', imgMobile:'', fit:'full', theme:'azul',
+  { img:'img/banners/banner-todas-operadoras-largo.webp', imgMobile:'img/banners/banner-todas-operadoras.webp', fit:'full', theme:'azul',
     alt:'Todas as telecomunicações em um só lugar: Claro, NIO, TIM, Vivo e Algar.',
     tag:'', highlight:'', title:'', sub:'', cta:'', link:'#operadoras', showCta:false }
 ];
@@ -266,13 +266,26 @@ const BANNERS_DEFAULT = [
 const CLIENTS_DEFAULT = [];
 
 /* ═══════════════════════════════════════════════════════
-   APARELHOS — vitrine "Celulares e dispositivos"
-   price: preço à vista · installments/installmentValue: parcelamento
-   link: endereço de compra (vazio = abre o WhatsApp com o aparelho)
+   LOJA — categorias e produtos (celulares, caixas de som, acessórios…)
+   Edite pelo painel admin.html › Loja. Campos do produto:
+   cat: categoria (k de SHOPCATS_DEFAULT) · brand: marca · imgs: fotos (a 1ª é a principal)
+   price: preço à vista · oldPrice: preço anterior real (opcional, aparece riscado)
+   installments/installmentValue: parcelamento · desc: descrição · specs: ['Rótulo: valor', ...]
+   op: operadora ligada ao produto ('none' = nenhuma) · featured: destaque · hidden: oculto
+   link: página externa de compra (opcional) · cta: texto do botão
    ═══════════════════════════════════════════════════════ */
+const SHOPCATS_DEFAULT = [
+  { k:'celulares',  label:'Celulares' },
+  { k:'som',        label:'Caixas de som e áudio' },
+  { k:'acessorios', label:'Acessórios' },
+  { k:'tablets',    label:'Tablets e notebooks' },
+  { k:'rede',       label:'Roteadores e internet' }
+];
 const DEVICES_DEFAULT = [
-  { op:'vivo', name:'Samsung Galaxy A57 256GB', badge:'Baixou', img:'', price:2042.10, oldPrice:0, installments:12, installmentValue:189.08, link:'', cta:'Comprar agora' },
-  { op:'vivo', name:'Samsung Galaxy S26 FE 256GB', badge:'Baixou', img:'', price:3662.10, oldPrice:0, installments:15, installmentValue:271.27, link:'', cta:'Comprar agora' }
+  { id:'galaxy-a57', cat:'celulares', brand:'Samsung', op:'vivo', name:'Samsung Galaxy A57 256GB', badge:'Baixou', imgs:[], img:'', price:2042.10, oldPrice:0, installments:12, installmentValue:189.08,
+    desc:'Smartphone para a equipe com bateria de longa duração e 256 GB de armazenamento.', specs:['Armazenamento: 256 GB','Rede: 5G'], link:'', cta:'Ver detalhes', featured:true },
+  { id:'galaxy-s26fe', cat:'celulares', brand:'Samsung', op:'vivo', name:'Samsung Galaxy S26 FE 256GB', badge:'Baixou', imgs:[], img:'', price:3662.10, oldPrice:0, installments:15, installmentValue:271.27,
+    desc:'Linha premium com câmera avançada, ideal para gestores e equipes comerciais.', specs:['Armazenamento: 256 GB','Rede: 5G'], link:'', cta:'Ver detalhes' }
 ];
 
 /* Carrega do localStorage (admin) ou usa os dados padrão */

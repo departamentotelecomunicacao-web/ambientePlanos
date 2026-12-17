@@ -8,7 +8,7 @@ const EJS_SERVICE_ID   ='service_693qijd';
 const EJS_TEMPLATE_ID  ='template_p0r1cyo';
 const EJS_TEMPLATE_LEAD='template_ablvprn';
 (function(){ try{ emailjs.init({ publicKey: EJS_PUBLIC_KEY }); }catch(e){ console.warn('EmailJS indisponível',e); } })();
-function fmtBRL(v){ return 'R$ '+Number(v||0).toFixed(2).replace('.',','); }
+function fmtBRL(v){ return 'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 
 /* ═══════════════════════ ÍCONES ═══════════════════════ */
 const ICONS={
@@ -75,20 +75,40 @@ function svcIcon(name){
 let cart=[];
 let cartContact=null;
 
+const isProd=i=>i&&i.kind==='produto';
 function cartGrand(){ return cart.reduce((s,i)=>s+i.priceNum*i.qty,0); }
-function cartLines(){ return cart.reduce((s,i)=>s+i.qty,0); }
+function cartMonthly(){ return cart.filter(i=>!isProd(i)).reduce((s,i)=>s+i.priceNum*i.qty,0); }
+function cartOnce(){ return cart.filter(isProd).reduce((s,i)=>s+i.priceNum*i.qty,0); }
+function cartLines(){ return cart.filter(i=>!isProd(i)).reduce((s,i)=>s+i.qty,0); }
+function cartUnits(){ return cart.filter(isProd).reduce((s,i)=>s+i.qty,0); }
+function plural(n,a,b){ return n+' '+(n===1?a:b); }
+function cartCountTxt(){
+  const np=cart.filter(i=>!isProd(i)).length, nu=cartUnits(), parts=[];
+  if(np) parts.push(plural(np,'plano','planos')+' · '+plural(cartLines(),'linha','linhas'));
+  if(nu) parts.push(plural(nu,'produto','produtos'));
+  return parts.join(' · ');
+}
+function cartTotalTxt(){
+  const m=cartMonthly(), o=cartOnce(), parts=[];
+  if(m) parts.push(fmtBRL(m)+'/mês');
+  if(o) parts.push(fmtBRL(o)+' à vista');
+  return parts.join(' + ')||fmtBRL(0);
+}
+/* o pedido acompanha o cliente entre as páginas do site (só nesta visita) */
+function saveCart(){ try{ sessionStorage.setItem('fe_cart',JSON.stringify({cart,cartContact})); }catch(e){} }
+function loadCart(){ try{ const d=JSON.parse(sessionStorage.getItem('fe_cart')||'null'); if(d&&Array.isArray(d.cart)){ cart=d.cart; cartContact=d.cartContact||null; } }catch(e){} }
 
 function updateCartBar(){
   const bar=document.getElementById('cartBar');
   const nc=document.getElementById('navCartCount');
+  saveCart();
   nc.textContent=cart.length; nc.classList.toggle('show',cart.length>0);
   document.body.classList.toggle('has-cart',cart.length>0);
   if(!cart.length){ bar.classList.remove('show'); return; }
   bar.classList.add('show');
-  const n=cart.length, l=cartLines();
-  document.getElementById('cartBarCount').textContent=
-    n+' plano'+(n!==1?'s':'')+' · '+l+' linha'+(l!==1?'s':'');
-  document.getElementById('cartBarTotal').textContent=fmtBRL(cartGrand())+'/mês';
+  const n=cart.length;
+  document.getElementById('cartBarCount').textContent=cartCountTxt();
+  document.getElementById('cartBarTotal').textContent=cartTotalTxt();
   document.getElementById('cartBadgeIl').textContent=n;
 }
 
@@ -98,29 +118,44 @@ function renderCartView(){
   const finalBtn=document.getElementById('cartFinalizeBtn');
   const finalSuccess=document.getElementById('cartFinalizeSuccess');
   const clearBtn=document.getElementById('cartClearBtn');
+  const contactBox=document.getElementById('cartContactBox');
   renderUpsell('upsellCart');
   if(!cart.length){
-    list.innerHTML=`<div class="cart-empty"><div class="ei">${ico('cart')}</div><p>Seu pedido ainda está vazio.</p><button class="btn btn-y btn-sm" type="button" onclick="closeCartView();goTo('movel')">Ver planos</button></div>`;
+    list.innerHTML=`<div class="cart-empty"><div class="ei">${ico('cart')}</div><p>Seu pedido ainda está vazio.</p><div class="cta-row" style="justify-content:center;margin-top:10px"><button class="btn btn-y btn-sm" type="button" onclick="closeCartView();goTo('movel')">Ver planos</button><a class="btn btn-line btn-sm" href="loja.html">Ir para a loja</a></div></div>`;
     totalsEl.style.display='none';
     finalBtn.style.display='none';
+    if(contactBox) contactBox.style.display='none';
     finalSuccess.classList.remove('show');
     clearBtn.style.display='none';
     return;
   }
-  list.innerHTML=cart.map((item,i)=>`
-    <div class="cart-item">
+  list.innerHTML=cart.map((item,i)=>{
+    const prod=isProd(item);
+    const meta=prod
+      ? `${item.brand?esc(item.brand)+' · ':''}${plural(item.qty,'unidade','unidades')} · ${fmtBRL(item.priceNum)} cada · à vista`
+      : `${esc(item.opLabel)} · ${plural(item.qty,'linha','linhas')} · ${fmtBRL(item.priceNum)}/unid.`;
+    return `<div class="cart-item${prod?' is-prod':''}">
+      ${prod&&item.img?`<img class="cart-thumb" src="${esc(item.img)}" alt="">`:''}
       <div class="cart-item-info">
         <div class="cart-item-name">${esc(item.name)}</div>
-        <div class="cart-item-meta">${esc(item.opLabel)} · ${item.qty} linha${item.qty>1?'s':''} · ${fmtBRL(item.priceNum)}/unid.</div>
+        <div class="cart-item-meta">${meta}</div>
       </div>
-      <div class="cart-item-total">${fmtBRL(item.priceNum*item.qty)}</div>
+      <div class="cart-item-total">${fmtBRL(item.priceNum*item.qty)}${prod?'':'<small>/mês</small>'}</div>
       <button class="cart-rm" onclick="removeItem(${i})" title="Remover" aria-label="Remover">✕</button>
-    </div>`).join('');
-  const n=cart.length, l=cartLines();
-  document.getElementById('cvPlans').textContent=n+' plano'+(n!==1?'s':'');
-  document.getElementById('cvLines').textContent=l+' linha'+(l!==1?'s':'');
-  document.getElementById('cvGrand').textContent=fmtBRL(cartGrand());
+    </div>`;
+  }).join('');
+  const m=cartMonthly(), o=cartOnce();
+  let rows='';
+  if(m) rows+=`<div class="cart-total-row"><span>Planos (${plural(cartLines(),'linha','linhas')})</span><span>${fmtBRL(m)}/mês</span></div>`;
+  if(o) rows+=`<div class="cart-total-row"><span>Produtos (${plural(cartUnits(),'unidade','unidades')})</span><span>${fmtBRL(o)} à vista</span></div>`;
+  rows+=`<div class="cart-total-row grand"><span>${m&&o?'Total do pedido':m?'Total estimado / mês':'Total à vista'}</span><span class="cv">${cartTotalTxt()}</span></div>`;
+  totalsEl.innerHTML=rows;
   totalsEl.style.display='block';
+  if(contactBox){
+    contactBox.style.display='block';
+    const c=cartContact||{};
+    [['cNome','nome'],['cTel','tel'],['cEmail','email'],['cCpf','cpf']].forEach(([id,k])=>{ const el=document.getElementById(id); if(el&&!el.value) el.value=c[k]||''; });
+  }
   finalBtn.style.display='flex';
   finalSuccess.classList.remove('show');
   clearBtn.style.display='block';
@@ -160,6 +195,7 @@ function openCartView(){
 }
 function closeCartView(){
   if(!document.getElementById('cartOverlay').classList.contains('open')) return;
+  if(window._cartSent){ window._cartSent=false; cart=[]; updateCartBar(); }
   document.getElementById('cartOverlay').classList.remove('open');
   unlockBody();
 }
@@ -202,6 +238,17 @@ async function finalizeCart(){
   const btn=document.getElementById('cartFinalizeBtn');
   btn.disabled=true;
   btn.textContent='Enviando...';
+  /* dados de contato: vêm do formulário do plano ou do bloco "Seus dados" do pedido */
+  const val=id=>{ const el=document.getElementById(id); return el?el.value.trim():''; };
+  const box=document.getElementById('cartContactBox');
+  if(box){
+    const nome=val('cNome'), tel=val('cTel');
+    const err=document.getElementById('cartErr');
+    if(!nome||!tel){ err.classList.add('show'); btn.disabled=false; btn.textContent='Finalizar pedido'; document.getElementById('cNome').focus(); return; }
+    err.classList.remove('show');
+    cartContact={nome,tel,email:val('cEmail'),cpf:val('cCpf')};
+    saveCart();
+  }
   const c=cartContact||{};
   const grand=cartGrand();
 
@@ -216,6 +263,8 @@ async function finalizeCart(){
     /* lead interno chegou — sucesso (proposta ao cliente é bônus) */
     btn.style.display='none';
     document.getElementById('cartFinalizeSuccess').classList.add('show');
+    const sentItems=cart.slice(); cart=[]; updateCartBar(); cart=sentItems; /* mantém a lista visível até fechar */
+    window._cartSent=true;
     if(!allOk){
       const successBox=document.getElementById('cartFinalizeSuccess');
       const warn=document.createElement('p');
@@ -238,9 +287,9 @@ async function sendConsolidatedProposal(c, grand){
   return await emailWithTimeout(EJS_SERVICE_ID, EJS_TEMPLATE_ID, {
     to_email: c.email,
     to_name: c.nome||'Cliente',
-    plano: cart.length===1?cart[0].name:`${cart.length} planos solicitados`,
-    qty: String(cartLines()),
-    total: fmtBRL(grand),
+    plano: cart.length===1?cart[0].name:`${cart.length} itens solicitados`,
+    qty: String(cart.reduce((s,i)=>s+i.qty,0)),
+    total: cartTotalTxt(),
     proposal_html: buildConsolidatedProposalHTML(c, grand)
   });
 }
@@ -275,21 +324,27 @@ function buildConsolidatedProposalHTML(c, grand){
   const rowsHtml=cart.map(item=>{
     const sub=fmtBRL(item.priceNum*item.qty);
     const unit=fmtBRL(item.priceNum);
-    return `<tr><td><div class="product-name">${item.name}</div><div class="product-sub">por linha contratada</div><div class="badge-mensal">Mensal</div></td><td class="center">${item.qty}</td><td class="center">${unit}</td><td class="right"><strong>${sub}</strong></td></tr>`;
+    const prod=isProd(item);
+    return `<tr><td><div class="product-name">${esc(item.name)}</div><div class="product-sub">${prod?(item.brand?esc(item.brand)+' · ':'')+'produto':'por linha contratada'}</div><div class="badge-mensal">${prod?'À vista':'Mensal'}</div></td><td class="center">${item.qty}</td><td class="center">${unit}</td><td class="right"><strong>${sub}</strong></td></tr>`;
   }).join('');
-  const grandStr=grand.toFixed(2).replace('.',',');
-  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Inter,Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;}.wrapper{max-width:680px;margin:0 auto;background:#fff;}.top-border{height:5px;background:linear-gradient(90deg,#00AEEF,#0078C8);}.header{padding:32px 36px 24px;border-bottom:1px solid #eaeef5;text-align:center;}.logo-wrap{margin-bottom:18px;}.logo-img{display:block;height:auto;width:220px;max-width:100%;border-radius:18px;margin:0 auto;}.header-info{font-size:12px;color:#5a6b8a;line-height:1.85;text-align:center;}.header-info strong{color:#1a1a2e;font-weight:800;font-size:13.5px;display:block;margin-bottom:4px;}.header-info .info-sep{color:#c5cee0;margin:0 6px;}.body{padding:32px 36px 28px;}.proposal-title{font-size:26px;font-weight:900;color:#1a1a2e;margin-bottom:14px;}.ac-line{font-size:13px;color:#5a6b8a;margin-bottom:4px;}.ac-line strong{color:#1a1a2e;}.intro-line{font-size:13px;color:#5a6b8a;margin-bottom:26px;}.section-label{font-size:10px;font-weight:700;color:#00AEEF;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:7px;}.desc-box{background:#f8faff;border-left:3px solid #00AEEF;border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:28px;}.desc-box p{font-size:12.5px;color:#5a6b8a;line-height:1.7;}table{width:100%;border-collapse:collapse;}.table-head tr{background:#f4f7fb;}.table-head th{font-size:10px;font-weight:700;text-transform:uppercase;color:#8a9ab5;padding:11px 14px;text-align:left;border-bottom:2px solid #e2e8f4;}.table-head th.right{text-align:right;}.table-head th.center{text-align:center;}.table-body td{padding:16px 14px;font-size:13px;color:#3a4a6a;border-bottom:1px solid #f0f4fb;vertical-align:top;}.table-body td.center{text-align:center;}.table-body td.right{text-align:right;}.product-name{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:3px;}.product-sub{font-size:11px;color:#8a9ab5;}.badge-mensal{display:inline-block;background:#e6f7ff;color:#00AEEF;font-size:9.5px;font-weight:700;padding:2px 9px;border-radius:50px;margin-top:5px;}.total-row{background:#f4f7fb;}.total-row td{padding:15px 14px;border-top:2px solid #e2e8f4;}.total-label{font-size:14px;font-weight:800;color:#1a1a2e;}.total-amount{font-size:18px;font-weight:900;color:#00AEEF;text-align:right;}.terms-section{margin-top:24px;margin-bottom:24px;}.terms-title{font-size:14px;font-weight:800;color:#1a1a2e;margin-bottom:10px;letter-spacing:.3px;}.terms-box{background:#fafbff;border:1px solid #e8edf8;border-radius:10px;padding:17px 20px;}.terms-box p{font-size:12.5px;color:#5a6b8a;line-height:1.75;margin-bottom:9px;}.terms-box p:last-child{margin-bottom:0;}.terms-box strong{color:#1a1a2e;font-weight:700;}.obs-intro{margin-bottom:10px !important;}.obs-list{list-style:none;padding:0;margin:0;}.obs-list li{font-size:12.5px;color:#5a6b8a;line-height:1.9;padding-left:18px;position:relative;}.obs-list li:before{content:'–';position:absolute;left:0;color:#00AEEF;font-weight:700;}.signature-section{margin-top:20px;padding-top:18px;border-top:1px dashed #dde4f0;}.signature-name{font-size:13px;font-weight:700;color:#1a1a2e;}.signature-role{font-size:11px;color:#8a9ab5;margin-top:2px;}.footer-bar{background:linear-gradient(90deg,#00AEEF,#0078C8);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;}.footer-bar p{color:rgba(255,255,255,.85);font-size:10.5px;}.footer-bar p strong{color:#fff;}.bottom-border{height:3px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}</style></head><body><div class="wrapper"><div class="top-border"></div><div class="header"><div class="logo-wrap"><img src="https://departamentotelecomunicacao-web.github.io/ambientePlanos/logo.png" alt="Fatura Expert" class="logo-img"/></div><div class="header-info"><strong>Fatura Expert</strong>CNPJ: 15.383.280/0001-31<span class="info-sep">·</span>(27) 99672-2220<span class="info-sep">·</span>(27) 4042-2220<br>www.faturaexpert.com.br</div></div><div class="body"><h1 class="proposal-title">Proposta comercial</h1><p class="ac-line"><strong>A/C:</strong> ${c.nome||'—'}${cnpj!=='—'?' &nbsp;|&nbsp; <strong>CNPJ:</strong> '+cnpj:''} &nbsp;|&nbsp; <strong>Data:</strong> ${today}</p><p class="intro-line">Segue abaixo as condições comerciais detalhadas para avaliação:</p><div class="section-label">Sobre</div><div class="desc-box"><p>A <strong>Fatura Expert</strong> é especializada em gestão de contas de telecomunicações para empresas. Selecionamos abaixo as melhores ofertas alinhadas ao perfil do seu negócio.</p></div><table><thead class="table-head"><tr><th>Produto ou Serviço</th><th class="center">Qtd.</th><th class="center">Preço</th><th class="right">Sub-total</th></tr></thead><tbody class="table-body">${rowsHtml}</tbody><tfoot><tr class="total-row"><td colspan="3" class="total-label">Valor total do pedido</td><td class="total-amount">R$&nbsp;${grandStr}</td></tr></tfoot></table><div class="terms-section"><div class="terms-title">Observações</div><div class="terms-box"><p class="obs-intro"><strong>Documentos necessários para a contratação:</strong></p><ul class="obs-list"><li>Contrato social</li><li>Documento dos sócios</li><li>Contratação sujeita a análise de crédito</li></ul></div></div><div class="signature-section"><div class="signature-name">Hely Mendonça</div><div class="signature-role">Consultor Especializado · Fatura Expert</div></div></div><div class="footer-bar"><p>© ${new Date().getFullYear()} <strong>Fatura Expert</strong> · Gestão de Contas Telefônicas</p><p><strong>(27) 4042-2220</strong> · Seg–Sáb 8h–20h</p></div><div class="bottom-border"></div></div></body></html>`;
+  const grandStr=grand.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const mo=cartMonthly(), on=cartOnce();
+  let totalRowsHtml='';
+  if(mo&&on) totalRowsHtml+=`<tr class="total-row"><td colspan="3" class="total-label">Planos · total mensal</td><td class="total-amount">${fmtBRL(mo)}/mês</td></tr><tr class="total-row"><td colspan="3" class="total-label">Produtos · total à vista</td><td class="total-amount">${fmtBRL(on)}</td></tr>`;
+  else totalRowsHtml=`<tr class="total-row"><td colspan="3" class="total-label">Valor total do pedido${on?' (à vista)':' (mensal)'}</td><td class="total-amount">R$&nbsp;${grandStr}</td></tr>`;
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Inter,Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;}.wrapper{max-width:680px;margin:0 auto;background:#fff;}.top-border{height:5px;background:linear-gradient(90deg,#00AEEF,#0078C8);}.header{padding:32px 36px 24px;border-bottom:1px solid #eaeef5;text-align:center;}.logo-wrap{margin-bottom:18px;}.logo-img{display:block;height:auto;width:220px;max-width:100%;border-radius:18px;margin:0 auto;}.header-info{font-size:12px;color:#5a6b8a;line-height:1.85;text-align:center;}.header-info strong{color:#1a1a2e;font-weight:800;font-size:13.5px;display:block;margin-bottom:4px;}.header-info .info-sep{color:#c5cee0;margin:0 6px;}.body{padding:32px 36px 28px;}.proposal-title{font-size:26px;font-weight:900;color:#1a1a2e;margin-bottom:14px;}.ac-line{font-size:13px;color:#5a6b8a;margin-bottom:4px;}.ac-line strong{color:#1a1a2e;}.intro-line{font-size:13px;color:#5a6b8a;margin-bottom:26px;}.section-label{font-size:10px;font-weight:700;color:#00AEEF;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:7px;}.desc-box{background:#f8faff;border-left:3px solid #00AEEF;border-radius:0 8px 8px 0;padding:13px 16px;margin-bottom:28px;}.desc-box p{font-size:12.5px;color:#5a6b8a;line-height:1.7;}table{width:100%;border-collapse:collapse;}.table-head tr{background:#f4f7fb;}.table-head th{font-size:10px;font-weight:700;text-transform:uppercase;color:#8a9ab5;padding:11px 14px;text-align:left;border-bottom:2px solid #e2e8f4;}.table-head th.right{text-align:right;}.table-head th.center{text-align:center;}.table-body td{padding:16px 14px;font-size:13px;color:#3a4a6a;border-bottom:1px solid #f0f4fb;vertical-align:top;}.table-body td.center{text-align:center;}.table-body td.right{text-align:right;}.product-name{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:3px;}.product-sub{font-size:11px;color:#8a9ab5;}.badge-mensal{display:inline-block;background:#e6f7ff;color:#00AEEF;font-size:9.5px;font-weight:700;padding:2px 9px;border-radius:50px;margin-top:5px;}.total-row{background:#f4f7fb;}.total-row td{padding:15px 14px;border-top:2px solid #e2e8f4;}.total-label{font-size:14px;font-weight:800;color:#1a1a2e;}.total-amount{font-size:18px;font-weight:900;color:#00AEEF;text-align:right;}.terms-section{margin-top:24px;margin-bottom:24px;}.terms-title{font-size:14px;font-weight:800;color:#1a1a2e;margin-bottom:10px;letter-spacing:.3px;}.terms-box{background:#fafbff;border:1px solid #e8edf8;border-radius:10px;padding:17px 20px;}.terms-box p{font-size:12.5px;color:#5a6b8a;line-height:1.75;margin-bottom:9px;}.terms-box p:last-child{margin-bottom:0;}.terms-box strong{color:#1a1a2e;font-weight:700;}.obs-intro{margin-bottom:10px !important;}.obs-list{list-style:none;padding:0;margin:0;}.obs-list li{font-size:12.5px;color:#5a6b8a;line-height:1.9;padding-left:18px;position:relative;}.obs-list li:before{content:'–';position:absolute;left:0;color:#00AEEF;font-weight:700;}.signature-section{margin-top:20px;padding-top:18px;border-top:1px dashed #dde4f0;}.signature-name{font-size:13px;font-weight:700;color:#1a1a2e;}.signature-role{font-size:11px;color:#8a9ab5;margin-top:2px;}.footer-bar{background:linear-gradient(90deg,#00AEEF,#0078C8);padding:14px 36px;display:flex;align-items:center;justify-content:space-between;}.footer-bar p{color:rgba(255,255,255,.85);font-size:10.5px;}.footer-bar p strong{color:#fff;}.bottom-border{height:3px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}</style></head><body><div class="wrapper"><div class="top-border"></div><div class="header"><div class="logo-wrap"><img src="https://departamentotelecomunicacao-web.github.io/ambientePlanos/logo.png" alt="Fatura Expert" class="logo-img"/></div><div class="header-info"><strong>Fatura Expert</strong>CNPJ: 15.383.280/0001-31<span class="info-sep">·</span>(27) 99672-2220<span class="info-sep">·</span>(27) 4042-2220<br>www.faturaexpert.com.br</div></div><div class="body"><h1 class="proposal-title">Proposta comercial</h1><p class="ac-line"><strong>A/C:</strong> ${c.nome||'—'}${cnpj!=='—'?' &nbsp;|&nbsp; <strong>CNPJ:</strong> '+cnpj:''} &nbsp;|&nbsp; <strong>Data:</strong> ${today}</p><p class="intro-line">Segue abaixo as condições comerciais detalhadas para avaliação:</p><div class="section-label">Sobre</div><div class="desc-box"><p>A <strong>Fatura Expert</strong> é especializada em gestão de contas de telecomunicações para empresas. Selecionamos abaixo as melhores ofertas alinhadas ao perfil do seu negócio.</p></div><table><thead class="table-head"><tr><th>Produto ou Serviço</th><th class="center">Qtd.</th><th class="center">Preço</th><th class="right">Sub-total</th></tr></thead><tbody class="table-body">${rowsHtml}</tbody><tfoot>${totalRowsHtml}</tfoot></table><div class="terms-section"><div class="terms-title">Observações</div><div class="terms-box"><p class="obs-intro"><strong>Documentos necessários para a contratação:</strong></p><ul class="obs-list"><li>Contrato social</li><li>Documento dos sócios</li><li>Contratação sujeita a análise de crédito</li></ul></div></div><div class="signature-section"><div class="signature-name">Hely Mendonça</div><div class="signature-role">Consultor Especializado · Fatura Expert</div></div></div><div class="footer-bar"><p>© ${new Date().getFullYear()} <strong>Fatura Expert</strong> · Gestão de Contas Telefônicas</p><p><strong>(27) 4042-2220</strong> · Seg–Sáb 8h–20h</p></div><div class="bottom-border"></div></div></body></html>`;
 }
 
 function buildConsolidatedLeadHTML(c, grand){
   const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  const grandStr=grand.toFixed(2).replace('.',',');
+  const grandStr=grand.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   const plansHtml=cart.map((item,i)=>{
     const sub=fmtBRL(item.priceNum*item.qty);
     const unit=fmtBRL(item.priceNum);
-    return `<div class="plan-box"><div class="plan-name">${i+1}. ${item.name}</div><div class="plan-row"><span>Preço por unidade</span><strong>${unit}</strong></div><div class="plan-row"><span>Quantidade</span><strong>${item.qty} linha${item.qty>1?'s':''}</strong></div><div class="plan-row"><span>Sub-total / mês</span><strong style="color:#FF6B1A">${sub}</strong></div></div>`;
+    const prod=isProd(item);
+    return `<div class="plan-box"><div class="plan-name">${i+1}. ${esc(item.name)} <span style="font-size:11px;font-weight:700;color:${prod?'#0E7C66':'#0078C8'}">${prod?'PRODUTO · À VISTA':'PLANO · MENSAL'}</span></div>${prod&&item.brand?`<div class="plan-row"><span>Marca</span><strong>${esc(item.brand)}</strong></div>`:''}${!prod&&item.opLabel?`<div class="plan-row"><span>Operadora</span><strong>${esc(item.opLabel)}</strong></div>`:''}<div class="plan-row"><span>Preço por unidade</span><strong>${unit}</strong></div><div class="plan-row"><span>Quantidade</span><strong>${prod?plural(item.qty,'unidade','unidades'):plural(item.qty,'linha','linhas')}</strong></div><div class="plan-row"><span>Sub-total${prod?'':' / mês'}</span><strong>${sub}</strong></div></div>`;
   }).join('');
-  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Inter,Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;}.wrapper{max-width:620px;margin:0 auto;background:#fff;}.top-border{height:5px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}.header{padding:24px 32px 20px;border-bottom:1px solid #eaeef5;display:flex;align-items:center;justify-content:space-between;gap:16px;}.logo-brand{font-size:22px;font-weight:900;}.logo-brand .fatura{color:#00AEEF;}.logo-brand .expert{color:#1a1a2e;}.logo-tag{font-size:9px;font-weight:600;color:#8a9ab5;text-transform:uppercase;letter-spacing:1.2px;margin-top:3px;}.header-badge{background:linear-gradient(135deg,#FF6B1A,#FF8C45);color:#fff;font-size:11px;font-weight:800;padding:6px 14px;border-radius:50px;white-space:nowrap;}.body{padding:28px 32px 24px;}.alert-title{font-size:20px;font-weight:900;color:#1a1a2e;margin-bottom:4px;}.alert-sub{font-size:12.5px;color:#5a6b8a;margin-bottom:22px;}.section-label{font-size:10px;font-weight:700;color:#FF6B1A;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px;}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}.info-card{background:#f8faff;border:1px solid #e2e8f4;border-radius:10px;padding:12px 14px;}.info-card.full{grid-column:1/-1;}.info-card .label{font-size:10px;font-weight:700;color:#8a9ab5;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}.info-card .value{font-size:13.5px;font-weight:700;color:#1a1a2e;}.info-card .value.blue{color:#2563EB;}.plan-box{background:linear-gradient(135deg,#EEF4FF,#F8FBFF);border:1.5px solid #C7D9FF;border-radius:12px;padding:16px 18px;margin-bottom:12px;}.plan-box .plan-name{font-size:15px;font-weight:800;color:#1a1a2e;margin-bottom:8px;}.plan-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#5a6b8a;padding:5px 0;border-bottom:1px dashed #dde6f5;}.plan-row:last-child{border-bottom:none;padding-bottom:0;}.plan-row strong{color:#1a1a2e;font-weight:700;}.grand-total-box{background:#fff8f5;border:2px solid #FF6B1A;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:4px;}.grand-total-label{font-size:14px;font-weight:800;color:#1a1a2e;}.grand-total-val{font-size:20px;font-weight:900;color:#FF6B1A;}.footer-bar{background:linear-gradient(90deg,#00AEEF,#0078C8);padding:13px 32px;display:flex;align-items:center;justify-content:space-between;}.footer-bar p{color:rgba(255,255,255,.85);font-size:10.5px;}.footer-bar p strong{color:#fff;}.bottom-border{height:3px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}</style></head><body><div class="wrapper"><div class="top-border"></div><div class="header"><div><div class="logo-brand"><span class="fatura">Fatura</span> <span class="expert">expert</span></div><div class="logo-tag">Painel Interno · Novo Lead</div></div><div class="header-badge">🔔 NOVO LEAD</div></div><div class="body"><div class="alert-title">Nova solicitação recebida</div><div class="alert-sub">Recebido em ${today} · Contato imediato recomendado</div><div class="section-label">Dados do cliente</div><div class="info-grid"><div class="info-card full"><div class="label">Razão Social</div><div class="value">${c.nome||'—'}</div></div><div class="info-card"><div class="label">WhatsApp</div><div class="value blue">${c.tel||'—'}</div></div><div class="info-card"><div class="label">E-mail</div><div class="value">${c.email||'—'}</div></div><div class="info-card full"><div class="label">CNPJ</div><div class="value">${c.cpf||'—'}</div></div></div><div class="section-label">Planos solicitados</div>${plansHtml}<div class="grand-total-box"><span class="grand-total-label">Total / mês</span><span class="grand-total-val">R$&nbsp;${grandStr}</span></div></div><div class="footer-bar"><p>© ${new Date().getFullYear()} <strong>Fatura Expert</strong> · Sistema interno</p><p><strong>(27) 4042-2220</strong></p></div><div class="bottom-border"></div></div></body></html>`;
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');*{margin:0;padding:0;box-sizing:border-box;}body{font-family:Inter,Arial,sans-serif;background:#f0f2f5;color:#1a1a2e;}.wrapper{max-width:620px;margin:0 auto;background:#fff;}.top-border{height:5px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}.header{padding:24px 32px 20px;border-bottom:1px solid #eaeef5;display:flex;align-items:center;justify-content:space-between;gap:16px;}.logo-brand{font-size:22px;font-weight:900;}.logo-brand .fatura{color:#00AEEF;}.logo-brand .expert{color:#1a1a2e;}.logo-tag{font-size:9px;font-weight:600;color:#8a9ab5;text-transform:uppercase;letter-spacing:1.2px;margin-top:3px;}.header-badge{background:linear-gradient(135deg,#FF6B1A,#FF8C45);color:#fff;font-size:11px;font-weight:800;padding:6px 14px;border-radius:50px;white-space:nowrap;}.body{padding:28px 32px 24px;}.alert-title{font-size:20px;font-weight:900;color:#1a1a2e;margin-bottom:4px;}.alert-sub{font-size:12.5px;color:#5a6b8a;margin-bottom:22px;}.section-label{font-size:10px;font-weight:700;color:#FF6B1A;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px;}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}.info-card{background:#f8faff;border:1px solid #e2e8f4;border-radius:10px;padding:12px 14px;}.info-card.full{grid-column:1/-1;}.info-card .label{font-size:10px;font-weight:700;color:#8a9ab5;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}.info-card .value{font-size:13.5px;font-weight:700;color:#1a1a2e;}.info-card .value.blue{color:#2563EB;}.plan-box{background:linear-gradient(135deg,#EEF4FF,#F8FBFF);border:1.5px solid #C7D9FF;border-radius:12px;padding:16px 18px;margin-bottom:12px;}.plan-box .plan-name{font-size:15px;font-weight:800;color:#1a1a2e;margin-bottom:8px;}.plan-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#5a6b8a;padding:5px 0;border-bottom:1px dashed #dde6f5;}.plan-row:last-child{border-bottom:none;padding-bottom:0;}.plan-row strong{color:#1a1a2e;font-weight:700;}.grand-total-box{background:#fff8f5;border:2px solid #FF6B1A;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:4px;}.grand-total-label{font-size:14px;font-weight:800;color:#1a1a2e;}.grand-total-val{font-size:20px;font-weight:900;color:#FF6B1A;}.footer-bar{background:linear-gradient(90deg,#00AEEF,#0078C8);padding:13px 32px;display:flex;align-items:center;justify-content:space-between;}.footer-bar p{color:rgba(255,255,255,.85);font-size:10.5px;}.footer-bar p strong{color:#fff;}.bottom-border{height:3px;background:linear-gradient(90deg,#FF6B1A,#FF8C45);}</style></head><body><div class="wrapper"><div class="top-border"></div><div class="header"><div><div class="logo-brand"><span class="fatura">Fatura</span> <span class="expert">expert</span></div><div class="logo-tag">Painel Interno · Novo Lead</div></div><div class="header-badge">🔔 NOVO LEAD</div></div><div class="body"><div class="alert-title">Nova solicitação recebida</div><div class="alert-sub">Recebido em ${today} · Contato imediato recomendado</div><div class="section-label">Dados do cliente</div><div class="info-grid"><div class="info-card full"><div class="label">Razão Social</div><div class="value">${c.nome||'—'}</div></div><div class="info-card"><div class="label">WhatsApp</div><div class="value blue">${c.tel||'—'}</div></div><div class="info-card"><div class="label">E-mail</div><div class="value">${c.email||'—'}</div></div><div class="info-card full"><div class="label">CNPJ</div><div class="value">${c.cpf||'—'}</div></div></div><div class="section-label">Itens solicitados</div>${plansHtml}<div class="grand-total-box"><span class="grand-total-label">Total</span><span class="grand-total-val">${cartTotalTxt()}</span></div></div><div class="footer-bar"><p>© ${new Date().getFullYear()} <strong>Fatura Expert</strong> · Sistema interno</p><p><strong>(27) 4042-2220</strong></p></div><div class="bottom-border"></div></div></body></html>`;
 }
 
 async function sendProposalToClient(d){
@@ -446,7 +501,7 @@ async function submitForm(){
   if(!nome||!tel){ errEl.textContent='Por favor, preencha nome e WhatsApp.'; errEl.classList.add('show'); return; }
   const p=plans[currentIdx];
   cartContact={nome,tel,cpf,email};
-  cart.push({name:p.name,opLabel:p.opLabel||getOpLabel(p.op),qty:currentQty,priceNum:p.priceNum});
+  cart.push({kind:'plano',name:p.name,opLabel:p.opLabel||getOpLabel(p.op),qty:currentQty,priceNum:p.priceNum});
   updateCartBar();
   /* E-mail NÃO é enviado aqui — só ao finalizar o pedido (evita disparos prematuros) */
   document.getElementById('formArea').style.display='none';
@@ -470,7 +525,7 @@ const catLabels={movel:'Pós-pago',internet:'Banda Larga',combo:'Combo',imperdiv
 function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function waHref(msg){ return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`; }
 function norm(s){ return (s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-const PAGE_OF={"inicio": "index.html", "top": "index.html", "operadoras": "index.html#operadoras", "diferencial": "index.html#diferencial", "faq": "index.html#faq", "clientes": "index.html#clientes", "solucao": "index.html#solucao", "movel": "movel.html", "recomendador": "movel.html#recomendador", "ofertas": "movel.html#ofertas", "internet": "internet.html", "pabx": "pabx.html", "solucoes": "solucoes.html", "aparelhos": "solucoes.html#aparelhos", "auditoria": "auditoria.html"};
+const PAGE_OF={"loja": "loja.html", "inicio": "index.html", "top": "index.html", "operadoras": "index.html#operadoras", "diferencial": "index.html#diferencial", "faq": "index.html#faq", "clientes": "index.html#clientes", "solucao": "index.html#solucao", "movel": "movel.html", "recomendador": "movel.html#recomendador", "ofertas": "movel.html#ofertas", "internet": "internet.html", "pabx": "pabx.html", "solucoes": "solucoes.html", "aparelhos": "solucoes.html#aparelhos", "auditoria": "auditoria.html"};
 function goTo(id){
   closeNavMenus(); closeOps();
   const el=document.getElementById(id);
@@ -928,33 +983,39 @@ function renderInternet(){
 /* ═══════════════════════ APARELHOS ═══════════════════════ */
 function fmtMoney(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 const PHONE_PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg>';
+/* produtos (celulares, caixas de som, acessórios…) — admin: aba Loja › Produtos */
+let shopCats=[], shopCat='all', shopQ='', shopSortBy='dest';
+function prodImgs(d){ const l=(Array.isArray(d.imgs)?d.imgs:[]).filter(Boolean); if(!l.length&&d.img) l.push(d.img); return l; }
+function prodVisible(){ return devices.map((d,i)=>({d,i})).filter(x=>x.d&&x.d.name&&!x.d.hidden); }
+function catLabel(k){ const c=shopCats.find(c=>c.k===k); return c?c.label:(k||'Produtos'); }
+function instTxt(d){ return (d.installments>1&&d.installmentValue)?`ou ${d.installments}x de ${fmtMoney(d.installmentValue)}`:''; }
 function deviceCard(d,i){
-  const op=d.op||'vivo';
-  const inst=(d.installments>1&&d.installmentValue)?`ou ${d.installments}x de ${fmtMoney(d.installmentValue)}`:'';
-  return `<article class="device" style="${opVars(op)}">
-    <div class="device-img">${d.img?`<img src="${esc(d.img)}" alt="${esc(d.name)}" loading="lazy">`:`<div class="ph">${PHONE_PH}</div>`}</div>
-    ${d.badge?`<span class="device-badge">${esc(d.badge)}</span>`:''}
-    <h3 class="device-name">${esc(d.name)}</h3>
-    ${d.oldPrice?`<div class="device-old">${fmtMoney(d.oldPrice)}</div>`:''}
-    <div class="device-price"><b>${fmtMoney(d.price)}</b> <span>à vista</span></div>
-    <div class="device-inst">${inst}</div>
-    <button class="btn-buy" type="button" onclick="buyDevice(${i})">${esc(d.cta||'Comprar agora')} ${ico('arrow')}</button>
+  const im=prodImgs(d)[0], op=d.op&&d.op!=='none'?d.op:'';
+  return `<article class="device${d.featured?' is-feat':''}" style="${opVars(op||'faturaexpert')}">
+    <button class="device-img" type="button" onclick="openProduct(${i})" aria-label="Ver detalhes de ${esc(d.name)}">${im?`<img src="${esc(im)}" alt="${esc(d.name)}" loading="lazy">`:`<div class="ph">${PHONE_PH}</div>`}</button>
+    <div class="device-tags">${d.badge?`<span class="device-badge">${esc(d.badge)}</span>`:''}<span class="device-cat">${esc(catLabel(d.cat))}</span></div>
+    ${d.brand?`<div class="device-brand">${esc(d.brand)}</div>`:''}
+    <h3 class="device-name"><button type="button" onclick="openProduct(${i})">${esc(d.name)}</button></h3>
+    ${d.oldPrice&&d.oldPrice>d.price?`<div class="device-old">${fmtMoney(d.oldPrice)}</div>`:''}
+    <div class="device-price"><b>${d.price?fmtMoney(d.price):'Sob consulta'}</b> ${d.price?'<span>à vista</span>':''}</div>
+    <div class="device-inst">${instTxt(d)}</div>
+    <div class="device-actions">
+      <button class="btn-buy" type="button" onclick="openProduct(${i})">${esc(d.cta||'Ver detalhes')} ${ico('arrow')}</button>
+    </div>
   </article>`;
 }
-function buyDevice(i){
-  const d=devices[i]; if(!d) return;
-  const url=(d.link||'').trim()||waHref(`Olá! Tenho interesse no aparelho ${d.name} (${fmtMoney(d.price)} à vista). Pode me passar as condições para empresa?`);
-  window.open(url,'_blank','noopener');
-}
+function buyDevice(i){ openProduct(i); }
 function renderDevices(){
   const sec=document.getElementById('aparelhos'); if(!sec) return;
-  let list=devices.map((d,i)=>({d,i}));
+  let list=prodVisible();
   if(searchQ){
-    const hits=list.filter(x=>matchesSearch({name:x.d.name,badge:x.d.badge,opLabel:getOpLabel(x.d.op||'vivo')},searchQ));
+    const hits=list.filter(x=>matchesSearch({name:x.d.name,badge:x.d.badge,sub:x.d.brand,opLabel:catLabel(x.d.cat)},searchQ));
     if(hits.length) list=hits;
   }
+  const only=sec.getAttribute('data-cat'); if(only){ const l=list.filter(x=>x.d.cat===only); if(l.length) list=l; }
+  list.sort((a,b)=>(b.d.featured?1:0)-(a.d.featured?1:0));
   sec.hidden=!list.length;
-  document.getElementById('devTrack').innerHTML=list.map(x=>deviceCard(x.d,x.i)).join('');
+  document.getElementById('devTrack').innerHTML=list.slice(0,12).map(x=>deviceCard(x.d,x.i)).join('');
   updateDevBtns();
 }
 function updateDevBtns(){
@@ -963,6 +1024,80 @@ function updateDevBtns(){
   document.getElementById('devNext').disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;
 }
 bindCarousel('devTrack','devPrev','devNext','.device',updateDevBtns);
+
+/* página Loja */
+function renderShop(){
+  const grid=document.getElementById('shopGrid'); if(!grid) return;
+  const all=prodVisible();
+  const cats=shopCats.filter(c=>all.some(x=>x.d.cat===c.k));
+  const other=all.some(x=>!shopCats.some(c=>c.k===x.d.cat));
+  document.getElementById('shopCats').innerHTML=`<button class="chip${shopCat==='all'?' active':''}" type="button" onclick="setShopCat('all')">Todos <span class="n">${all.length}</span></button>`
+    +cats.map(c=>`<button class="chip${shopCat===c.k?' active':''}" type="button" onclick="setShopCat('${esc(c.k)}')">${esc(c.label)} <span class="n">${all.filter(x=>x.d.cat===c.k).length}</span></button>`).join('')
+    +(other?`<button class="chip${shopCat==='__outros'?' active':''}" type="button" onclick="setShopCat('__outros')">Outros</button>`:'');
+  let list=all;
+  if(shopCat==='__outros') list=list.filter(x=>!shopCats.some(c=>c.k===x.d.cat));
+  else if(shopCat!=='all') list=list.filter(x=>x.d.cat===shopCat);
+  if(shopQ) list=list.filter(x=>matchesSearch({name:x.d.name,sub:[x.d.brand,x.d.desc,...(x.d.specs||[])].join(' '),badge:x.d.badge,opLabel:catLabel(x.d.cat)},shopQ));
+  const pr=x=>x.d.price||Infinity;
+  if(shopSortBy==='menor') list.sort((a,b)=>pr(a)-pr(b));
+  else if(shopSortBy==='maior') list.sort((a,b)=>(b.d.price||0)-(a.d.price||0));
+  else if(shopSortBy==='az') list.sort((a,b)=>a.d.name.localeCompare(b.d.name,'pt-BR'));
+  else list.sort((a,b)=>(b.d.featured?1:0)-(a.d.featured?1:0));
+  document.getElementById('shopCount').textContent=list.length?plural(list.length,'produto encontrado','produtos encontrados'):'';
+  grid.innerHTML=list.length?list.map(x=>deviceCard(x.d,x.i)).join('')
+    :`<div class="empty-state" style="grid-column:1/-1"><h3>${all.length?'Nenhum produto encontrado':'Novos produtos em breve'}</h3><p>Procura algo específico? <a href="#" onclick="openLead('Aparelhos','Loja');return false;">Peça um orçamento</a> e encontramos para você.</p></div>`;
+}
+function setShopCat(k){ shopCat=k; renderShop(); try{ history.replaceState(null,'',k==='all'?location.pathname:'?cat='+encodeURIComponent(k)); }catch(e){} }
+function setShopQ(v){ shopQ=(v||'').trim(); renderShop(); }
+
+/* janela do produto (galeria + quantidade + adicionar ao pedido) */
+let prodIdx=-1, prodQty=1, prodPhoto=0;
+function openProduct(i){
+  const d=devices[i]; if(!d) return;
+  prodIdx=i; prodQty=1; prodPhoto=0;
+  closeNavMenus(); closeSearch();
+  renderProduct();
+  document.getElementById('pAdded').classList.remove('show');
+  document.getElementById('prodOverlay').classList.add('open');
+  lockBody();
+}
+function renderProduct(){
+  const d=devices[prodIdx]; if(!d) return;
+  const imgs=prodImgs(d);
+  document.getElementById('pMain').innerHTML=imgs.length?`<img src="${esc(imgs[prodPhoto]||imgs[0])}" alt="${esc(d.name)}">`:`<div class="ph">${PHONE_PH}</div>`;
+  document.getElementById('pThumbs').innerHTML=imgs.length>1?imgs.map((u,k)=>`<button type="button" class="${k===prodPhoto?'on':''}" onclick="prodPhoto=${k};renderProduct()" aria-label="Foto ${k+1}"><img src="${esc(u)}" alt=""></button>`).join(''):'';
+  document.getElementById('pCat').textContent=catLabel(d.cat).toUpperCase()+(d.badge?' · '+d.badge.toUpperCase():'');
+  document.getElementById('pName').textContent=d.name;
+  document.getElementById('pBrand').textContent=[d.brand,d.op&&d.op!=='none'?getOpLabel(d.op):''].filter(Boolean).join(' · ');
+  document.getElementById('pPrice').innerHTML=d.price
+    ?`${d.oldPrice&&d.oldPrice>d.price?`<span class="old">${fmtMoney(d.oldPrice)}</span>`:''}<b>${fmtMoney(d.price)}</b> <span>à vista</span>${instTxt(d)?`<small>${instTxt(d)}</small>`:''}`
+    :'<b>Sob consulta</b>';
+  document.getElementById('pDesc').textContent=d.desc||'';
+  const specs=(d.specs||[]).filter(Boolean);
+  document.getElementById('pSpecs').innerHTML=specs.map(sp=>{ const k=sp.indexOf(':'); return k>0?`<li><span>${esc(sp.slice(0,k))}</span><b>${esc(sp.slice(k+1).trim())}</b></li>`:`<li class="one">${ico('check')}<b>${esc(sp)}</b></li>`; }).join('');
+  document.getElementById('pQty').textContent=prodQty;
+  document.getElementById('pTotal').textContent=d.price?fmtMoney(d.price*prodQty):'—';
+  const wa=waHref(`Olá! Tenho interesse em ${d.name}${d.price?` (${fmtMoney(d.price)} à vista)`:''}. Quantidade: ${prodQty}. Pode me passar as condições para empresa?`);
+  document.getElementById('pAlt').innerHTML=`<a class="btn btn-line btn-sm" href="${wa}" target="_blank" rel="noopener">${ico('wa')} Tirar dúvidas no WhatsApp</a>`
+    +((d.link||'').trim()?`<a class="btn btn-line btn-sm" href="${esc(d.link.trim())}" target="_blank" rel="noopener">Ver no site parceiro ${ico('arrow')}</a>`:'');
+  document.getElementById('pAddBtn').textContent=d.price?'Adicionar ao pedido':'Solicitar orçamento';
+}
+function prodChangeQty(n){ prodQty=Math.max(1,Math.min(999,prodQty+n)); renderProduct(); }
+function addProductToCart(){
+  const d=devices[prodIdx]; if(!d) return;
+  if(!d.price){ closeProduct(); openLead('Aparelhos',d.name); return; }
+  const ex=cart.find(it=>isProd(it)&&it.pid===(d.id||d.name));
+  if(ex) ex.qty+=prodQty;
+  else cart.push({kind:'produto',pid:d.id||d.name,name:d.name,brand:d.brand||'',img:prodImgs(d)[0]||'',qty:prodQty,priceNum:Number(d.price)||0});
+  updateCartBar();
+  document.getElementById('pAddedTxt').textContent=`${plural(prodQty,'unidade adicionada','unidades adicionadas')} ao pedido.`;
+  document.getElementById('pAdded').classList.add('show');
+}
+function closeProduct(){
+  const o=document.getElementById('prodOverlay');
+  if(!o||!o.classList.contains('open')) return;
+  o.classList.remove('open'); unlockBody();
+}
 
 /* ═══════════════════════ BUSCA ═══════════════════════ */
 function doSearch(q){
@@ -1054,7 +1189,7 @@ document.addEventListener('click',e=>{
   if(!e.target.closest('.op-tile')) closeOps();
   if(!e.target.closest('#searchBar')&&!e.target.closest('#searchBtn')) closeSearch();
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeOps(); closeNavMenus(); closeSearch(); closeCompare(); closeLead(); closeModal(); closeCartView(); }});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeOps(); closeNavMenus(); closeSearch(); closeCompare(); closeLead(); closeModal(); closeProduct(); closeCartView(); }});
 document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=waHref(a.getAttribute('data-wa')); a.target='_blank'; a.rel='noopener'; });
 window.addEventListener('resize',()=>{ clearTimeout(window._rz); window._rz=setTimeout(()=>{ positionDropdowns(); updateOfferBtns(); updateDevBtns(); },120); });
 window.addEventListener('scroll',()=>{ document.getElementById('top').classList.toggle('scrolled',window.scrollY>40); },{passive:true});
@@ -1075,10 +1210,11 @@ function applySite(rec){
   banners=(rec.banners&&rec.banners.length?rec.banners:BANNERS_DEFAULT);
   clients=Array.isArray(rec.clients)?rec.clients:CLIENTS_DEFAULT;
   devices=Array.isArray(rec.devices)?rec.devices:DEVICES_DEFAULT;
+  shopCats=(Array.isArray(rec.shopCats)&&rec.shopCats.length?rec.shopCats:(typeof SHOPCATS_DEFAULT!=='undefined'?SHOPCATS_DEFAULT:[]));
   compareSet=compareSet.filter(gi=>gi<plans.length);
   if(!presentTypes().some(t=>t.k===offerType)&&offerType!=='all') offerType=presentTypes()[0]?.k||'all';
   if(offerOp!=='all'&&!opHasPlans(offerOp)) offerOp='all';
-  renderBanners(); renderOperators(); renderOffers(); renderReco(); renderInternet(); renderDevices(); renderClients(); renderSearchSugs(); renderCompareTray();
+  renderBanners(); renderOperators(); renderOffers(); renderReco(); renderInternet(); renderDevices(); renderShop(); renderClients(); renderSearchSugs(); renderCompareTray();
 }
 function localSite(){
   try{ const s=localStorage.getItem('fe_site'); if(s) return JSON.parse(s); }catch(e){}
@@ -1096,7 +1232,7 @@ async function initSite(){
     clearTimeout(tid);
     if(!res.ok) return;
     const data=await res.json(); const rec=data.record||{};
-    const cloud={plans:rec.plans||[],operators:rec.operators||null,banners:rec.banners||null,clients:rec.clients||null,devices:rec.devices||null};
+    const cloud={plans:rec.plans||[],operators:rec.operators||null,banners:rec.banners||null,clients:rec.clients||null,devices:rec.devices||null,shopCats:rec.shopCats||null};
     if(!cloud.plans.length) delete cloud.plans;
     try{ localStorage.setItem('fe_site',JSON.stringify(cloud)); }catch(_){}
     if(JSON.stringify(cloud)!==JSON.stringify(shown)) applySite(cloud);
@@ -1108,11 +1244,14 @@ document.getElementById('modalOverlay').addEventListener('click',function(e){ if
 document.getElementById('cartOverlay').addEventListener('click',function(e){ if(e.target===this) closeCartView(); });
 document.getElementById('leadOverlay').addEventListener('click',function(e){ if(e.target===this) closeLead(); });
 document.getElementById('cmpOverlay').addEventListener('click',function(e){ if(e.target===this) closeCompare(); });
+document.getElementById('prodOverlay').addEventListener('click',function(e){ if(e.target===this) closeProduct(); });
+loadCart(); updateCartBar();
 document.getElementById('qtyInput').addEventListener('input',updateTotal);
 (function(){
   const u=new URLSearchParams(location.search);
   if(u.get('op')){ offerOp=opSlug(u.get('op')); offerType='all'; }
   if(u.get('tipo')) offerType=u.get('tipo');
+  if(u.get('cat')) shopCat=u.get('cat');
   if(u.get('q')){ searchQ=u.get('q'); offerType='all'; document.querySelectorAll('.search-form input').forEach(i=>i.value=searchQ); }
   const pg=document.body.getAttribute('data-page');
   document.querySelectorAll('.nav-link[data-page]').forEach(a=>a.classList.toggle('active',a.getAttribute('data-page')===pg));

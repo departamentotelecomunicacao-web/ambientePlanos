@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Anti-cache: garante que iframe no Wix sempre carregue a versão nova -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Loja — celulares, caixas de som e acessórios — Fatura Expert</title>
+<meta name="description" content="Loja Fatura Expert: celulares, caixas de som, acessórios e equipamentos para empresas, com atendimento de um consultor.">
+<meta name="theme-color" content="#00A3E4">
+<link rel="icon" href="img/logo-fatura-expert.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style"
+  href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+  onload="this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap">
+</noscript>
+<link rel="stylesheet" href="assets/site.css?v=6">
+</head>
+<body data-page="loja">
+<script src="assets/layout.js?v=5"></script>
+<script>feHeader()</script>
+
+<main id="inicio">
+<section class="page-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span>›</span><span>Loja</span></nav>
+      <h1>Loja Fatura Expert</h1>
+      <p>Celulares, caixas de som, acessórios e equipamentos para a sua empresa — com um consultor cuidando do pedido.</p>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-y" type="button" onclick="openLead('Aparelhos','Orçamento da loja')">Pedir orçamento</button>
+      <a class="btn btn-ghost-w" href="#" data-wa="Olá! Estou na loja do site e quero ajuda para escolher um produto.">Falar com consultor</a>
+    </div>
+  </div>
+</section>
+<nav class="page-tabs" aria-label="Soluções"><div class="wrap"><a href="movel.html" data-ico="dados">Telefonia móvel</a><a href="internet.html" data-ico="banda">Internet e Fibra</a><a href="pabx.html" data-ico="pabx">PABX Virtual</a><a href="solucoes.html" data-ico="grid">Soluções empresariais</a><a href="loja.html" data-ico="cart" class="on" aria-current="page">Loja</a><a href="auditoria.html" data-ico="chart">Auditoria e redução de custos</a></div></nav>
+
+<!-- ═══════════ LOJA ═══════════ -->
+<section class="section wrap page-first" id="loja">
+  <div class="shop-bar">
+    <div class="chips" id="shopCats"></div>
+    <div class="shop-tools">
+      <label class="shop-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" placeholder="Buscar na loja…" aria-label="Buscar na loja" oninput="setShopQ(this.value)"></label>
+      <select aria-label="Ordenar" onchange="shopSortBy=this.value;renderShop()">
+        <option value="dest">Destaques</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="az">Nome (A–Z)</option>
+      </select>
+    </div>
+  </div>
+  <p class="shop-count" id="shopCount"></p>
+  <div class="shop-grid" id="shopGrid"></div>
+  <div class="shop-trust">
+    <div class="trust-item"><span class="ti" data-ico="users"></span><span><strong>Consultor dedicado</strong><small>Confirma estoque, prazo e pagamento</small></span></div>
+    <div class="trust-item"><span class="ti" data-ico="layers"></span><span><strong>Combine com um plano</strong><small>Aparelho + linha no mesmo pedido</small></span></div>
+    <div class="trust-item"><span class="ti" data-ico="file"></span><span><strong>Proposta por e-mail</strong><small>Tudo por escrito antes de decidir</small></span></div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA FINAL ═══════════ -->
+<section class="wrap">
+  <div class="cta-band rv">
+    <div>
+      <h3>Todas as soluções de telecomunicações para sua empresa, em um só lugar.</h3>
+      <p>Conte o que sua empresa precisa e receba uma proposta comparando as operadoras — sem custo.</p>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-y" type="button" onclick="openLead('Telefonia móvel')">Solicitar proposta</button>
+      <a class="btn btn-ink" href="#" data-wa="Olá! Quero uma proposta personalizada da Fatura Expert." target="_blank" rel="noopener">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>feFooter()</script>
+<script src="plans-data.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="assets/site.js?v=6"></script>
+</body>
+</html>

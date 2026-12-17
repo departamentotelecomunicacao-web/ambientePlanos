@@ -230,6 +230,131 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .loading-text{font-size:.86rem;color:var(--soft);font-weight:600;}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+
+/* ══════════ v2 — navegação por página do site ══════════ */
+.shell{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:22px 20px 80px;align-items:start;}
+.shell .main{max-width:none;margin:0;padding:0;}
+.side{position:sticky;top:84px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;max-height:calc(100vh - 100px);overflow:auto;}
+.side-group{font-size:.66rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:12px 10px 6px;display:flex;align-items:center;gap:6px;}
+.side-group a{margin-left:auto;font-size:.66rem;color:var(--blue);text-transform:none;letter-spacing:0;font-weight:700;}
+.side-group a:hover{text-decoration:underline;}
+.side .tab{width:100%;justify-content:flex-start;text-align:left;padding:9px 10px;border-radius:10px;font-size:.86rem;gap:10px;flex:none;}
+.side .tab .ti{width:28px;height:28px;border-radius:8px;background:#EEF7FC;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.side .tab.active .ti{background:rgba(255,255,255,.2);}
+.side .tab .tl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2;}
+.side .tab .tl small{font-size:.68rem;font-weight:500;opacity:.75;}
+.side .tab .count{margin-left:auto;}
+.where{display:flex;gap:10px;align-items:flex-start;background:#EEF7FC;border:1px solid #CDE8F7;border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:.84rem;line-height:1.5;color:#11466B;}
+.where .wi{font-size:1.1rem;line-height:1.2;}
+.where a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.where b{font-weight:800;}
+.crumb{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+
+/* mapa do site */
+.status-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.status{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:.82rem;font-weight:600;}
+.status .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);}
+.status.ok .dot{background:var(--ok);} .status.warn .dot{background:#F5A300;} .status.bad .dot{background:var(--err);}
+.status button{margin-left:4px;}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.map-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.map-head{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--border);background:#FAFCFE;}
+.map-head .mi{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.map-head h4{font-family:'Sora',sans-serif;font-size:.95rem;flex:1;}
+.map-head h4 small{display:block;font-family:'Outfit',sans-serif;font-weight:500;font-size:.7rem;color:var(--muted);}
+.map-head a{font-size:.74rem;font-weight:700;color:var(--blue);white-space:nowrap;}
+.map-blocks{padding:8px;display:flex;flex-direction:column;gap:4px;}
+.map-block{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:10px;border:1px dashed transparent;}
+.map-block.edit{cursor:pointer;}
+.map-block.edit:hover{background:#F4FAFE;border-color:#BFE3F6;}
+.map-block .bn{flex:1;min-width:0;font-size:.84rem;font-weight:600;}
+.map-block .bn small{display:block;font-size:.7rem;color:var(--muted);font-weight:500;}
+.map-block .bc{font-size:.72rem;font-weight:800;background:#EEF7FC;color:var(--blue);border-radius:50px;padding:2px 9px;}
+.map-block .bgo{font-size:.76rem;font-weight:800;color:var(--blue);}
+.map-block.fixed .bn{color:var(--muted);}
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 22px;}
+.howto div{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;font-size:.82rem;color:var(--soft);line-height:1.45;}
+.howto b{display:block;font-family:'Sora',sans-serif;color:var(--text);font-size:.9rem;margin-bottom:3px;}
+.howto .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.74rem;align-items:center;justify-content:center;margin-bottom:8px;}
+
+/* loja — lista de produtos */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.toolbar input,.toolbar select{width:auto;min-width:180px;}
+.toolbar .grow{flex:1;}
+.prod-list{display:flex;flex-direction:column;gap:8px;}
+.prod-row{background:#fff;border:1px solid var(--border);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:12px;}
+.prod-row:hover{border-color:#BFE3F6;}
+.prod-row.is-hidden{opacity:.6;}
+.prod-row .th{width:54px;height:54px;border-radius:10px;background:#F7FAFD;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:.6rem;color:var(--muted);text-align:center;}
+.prod-row .th img{max-width:100%;max-height:100%;object-fit:contain;}
+.prod-row .inf{flex:1;min-width:0;cursor:pointer;}
+.prod-row .nm{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.prod-row .mt{font-size:.72rem;color:var(--soft);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.pill{display:inline-flex;align-items:center;border-radius:50px;padding:1px 8px;font-size:.66rem;font-weight:700;background:#EEF7FC;color:var(--blue);}
+.pill.y{background:#FFF6D6;color:#8A5A00;} .pill.g{background:#F1F5F9;color:var(--soft);} .pill.r{background:#FFF1F1;color:var(--err);}
+.prod-row .pr{font-family:'Sora',sans-serif;font-weight:800;font-size:.95rem;text-align:right;flex-shrink:0;}
+.prod-row .pr small{display:block;font-size:.62rem;color:var(--soft);font-weight:500;}
+.empty{background:#fff;border:1.5px dashed var(--border);border-radius:14px;padding:26px;text-align:center;color:var(--muted);font-size:.88rem;}
+
+/* editor de produto (gaveta) */
+.drawer-bg{position:fixed;inset:0;background:rgba(15,30,45,.45);z-index:300;display:none;}
+.drawer-bg.open{display:block;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(1040px,100vw);background:var(--bg);z-index:301;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;}
+.drawer.open{transform:none;}
+.drawer-head{background:#fff;border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;gap:10px;}
+.drawer-head h3{font-family:'Sora',sans-serif;font-size:1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.drawer-body{flex:1;overflow:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;}
+.drawer-side{position:sticky;top:0;display:flex;flex-direction:column;gap:12px;}
+.ed-sec{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;}
+.ed-sec h4{font-family:'Sora',sans-serif;font-size:.9rem;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.ed-sec h4 small{font-family:'Outfit',sans-serif;font-weight:500;color:var(--muted);font-size:.74rem;}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;}
+.ph-item{position:relative;border:1.5px solid var(--border);border-radius:12px;background:#F7FAFD;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.ph-item img{max-width:88%;max-height:88%;object-fit:contain;}
+.ph-item.main{border-color:var(--yellow);box-shadow:0 0 0 2px #FFF0B8;}
+.ph-item .tag{position:absolute;left:6px;top:6px;font-size:.6rem;font-weight:800;background:var(--yellow);color:var(--ink);border-radius:5px;padding:2px 6px;}
+.ph-item .acts{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:5px;background:linear-gradient(transparent,rgba(0,0,0,.45));opacity:0;transition:opacity .15s;}
+.ph-item:hover .acts,.ph-item:focus-within .acts{opacity:1;}
+.ph-item .acts button{width:26px;height:26px;border:none;border-radius:7px;background:#fff;cursor:pointer;font-size:.72rem;font-weight:800;}
+.ph-add{border:2px dashed #BFE3F6;border-radius:12px;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--blue);font-weight:700;font-size:.78rem;cursor:pointer;position:relative;text-align:center;padding:8px;background:#F8FCFF;}
+.ph-add:hover,.ph-add.drag{background:#EAF6FD;border-color:var(--cyan);}
+.ph-add input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.ph-add span{font-size:1.4rem;}
+.ph-note{font-size:.72rem;color:var(--muted);margin-top:10px;line-height:1.45;}
+.pv-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;}
+.pv-card .lbl{font-size:.66rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.pv-card .dev-prev{max-width:none;border:1.5px solid var(--border);}
+.dev-prev .ct{align-self:flex-start;font-size:.64rem;font-weight:700;color:var(--blue);background:#EEF7FC;padding:3px 8px;border-radius:5px;margin-bottom:6px;}
+.dev-prev .br{font-size:.7rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.5px;}
+.wh-list{display:flex;flex-direction:column;gap:6px;font-size:.8rem;}
+.wh-list a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;background:#F4FAFE;color:var(--blue);font-weight:700;}
+.wh-list a:hover{background:#E0F1FB;}
+.wh-list .off{padding:8px 10px;border-radius:9px;background:#F1F5F9;color:var(--muted);font-weight:600;}
+
+/* categorias */
+.cat-row{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.cat-row input{flex:1;}
+.cat-row .k{font-size:.72rem;color:var(--muted);min-width:110px;}
+
+/* configurações */
+.cfg-steps{margin:8px 0 4px 18px;font-size:.84rem;color:var(--soft);line-height:1.6;}
+.cfg-steps b{color:var(--text);}
+.cfg-steps code{background:#F1F5F9;border-radius:5px;padding:1px 6px;font-size:.8rem;color:var(--text);}
+
+@media(max-width:1060px){
+  .drawer-body{grid-template-columns:1fr;}
+  .drawer-side{position:static;}
+}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;padding:14px 12px 80px;}
+  .side{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto;padding:6px;}
+  .side-group{display:none;}
+  .side .tab{width:auto;flex:0 0 auto;}
+  .side .tab .tl small{display:none;}
+  .howto{grid-template-columns:1fr;}
+  .prod-row .pr{display:none;}
+}
+
 @media(max-width:820px){
   .item-body{grid-template-columns:1fr;}
   .f-group.half{grid-column:1/-1;}
@@ -242,7 +367,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   .topbar-logo{height:30px;}
 }
 </style>
-<script src="plans-data.js?v=4"></script>
+<script src="plans-data.js?v=5"></script>
 </head>
 <body>
 
@@ -278,30 +403,60 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
     <div class="topbar-title">Painel do site</div>
     <div class="topbar-actions">
       <span class="dirty-pill" id="dirtyPill">Alterações não salvas</span>
-      <a class="btn btn-dark" href="index.html" target="_blank">👁 Ver loja</a>
+      <a class="btn btn-dark" href="index.html" target="_blank">👁 Ver site</a>
       <button class="btn btn-save" id="saveBtn" onclick="saveAndApply()">💾 Salvar e publicar</button>
       <button class="logout-btn" onclick="doLogout()" title="Sair">Sair</button>
     </div>
   </div>
 </header>
 
+<div class="shell">
+<aside class="side" role="tablist" aria-label="Seções do painel">
+  <button class="tab active" data-tab="inicio" onclick="showTab('inicio')"><span class="ti">🗺</span><span class="tl">Mapa do site<small>o que fica onde</small></span></button>
+
+  <div class="side-group">Página inicial <a href="index.html" target="_blank">abrir ↗</a></div>
+  <button class="tab" data-tab="banners" onclick="showTab('banners')"><span class="ti">🖼</span><span class="tl">Banner do topo<small>faixa de imagem</small></span><span class="count" id="cntBanners">0</span></button>
+  <button class="tab" data-tab="operadoras" onclick="showTab('operadoras')"><span class="ti">📡</span><span class="tl">Operadoras<small>blocos e menu</small></span><span class="count" id="cntOps">0</span></button>
+  <button class="tab" data-tab="clientes" onclick="showTab('clientes')"><span class="ti">🤝</span><span class="tl">Clientes<small>faixa de logos</small></span><span class="count" id="cntClients">0</span></button>
+
+  <div class="side-group">Planos <a href="movel.html" target="_blank">abrir ↗</a></div>
+  <button class="tab" data-tab="planos" onclick="showTab('planos')"><span class="ti">📋</span><span class="tl">Planos e ofertas<small>celular, internet, combos</small></span><span class="count" id="cntPlanos">0</span></button>
+
+  <div class="side-group">Loja <a href="loja.html" target="_blank">abrir ↗</a></div>
+  <button class="tab" data-tab="produtos" onclick="showTab('produtos')"><span class="ti">🛍</span><span class="tl">Produtos<small>celulares, som, acessórios</small></span><span class="count" id="cntDevices">0</span></button>
+  <button class="tab" data-tab="categorias" onclick="showTab('categorias')"><span class="ti">🏷</span><span class="tl">Categorias da loja<small>filtros do topo</small></span><span class="count" id="cntCats">0</span></button>
+
+  <div class="side-group">Configurações</div>
+  <button class="tab" data-tab="config" onclick="showTab('config')"><span class="ti">⚙️</span><span class="tl">Fotos e publicação<small>GitHub e nuvem</small></span></button>
+</aside>
 <div class="main">
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="planos" onclick="showTab('planos')">📋 Planos e ofertas <span class="count" id="cntPlanos">0</span></button>
-    <button class="tab" data-tab="aparelhos" onclick="showTab('aparelhos')">📱 Aparelhos <span class="count" id="cntDevices">0</span></button>
-    <button class="tab" data-tab="banners" onclick="showTab('banners')">🖼 Banners <span class="count" id="cntBanners">0</span></button>
-    <button class="tab" data-tab="operadoras" onclick="showTab('operadoras')">📡 Operadoras e serviços <span class="count" id="cntOps">0</span></button>
-    <button class="tab" data-tab="clientes" onclick="showTab('clientes')">🤝 Clientes <span class="count" id="cntClients">0</span></button>
-  </nav>
+
+
+  <!-- ═══════════ MAPA DO SITE ═══════════ -->
+  <section class="pane active" id="pane-inicio">
+    <div class="pane-head"><div>
+      <div class="page-title">O que você quer alterar no site?</div>
+      <div class="page-sub">Cada cartão abaixo é uma página do site, com os blocos na ordem em que aparecem. Clique em um bloco para editá-lo. Os que estão em cinza são textos fixos, alterados pelo desenvolvedor.</div>
+    </div></div>
+    <div class="status-row" id="statusRow"></div>
+    <div class="map-grid" id="siteMap"></div>
+    <div class="howto">
+      <div><span class="n">1</span><b>Edite</b>Escolha a seção à esquerda ou um bloco no mapa. A prévia mostra como fica no site.</div>
+      <div><span class="n">2</span><b>Salve e publique</b>Clique em <strong>💾 Salvar e publicar</strong> no topo. Nada muda no site antes disso.</div>
+      <div><span class="n">3</span><b>Confira</b>O site atualiza em segundos. Fotos novas enviadas ao GitHub levam cerca de 1 minuto para aparecer.</div>
+    </div>
+  </section>
 
   <!-- ═══════════ PLANOS ═══════════ -->
-  <section class="pane active" id="pane-planos">
+  <section class="pane" id="pane-planos">
     <div class="pane-head">
       <div>
+        <div class="crumb">Planos</div>
         <div class="page-title">Planos e ofertas</div>
-        <div class="page-sub">Planos com categoria <strong>🔥 Oferta Imperdível</strong> aparecem primeiro no carrossel “Ofertas imperdíveis”. Os demais aparecem quando o cliente escolhe a operadora (filtro do carrossel ou botão “Ver planos” no bloco da operadora).</div>
+        <div class="page-sub">A ordem da lista é a ordem no site (use ↑ ↓). O preço é sempre <strong>por linha / mês</strong>.</div>
       </div>
     </div>
+    <div class="where"><span class="wi">📍</span><div>Aparecem em <a href="index.html#ofertas" target="_blank">Página inicial › Ofertas imperdíveis</a> (categoria 🔥 ou marcados como destaque), em <a href="movel.html" target="_blank">Telefonia móvel</a> (lista de planos, filtros e recomendador) e em <a href="internet.html" target="_blank">Internet e Fibra</a> (categorias Banda larga e Combo).</div></div>
     <div class="stats-row" id="statsRow"></div>
     <div class="section-title">Planos cadastrados</div>
     <div class="plan-list" id="planList"></div>
@@ -317,13 +472,14 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
         </div>
         <div class="f-group">
           <label class="f-label" for="fCat">Categoria <span>*</span></label>
-          <select id="fCat">
+          <select id="fCat" onchange="catHint()">
             <option value="imperdivel">🔥 Oferta Imperdível</option>
             <option value="movel">📱 Móvel</option>
             <option value="internet">🌐 Banda Larga</option>
             <option value="combo">📦 Combo</option>
             <option value="passaporte">✈️ Passaporte</option>
           </select>
+          <span class="hint" id="fCatHint"></span>
         </div>
         <div class="f-group">
           <label class="f-label" for="fName">Nome do plano <span>*</span></label>
@@ -367,30 +523,96 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
     </div>
   </section>
 
-  <!-- ═══════════ APARELHOS ═══════════ -->
-  <section class="pane" id="pane-aparelhos">
+  <!-- ═══════════ LOJA: PRODUTOS ═══════════ -->
+  <section class="pane" id="pane-produtos">
     <div class="pane-head">
       <div>
-        <div class="page-title">Aparelhos e dispositivos</div>
-        <div class="page-sub">Vitrine “Celulares e dispositivos” da loja. Use fotos do aparelho com <strong>fundo branco ou transparente</strong> (quadradas, ex.: 600 × 600 px). Se o link de compra ficar vazio, o botão abre o WhatsApp com o nome do aparelho.</div>
+        <div class="crumb">Loja</div>
+        <div class="page-title">Produtos</div>
+        <div class="page-sub">Celulares, caixas de som, acessórios e o que mais a loja vender. Cada produto pode ter várias fotos; a primeira é a principal. A ordem da lista é a ordem no site, com os destaques primeiro.</div>
       </div>
-      <button class="btn btn-primary" onclick="addDevice()">➕ Adicionar aparelho</button>
+      <button class="btn btn-primary" onclick="addProduct()">➕ Novo produto</button>
     </div>
-    <div class="items" id="devList"></div>
+    <div class="where"><span class="wi">📍</span><div>Todos aparecem na <a href="loja.html" target="_blank">Loja</a>. Os da categoria <b>Celulares</b> também aparecem na vitrine de <a href="movel.html#aparelhos" target="_blank">Telefonia móvel</a>, e os destaques em <a href="solucoes.html#aparelhos" target="_blank">Soluções empresariais</a>. Ao clicar, o cliente vê fotos, descrição e adiciona ao pedido; o pedido chega por e-mail junto com os planos.</div></div>
+    <div class="toolbar">
+      <input type="search" id="pSearch" class="grow" placeholder="🔎 Buscar produto pelo nome ou marca" oninput="renderProducts()">
+      <select id="pFilter" onchange="renderProducts()"></select>
+    </div>
+    <div class="prod-list" id="devList"></div>
+    <div class="danger-zone">
+      <p><strong>⚠️ Zona de risco:</strong> volta aos produtos de exemplo, apagando os cadastrados.</p>
+      <button class="btn btn-danger btn-sm" onclick="resetToDefault('devices')">🔄 Restaurar produtos de exemplo</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ LOJA: CATEGORIAS ═══════════ -->
+  <section class="pane" id="pane-categorias">
+    <div class="pane-head">
+      <div>
+        <div class="crumb">Loja</div>
+        <div class="page-title">Categorias da loja</div>
+        <div class="page-sub">Viram os filtros no topo da loja (ex.: Celulares, Caixas de som). Uma categoria sem produtos não aparece no site.</div>
+      </div>
+      <button class="btn btn-primary" onclick="addCat()">➕ Nova categoria</button>
+    </div>
+    <div class="where"><span class="wi">📍</span><div>Botões de filtro no topo da <a href="loja.html" target="_blank">Loja</a> e etiqueta de cada produto.</div></div>
+    <div id="catList"></div>
+  </section>
+
+  <!-- ═══════════ CONFIGURAÇÕES ═══════════ -->
+  <section class="pane" id="pane-config">
+    <div class="pane-head"><div>
+      <div class="crumb">Configurações</div>
+      <div class="page-title">Fotos e publicação</div>
+      <div class="page-sub">Onde ficam guardadas as fotos e os dados do site.</div>
+    </div></div>
+    <div class="card">
+      <h3>📸 Fotos no GitHub do site <span class="pill" id="ghPill">—</span></h3>
+      <p class="page-sub" style="margin-bottom:10px">Com a chave configurada, cada foto enviada no painel é salva no próprio repositório do site (pasta <code>img/</code>) e fica com qualidade alta. Sem a chave, a foto é reduzida e guardada junto com os dados, o que limita a quantidade de fotos.</p>
+      <div class="form-grid">
+        <div class="f-group half"><label class="f-label" for="ghToken">Chave de acesso (token) do GitHub</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off"></div>
+        <div class="f-group"><label class="f-label" for="ghRepo">Repositório</label><input type="text" id="ghRepo"></div>
+        <div class="f-group"><label class="f-label" for="ghBranch">Ramo (branch)</label><input type="text" id="ghBranch"></div>
+      </div>
+      <div class="form-actions" style="justify-content:flex-start">
+        <button class="btn btn-primary" onclick="ghSave()">💾 Salvar chave neste navegador</button>
+        <button class="btn btn-ghost" onclick="ghTest()">🔌 Testar conexão</button>
+        <button class="btn btn-danger" onclick="ghForget()">Esquecer chave</button>
+      </div>
+      <p class="hint" style="margin-top:10px">A chave fica guardada só neste navegador (não vai para o site nem para a nuvem). Em outro computador, cole a chave de novo.</p>
+      <div class="section-title" style="margin-top:18px">Como criar a chave (uma vez só)</div>
+      <ol class="cfg-steps">
+        <li>Entre no GitHub com a conta dona do site e abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:var(--blue);font-weight:700">Settings › Developer settings › Fine-grained tokens › Generate new token</a>.</li>
+        <li>Nome: <code>Painel Fatura Expert</code>. Validade: até 1 ano (anote para renovar).</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <code>ambientePlanos</code>.</li>
+        <li>Em <b>Permissions › Repository permissions › Contents</b>, escolha <b>Read and write</b>. Não marque mais nada.</li>
+        <li>Clique em <b>Generate token</b>, copie a chave (começa com <code>github_pat_</code>), cole acima e clique em <b>Salvar</b> e depois <b>Testar conexão</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>☁️ Dados do site (nuvem)</h3>
+      <p class="page-sub">Planos, produtos, banners, operadoras e clientes ficam na nuvem (JSONBin) e são lidos pelo site a cada visita. <span id="cloudInfo"></span></p>
+      <div class="form-actions" style="justify-content:flex-start;margin-top:12px">
+        <button class="btn btn-ghost" onclick="downloadBackup()">⬇ Baixar cópia de segurança</button>
+        <label class="btn btn-ghost upload-btn">⬆ Restaurar cópia<input type="file" accept="application/json,.json" onchange="restoreBackup(this.files[0])"></label>
+      </div>
+    </div>
   </section>
 
   <!-- ═══════════ BANNERS ═══════════ -->
   <section class="pane" id="pane-banners">
     <div class="pane-head">
       <div>
-        <div class="page-title">Banners do topo</div>
-        <div class="page-sub">Use uma <strong>imagem</strong> (recomendado <strong>1600 × 533 px</strong> para computador e <strong>1200 × 900 px</strong> para celular) ou monte um banner <strong>desenhado</strong> com as cores da marca. A prévia mostra exatamente como o banner encaixa na loja, com as bordas arredondadas.</div>
+        <div class="crumb">Página inicial</div>
+        <div class="page-title">Banner do topo</div>
+        <div class="page-sub">Formato largo, como o das operadoras: <strong>2400 × 800 px</strong> (proporção 3:1) no computador. No celular use uma versão mais alta (ex.: <strong>1920 × 1080 px</strong>); sem ela, a imagem do computador é usada. Com mais de um banner, eles passam sozinhos em carrossel.</div>
       </div>
     </div>
+    <div class="where"><span class="wi">📍</span><div>Primeira faixa da <a href="index.html" target="_blank">Página inicial</a>, logo abaixo do menu.</div></div>
     <div class="items" id="bannerList"></div>
     <div class="add-bar"><button class="btn btn-primary" onclick="addBanner()">➕ Adicionar banner</button></div>
     <div class="danger-zone">
-      <p><strong>⚠️ Zona de risco:</strong> volta aos 3 banners padrão.</p>
+      <p><strong>⚠️ Zona de risco:</strong> volta ao banner padrão (arte “Todas as telecomunicações”).</p>
       <button class="btn btn-danger btn-sm" onclick="resetToDefault('banners')">🔄 Restaurar banners padrão</button>
     </div>
   </section>
@@ -399,10 +621,12 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   <section class="pane" id="pane-operadoras">
     <div class="pane-head">
       <div>
+        <div class="crumb">Página inicial</div>
         <div class="page-title">Operadoras e serviços</div>
         <div class="page-sub">Cada operadora vira um bloco na loja. Ao clicar, abre um dropdown com os serviços (ex.: Voz, Dados). Se a operadora tiver planos cadastrados, o botão “Ver planos” aparece no dropdown.</div>
       </div>
     </div>
+    <div class="where"><span class="wi">📍</span><div>Seção <a href="index.html#operadoras" target="_blank">Página inicial › Operadoras</a>, nos filtros de operadora de <a href="movel.html" target="_blank">Telefonia móvel</a> e no menu do topo.</div></div>
     <div class="items" id="opList"></div>
     <div class="add-bar"><button class="btn btn-primary" onclick="addOperator()">➕ Adicionar operadora</button></div>
     <div class="danger-zone">
@@ -415,14 +639,28 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   <section class="pane" id="pane-clientes">
     <div class="pane-head">
       <div>
+        <div class="crumb">Página inicial</div>
         <div class="page-title">Clientes</div>
         <div class="page-sub">Logos exibidas na faixa “Empresas que confiam na Fatura Expert”. A seção só aparece na loja quando houver pelo menos 1 cliente. Use logos em PNG com fundo transparente.</div>
       </div>
       <button class="btn btn-primary" onclick="addClient()">➕ Adicionar cliente</button>
     </div>
+    <div class="where"><span class="wi">📍</span><div>Faixa “Empresas que confiam” no fim da <a href="index.html#clientes" target="_blank">Página inicial</a>. Fica oculta enquanto não houver clientes.</div></div>
     <div class="clients-grid" id="clientList"></div>
   </section>
 </div>
+</div>
+
+<div class="drawer-bg" id="drawerBg" onclick="closeProductEditor()"></div>
+<aside class="drawer" id="prodDrawer" aria-label="Editar produto">
+  <div class="drawer-head">
+    <h3 id="edTitle">Produto</h3>
+    <button class="btn btn-ghost btn-sm" onclick="dupProduct(edIdx)">⧉ Duplicar</button>
+    <button class="btn btn-danger btn-sm" onclick="delProduct(edIdx,true)">🗑 Excluir</button>
+    <button class="btn btn-primary" onclick="closeProductEditor()">✓ Concluir</button>
+  </div>
+  <div class="drawer-body" id="edBody"></div>
+</aside>
 
 <div class="notif" id="notif"></div>
 
@@ -466,22 +704,28 @@ const JB_URL    = 'https://api.jsonbin.io/v3/b';
 const JB_BIN_ID = '69f5596caaba8821975fce30';
 
 /* ─── STATE ─── */
-let plans = [], operators = [], banners = [], clients = [], devices = [];
+let plans = [], operators = [], banners = [], clients = [], devices = [], shopCats = [];
+let cloudOK = null, lastLoad = null, cloudEmpty = false;
 let nextId = 0, binId = JB_BIN_ID, editingIndex = -1, dirty = false;
 
 const clone = o => JSON.parse(JSON.stringify(o));
 function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtBRL(v){ return 'R$ '+Number(v).toFixed(2).replace('.',','); }
 const catLabels = { movel:'📱 Móvel', internet:'🌐 Banda Larga', combo:'📦 Combo', imperdivel:'🔥 Imperdível', passaporte:'✈️ Passaporte' };
-function markDirty(){ dirty = true; document.getElementById('dirtyPill').classList.add('show'); updateCounts(); }
+function markDirty(){ const was=dirty; dirty = true; document.getElementById('dirtyPill').classList.add('show'); updateCounts(); if(!was) renderDash(); }
 function clearDirty(){ dirty = false; document.getElementById('dirtyPill').classList.remove('show'); }
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ─── TABS ─── */
 function showTab(t){
+  if(t==='aparelhos') t='produtos';
+  if(!document.getElementById('pane-'+t)) t='inicio';
+  if(t==='inicio') renderDash();
+  if(t==='config') renderConfig();
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+t));
   if(t==='banners') scalePreviews();
+  window.scrollTo({top:0});
   try{ sessionStorage.setItem('fe_tab',t); }catch(e){}
 }
 function updateCounts(){
@@ -490,6 +734,7 @@ function updateCounts(){
   document.getElementById('cntOps').textContent=operators.length;
   document.getElementById('cntClients').textContent=clients.length;
   document.getElementById('cntDevices').textContent=devices.length;
+  document.getElementById('cntCats').textContent=shopCats.length;
 }
 
 /* ═══ OPERADORAS — utilidades ═══ */
@@ -536,7 +781,8 @@ function applyRecord(rec){
   operators = clone(rec.operators && rec.operators.length ? rec.operators : OPERATORS_DEFAULT);
   banners   = clone(rec.banners && rec.banners.length ? rec.banners : BANNERS_DEFAULT);
   clients   = clone(Array.isArray(rec.clients) ? rec.clients : CLIENTS_DEFAULT);
-  devices   = clone(Array.isArray(rec.devices) ? rec.devices : DEVICES_DEFAULT);
+  devices   = clone(Array.isArray(rec.devices) ? rec.devices : DEVICES_DEFAULT).map(normProduct);
+  shopCats  = clone(Array.isArray(rec.shopCats) && rec.shopCats.length ? rec.shopCats : SHOPCATS_DEFAULT);
   nextId    = plans.length;
 }
 async function loadFromBin() {
@@ -549,6 +795,8 @@ async function loadFromBin() {
     if (!res.ok) throw new Error('Falha ao carregar (' + res.status + ')');
     const data = await res.json();
     applyRecord(data.record);
+    cloudOK = true; lastLoad = new Date();
+    cloudEmpty = !(data.record && data.record.plans && data.record.plans.length);
   } catch(e) { clearTimeout(tid); throw e; }
 }
 
@@ -559,7 +807,8 @@ function buildRecord(){
     operators: operators.map(o=>({ ...o, slug: opSlug(o.slug||o.label), services:(o.services||[]).filter(s=>s&&s.name) })),
     banners: banners.map(({ _mode, ...b }) => b),
     clients: clients.filter(c=>c&&(c.name||c.logo)),
-    devices: devices.filter(d=>d&&d.name)
+    devices: devices.filter(d=>d&&d.name).map(d=>{ const imgs=(d.imgs||[]).filter(Boolean); return { ...d, imgs, img: imgs[0]||'' }; }),
+    shopCats: shopCats.filter(c=>c&&c.k&&c.label)
   };
 }
 async function saveAndApply() {
@@ -582,8 +831,8 @@ async function saveAndApply() {
       throw new Error('HTTP ' + res.status + (msg?' — '+msg:'') + (kb>90?` (dados com ${kb} KB: se o limite foi excedido, use links de imagem em vez de upload)`:''));
     }
     try { localStorage.setItem('fe_site', JSON.stringify(rec)); } catch(e) {}
-    clearDirty();
-    notify(`✅ Publicado! A loja atualiza em alguns instantes. (${kb} KB)`, 'ok');
+    clearDirty(); cloudOK = true; cloudEmpty = false; renderDash();
+    notify(`✅ Publicado! O site já mostra as alterações. (${kb} KB)`, 'ok');
   } catch(e) {
     clearTimeout(tid);
     notify(e.name === 'AbortError' ? '⏱ Timeout: a conexão demorou demais. Tente novamente.' : '❌ Erro ao salvar: ' + e.message, 'err');
@@ -594,14 +843,14 @@ async function saveAndApply() {
 /* ─── INIT ─── */
 async function init() {
   try { await loadFromBin(); }
-  catch(e) { notify('Erro de conexão: ' + e.message + ' — usando dados padrão.', 'err'); applyRecord(null); }
+  catch(e) { cloudOK = false; notify('Erro de conexão: ' + e.message + ' — usando dados padrão.', 'err'); applyRecord(null); }
   setLoading(false);
   renderOpOptions(knownOps()[0]); onOpChange();
   renderAll();
-  let t='planos'; try{ t=sessionStorage.getItem('fe_tab')||'planos'; }catch(e){}
+  let t='inicio'; try{ t=sessionStorage.getItem('fe_tab')||'inicio'; }catch(e){}
   showTab(t);
 }
-function renderAll(){ renderList(); renderDevices(); renderBanners(); renderOperators(); renderClients(); updateCounts(); }
+function renderAll(){ renderList(); renderProducts(); renderCats(); renderBanners(); renderOperators(); renderClients(); updateCounts(); renderDash(); }
 
 /* ═══════════════════════ PLANOS ═══════════════════════ */
 function renderList() {
@@ -688,7 +937,7 @@ function editPlan(i) {
   document.getElementById('fOp').value = opSlug(p.op);
   document.getElementById('fOpNew').value = '';
   onOpChange();
-  document.getElementById('fCat').value = p.cat;
+  document.getElementById('fCat').value = p.cat; catHint();
   document.getElementById('fName').value = p.name;
   document.getElementById('fSpeed').value = p.speed;
   document.getElementById('fPrice').value = p.priceNum;
@@ -702,6 +951,14 @@ function editPlan(i) {
   renderList();
   document.getElementById('planForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+const CAT_WHERE={
+  imperdivel:'Aparece na Página inicial (Ofertas imperdíveis) e no topo de Telefonia móvel.',
+  movel:'Aparece em Telefonia móvel (filtro Pós-pago e por operadora).',
+  internet:'Aparece em Internet e Fibra e no filtro Banda larga de Telefonia móvel.',
+  combo:'Aparece em Internet e Fibra e no filtro Combos de Telefonia móvel.',
+  passaporte:'Aparece em Telefonia móvel (filtro Passaporte / roaming).'
+};
+function catHint(){ const el=document.getElementById('fCatHint'); if(el) el.textContent='📍 '+(CAT_WHERE[document.getElementById('fCat').value]||''); }
 function clearForm() {
   ['fName','fSpeed','fPrice','fSub','fFeatures','fHighlight'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('fFeatured').checked = false;
@@ -709,6 +966,7 @@ function clearForm() {
   document.getElementById('fOpNew').value = '';
   onOpChange();
   document.getElementById('fCat').value = 'imperdivel';
+  catHint();
   editingIndex = -1;
   document.getElementById('addPlanBtn').textContent = '➕ Adicionar plano';
   document.getElementById('formTitle').textContent = '➕ Adicionar novo plano';
@@ -744,6 +1002,55 @@ function compressImage(file, maxW, maxH, targetKB, keepAlpha){
     fr.readAsDataURL(file);
   });
 }
+const previewCache = {};
+function imgSrc(u){ return previewCache[u] || u || ''; }
+/* ═══ FOTOS NO GITHUB ═══ */
+const GH_DEFAULT = { repo:'departamentotelecomunicacao-web/ambientePlanos', branch:'main', token:'' };
+function ghCfg(){ try{ return { ...GH_DEFAULT, ...JSON.parse(localStorage.getItem('fe_gh')||'{}') }; }catch(e){ return { ...GH_DEFAULT }; } }
+function ghReady(){ return !!ghCfg().token; }
+function ghSave(){
+  const c={ token:document.getElementById('ghToken').value.trim(), repo:document.getElementById('ghRepo').value.trim()||GH_DEFAULT.repo, branch:document.getElementById('ghBranch').value.trim()||GH_DEFAULT.branch };
+  localStorage.setItem('fe_gh', JSON.stringify(c)); renderConfig(); renderDash();
+  notify(c.token?'Chave salva neste navegador. Clique em “Testar conexão”.':'Chave removida.', 'ok');
+}
+function ghForget(){ if(!confirm('Remover a chave do GitHub deste navegador?')) return; localStorage.removeItem('fe_gh'); renderConfig(); renderDash(); notify('Chave removida deste navegador.','ok'); }
+function ghHeaders(){ return { Authorization:'Bearer '+ghCfg().token, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' }; }
+async function ghTest(){
+  const c=ghCfg(); if(!c.token){ notify('Cole e salve a chave primeiro.','err'); return; }
+  setLoading(true,'Testando conexão com o GitHub...');
+  try{
+    const r=await fetch(`https://api.github.com/repos/${c.repo}`,{headers:ghHeaders()});
+    if(r.status===401) throw new Error('chave inválida ou vencida');
+    if(r.status===404) throw new Error('repositório não encontrado ou sem acesso a ele');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json();
+    if(j.permissions && j.permissions.push===false) throw new Error('a chave só lê; dê permissão “Contents: Read and write”');
+    notify(`✅ Conectado a ${j.full_name}. As fotos enviadas serão salvas no site.`,'ok');
+  }catch(e){ notify('❌ GitHub: '+e.message,'err'); }
+  setLoading(false);
+}
+function fileSlug(s){ return (s||'foto').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'foto'; }
+async function ghUpload(dataUrl, folder, base){
+  const c=ghCfg();
+  const ext=(dataUrl.match(/^data:image\/(\w+)/)||[])[1]||'webp';
+  const path=`img/${folder}/${fileSlug(base)}-${Date.now().toString(36)}.${ext==='jpeg'?'jpg':ext}`;
+  const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
+    body:JSON.stringify({ message:`Painel: foto ${path}`, content:dataUrl.split(',')[1], branch:c.branch })});
+  if(!r.ok){ let m=''; try{ m=(await r.json()).message||''; }catch(_){} throw new Error(`GitHub recusou o envio (${r.status}${m?' — '+m:''})`); }
+  previewCache[path]=dataUrl;
+  return path;
+}
+/* envia uma imagem: no GitHub (qualidade alta) se configurado; senão, reduzida junto com os dados */
+async function uploadImage(file, o){
+  if(ghReady()){
+    const r=await compressImage(file,o.ghW||1600,o.ghH||1600,o.ghKB||260,!!o.alpha);
+    setLoading(true,'Enviando foto para o site...');
+    const path=await ghUpload(r.dataUrl,o.folder,o.name||file.name.replace(/\.\w+$/,''));
+    return { url:path, kb:r.kb, w:r.w, h:r.h, gh:true };
+  }
+  const r=await compressImage(file,o.maxW,o.maxH,o.kb,!!o.alpha);
+  return { url:r.dataUrl, kb:r.kb, w:r.w, h:r.h, gh:false };
+}
 function imgLabel(v){ return v && v.startsWith('data:') ? `[imagem enviada · ${Math.round(v.length*0.75/1024)} KB]` : (v||''); }
 
 /* ═══════════════════════ BANNERS ═══════════════════════ */
@@ -753,7 +1060,7 @@ function slideHTML(b, mobile){
     const src = mobile && b.imgMobile ? b.imgMobile : b.img;
     const contain = mobile && !b.imgMobile;
     const cta = (b.cta && b.showCta) ? `<span class="s-btn s-cta">${esc(b.cta)} →</span>` : '';
-    return `<div class="s-img fit-${esc(b.fit||'center')}${contain?' contain':''}"><div class="bg-blur" style="background-image:url('${esc(src)}')"></div><img src="${esc(src)}" alt="">${cta}</div>`;
+    return `<div class="s-img fit-${esc(b.fit||'center')}${contain?' contain':''}"><div class="bg-blur" style="background-image:url('${esc(imgSrc(src))}')"></div><img src="${esc(imgSrc(src))}" alt="">${cta}</div>`;
   }
   return `<div class="s-art t-${esc(b.theme||'azul')}"><div>
     ${b.tag?`<div class="s-tag">${esc(b.tag)}</div>`:''}
@@ -784,7 +1091,7 @@ window.addEventListener('resize',()=>{ clearTimeout(window._rs); window._rs=setT
 
 function bannerFields(i){
   const b=banners[i], isImg=!!(b.img||b._mode==='img');
-  const linkOpts=[['#ofertas','Ofertas imperdíveis'],['#operadoras','Operadoras'],['movel.html','Página: Telefonia móvel'],['internet.html','Página: Internet e Fibra'],['pabx.html','Página: PABX Virtual'],['solucoes.html','Página: Soluções empresariais'],['solucoes.html#aparelhos','Página: Aparelhos'],['auditoria.html','Página: Auditoria'],['whatsapp','WhatsApp (especialista)'],['','Sem link']];
+  const linkOpts=[['#ofertas','Ofertas imperdíveis'],['#operadoras','Operadoras'],['movel.html','Página: Telefonia móvel'],['internet.html','Página: Internet e Fibra'],['pabx.html','Página: PABX Virtual'],['solucoes.html','Página: Soluções empresariais'],['loja.html','Página: Loja'],['loja.html?cat=celulares','Loja: Celulares'],['loja.html?cat=som','Loja: Caixas de som'],['auditoria.html','Página: Auditoria'],['whatsapp','WhatsApp (especialista)'],['','Sem link']];
   const linkIsCustom=!linkOpts.some(o=>o[0]===(b.link||''));
   const linkSel=`<select onchange="bLink(${i},this.value)">${linkOpts.map(o=>`<option value="${o[0]}" ${!linkIsCustom&&(b.link||'')===o[0]?'selected':''}>${o[1]}</option>`).join('')}<option value="__url" ${linkIsCustom?'selected':''}>Outro endereço (URL)…</option></select>
     <input type="text" placeholder="https://..." value="${linkIsCustom?esc(b.link):''}" style="margin-top:6px;${linkIsCustom?'':'display:none'}" id="bUrl${i}" oninput="bSet(${i},'link',this.value)">`;
@@ -844,12 +1151,12 @@ async function bUpload(i,k,file){
   if(!file) return;
   try{
     setLoading(true,'Otimizando imagem...');
-    const r = await compressImage(file, k==='img'?1600:1200, k==='img'?800:900, 70, false);
-    banners[i][k]=r.dataUrl; banners[i]._mode='img';
+    const r = await uploadImage(file, { folder:'banners', name:'banner', maxW:k==='img'?1600:1200, maxH:k==='img'?800:900, kb:70, ghW:k==='img'?2400:1920, ghH:k==='img'?1000:1200, ghKB:380 });
+    banners[i][k]=r.url; banners[i]._mode='img';
     let extra='';
     if(k==='img'){ banners[i].fit='full'; extra=' · exibida em tela inteira'; }
     markDirty(); renderBanners();
-    notify(`Imagem otimizada: ${r.w}×${r.h}px · ${r.kb} KB${extra}`, r.kb>90?'err':'ok');
+    notify(r.gh?`Imagem salva no site: ${r.w}×${r.h}px${extra}. Aparece no site ~1 min depois de publicar.`:`Imagem otimizada: ${r.w}×${r.h}px · ${r.kb} KB${extra}`, (!r.gh&&r.kb>90)?'err':'ok');
   }catch(e){ notify('❌ '+e.message,'err'); }
   setLoading(false);
 }
@@ -873,7 +1180,7 @@ function textToSvc(t){ return t.split('\n').map(l=>l.trim()).filter(Boolean).map
 function opPreview(o){
   const rgb=hexToRgb(o.color)||[0,120,200];
   return `<div class="op-prev${o.dark?' dark':''}" style="--op:${o.color};--op-soft:rgba(${rgb.join(',')},.1)">
-    ${o.logo?`<img src="${esc(o.logo)}" alt="">`:`<span class="word">${esc(o.label||'Operadora')}</span>`}
+    ${o.logo?`<img src="${esc(imgSrc(o.logo))}" alt="">`:`<span class="word">${esc(o.label||'Operadora')}</span>`}
     ${o.tagline?`<small>${esc(o.tagline)}</small>`:''}
     <div class="svc-list">${(o.services||[]).filter(s=>s.name).map(s=>`<span>${esc(s.name)}</span>`).join('')}</div>
   </div>`;
@@ -922,7 +1229,7 @@ function oSvc(i,t){ operators[i].services=textToSvc(t); markDirty(); oRefresh(i)
 function oLogoUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; operators[i].logo=v; markDirty(); renderOperators(); }
 async function oUpload(i,file){
   if(!file) return;
-  try{ setLoading(true,'Otimizando logo...'); const r=await compressImage(file,360,120,25,true); operators[i].logo=r.dataUrl; markDirty(); renderOperators(); notify(`Logo otimizada: ${r.kb} KB`,'ok'); }
+  try{ setLoading(true,'Otimizando logo...'); const r=await uploadImage(file,{folder:'logos',name:operators[i].label,maxW:360,maxH:120,kb:25,ghW:600,ghH:200,ghKB:60,alpha:true}); operators[i].logo=r.url; markDirty(); renderOperators(); notify(r.gh?'Logo salva no site.':`Logo otimizada: ${r.kb} KB`,'ok'); }
   catch(e){ notify('❌ '+e.message,'err'); }
   setLoading(false);
 }
@@ -940,73 +1247,280 @@ function addOperator(){
   markDirty(); renderOperators(); renderOpOptions();
 }
 
-/* ═══════════════════════ APARELHOS ═══════════════════════ */
+/* ═══════════════════════ LOJA: PRODUTOS ═══════════════════════ */
 function fmtMoney(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 function numIn(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; }
+function normProduct(d){
+  d={ ...d };
+  if(!Array.isArray(d.imgs)) d.imgs=d.img?[d.img]:[];
+  if(!d.cat) d.cat='celulares';
+  if(!d.id) d.id=fileSlug(d.name||'produto')+'-'+Math.random().toString(36).slice(2,6);
+  if(!Array.isArray(d.specs)) d.specs=[];
+  return d;
+}
+function catName(k){ const c=shopCats.find(c=>c.k===k); return c?c.label:'Sem categoria'; }
 function devPreview(d){
-  const c=opColor(d.op||'vivo');
-  const inst=(d.installments>1&&d.installmentValue)?`Ou em até ${d.installments}x de ${fmtMoney(d.installmentValue)}`:'&nbsp;';
+  const im=(d.imgs||[])[0];
+  const inst=(d.installments>1&&d.installmentValue)?`ou ${d.installments}x de ${fmtMoney(d.installmentValue)}`:'&nbsp;';
   return `<div class="dev-prev">
-    <div class="im">${d.img?`<img src="${esc(d.img)}" alt="">`:'<span style="color:var(--muted);font-size:.78rem">sem foto</span>'}</div>
-    ${d.badge?`<span class="bd" style="background:${c}">${esc(d.badge)}</span>`:''}
-    <div class="nm">${esc(d.name||'Nome do aparelho')}</div>
-    ${d.oldPrice?`<div class="old">${fmtMoney(d.oldPrice)}</div>`:''}
-    <div class="pr"><b>${fmtMoney(d.price)}</b> à vista</div>
+    <div class="im">${im?`<img src="${esc(imgSrc(im))}" alt="">`:'<span style="color:var(--muted);font-size:.78rem">sem foto</span>'}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${d.badge?`<span class="bd" style="background:var(--yellow);color:var(--ink)">${esc(d.badge)}</span>`:''}<span class="ct">${esc(catName(d.cat))}</span></div>
+    ${d.brand?`<div class="br">${esc(d.brand)}</div>`:''}
+    <div class="nm">${esc(d.name||'Nome do produto')}</div>
+    ${d.oldPrice&&d.oldPrice>d.price?`<div class="old">${fmtMoney(d.oldPrice)}</div>`:''}
+    <div class="pr">${d.price?`<b>${fmtMoney(d.price)}</b> à vista`:'<b>Sob consulta</b>'}</div>
     <div class="in">${inst}</div>
-    <span class="bt" style="background:${c}">${esc(d.cta||'Comprar agora')}</span>
+    <span class="bt" style="background:var(--yellow);color:var(--ink)">${esc(d.cta||'Ver detalhes')} →</span>
   </div>`;
 }
-function renderDevices(){
-  const el=document.getElementById('devList');
-  el.innerHTML = devices.map((d,i)=>`
-    <div class="item" id="dev-${i}">
-      <div class="item-head">
-        <div class="item-num" style="background:${opColor(d.op||'vivo')}">${i+1}</div>
-        <div class="item-title">${esc(d.name||'Novo aparelho')}</div>
-        <div class="row-actions">
-          <button class="btn btn-ghost btn-icon" onclick="dMove(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
-          <button class="btn btn-ghost btn-icon" onclick="dMove(${i},1)" title="Descer" ${i===devices.length-1?'disabled':''}>↓</button>
-          <button class="btn btn-danger btn-icon" onclick="dDelete(${i})" title="Excluir">🗑</button>
-        </div>
+function renderProducts(){
+  const el=document.getElementById('devList'); if(!el) return;
+  const f=document.getElementById('pFilter'), cur=f.value||'all';
+  f.innerHTML=`<option value="all">Todas as categorias (${devices.length})</option>`+shopCats.map(c=>`<option value="${esc(c.k)}">${esc(c.label)} (${devices.filter(d=>d.cat===c.k).length})</option>`).join('')+`<option value="hidden">Ocultos (${devices.filter(d=>d.hidden).length})</option>`;
+  f.value=[...f.options].some(o=>o.value===cur)?cur:'all';
+  const q=(document.getElementById('pSearch').value||'').toLowerCase().trim();
+  const list=devices.map((d,i)=>({d,i})).filter(({d})=>(f.value==='all'||(f.value==='hidden'?d.hidden:d.cat===f.value))&&(!q||[d.name,d.brand,d.badge].join(' ').toLowerCase().includes(q)));
+  if(!devices.length){ el.innerHTML='<div class="empty">Nenhum produto ainda. Clique em <strong>➕ Novo produto</strong> para começar.</div>'; return; }
+  if(!list.length){ el.innerHTML='<div class="empty">Nenhum produto com esse filtro.</div>'; return; }
+  el.innerHTML=list.map(({d,i})=>{
+    const im=(d.imgs||[])[0];
+    const pills=[`<span class="pill">${esc(catName(d.cat))}</span>`];
+    if(d.featured) pills.push('<span class="pill y">⭐ Destaque</span>');
+    if(d.hidden) pills.push('<span class="pill g">Oculto</span>');
+    if(!im) pills.push('<span class="pill r">sem foto</span>');
+    if(!d.price) pills.push('<span class="pill g">sob consulta</span>');
+    pills.push(`<span>${(d.imgs||[]).length} foto${(d.imgs||[]).length===1?'':'s'}</span>`);
+    return `<div class="prod-row${d.hidden?' is-hidden':''}">
+      <div class="th">${im?`<img src="${esc(imgSrc(im))}" alt="">`:'sem<br>foto'}</div>
+      <div class="inf" onclick="openProductEditor(${i})"><div class="nm">${esc(d.name||'(sem nome)')}${d.brand?` <span style="color:var(--muted);font-weight:500">· ${esc(d.brand)}</span>`:''}</div><div class="mt">${pills.join('')}</div></div>
+      <div class="pr">${d.price?fmtMoney(d.price):'—'}<small>à vista</small></div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-icon" onclick="moveProduct(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
+        <button class="btn btn-ghost btn-icon" onclick="moveProduct(${i},1)" title="Descer" ${i===devices.length-1?'disabled':''}>↓</button>
+        <button class="btn btn-ghost btn-icon" onclick="openProductEditor(${i})" title="Editar">✏️</button>
+        <button class="btn btn-ghost btn-icon" onclick="dupProduct(${i})" title="Duplicar">⧉</button>
+        <button class="btn btn-danger btn-icon" onclick="delProduct(${i})" title="Excluir">🗑</button>
       </div>
-      <div class="item-body">
-        <div class="form-grid" style="margin:0;align-content:start">
-          <div class="f-group half"><label class="f-label">Nome do aparelho <span>*</span></label><input type="text" value="${esc(d.name)}" placeholder="Ex: Samsung Galaxy A57 256GB" oninput="dSet(${i},'name',this.value)"></div>
-          <div class="f-group"><label class="f-label">Selo</label><input type="text" value="${esc(d.badge)}" placeholder="Ex: Baixou, Lançamento" oninput="dSet(${i},'badge',this.value)"></div>
-          <div class="f-group"><label class="f-label">Operadora</label><select onchange="dSet(${i},'op',this.value,true)">${knownOps().map(s=>`<option value="${s}" ${opSlug(d.op||'vivo')===s?'selected':''}>${esc(getOpLabel(s))}</option>`).join('')}</select></div>
-          <div class="f-group"><label class="f-label">Preço à vista (R$) <span>*</span></label><input type="number" step="0.01" min="0" value="${d.price||''}" placeholder="2042.10" oninput="dSet(${i},'price',numIn(this.value))"></div>
-          <div class="f-group"><label class="f-label">Preço antigo (riscado, opcional)</label><input type="number" step="0.01" min="0" value="${d.oldPrice||''}" placeholder="—" oninput="dSet(${i},'oldPrice',numIn(this.value))"></div>
-          <div class="f-group"><label class="f-label">Nº de parcelas</label><input type="number" step="1" min="0" value="${d.installments||''}" placeholder="12" oninput="dSet(${i},'installments',parseInt(this.value)||0)"></div>
-          <div class="f-group"><label class="f-label">Valor da parcela (R$)</label><input type="number" step="0.01" min="0" value="${d.installmentValue||''}" placeholder="189.08" oninput="dSet(${i},'installmentValue',numIn(this.value))"></div>
-          <div class="f-group full"><label class="f-label">Foto do aparelho</label>
-            <div class="img-field"><input type="text" value="${esc(imgLabel(d.img))}" placeholder="Link da foto ou envie um arquivo" onchange="dImgUrl(${i},this.value)">
-            <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="dUpload(${i},this.files[0])"></label>
-            ${d.img?`<button class="btn btn-danger btn-icon" title="Remover foto" onclick="dSet(${i},'img','',true)">✕</button>`:''}</div></div>
-          <div class="f-group half"><label class="f-label">Link de compra <span style="color:var(--muted);font-weight:500">(opcional — vazio abre o WhatsApp)</span></label><input type="text" value="${esc(d.link)}" placeholder="https://..." oninput="dSet(${i},'link',this.value)"></div>
-          <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(d.cta)}" placeholder="Comprar agora" oninput="dSet(${i},'cta',this.value)"></div>
-        </div>
-        <div id="dPrev${i}">${devPreview(d)}</div>
+    </div>`;
+  }).join('');
+}
+function moveProduct(i,d){ const j=i+d; if(j<0||j>=devices.length) return; [devices[i],devices[j]]=[devices[j],devices[i]]; markDirty(); renderProducts(); }
+function delProduct(i,fromEditor){
+  const d=devices[i]; if(!d) return;
+  if(!confirm(`Excluir "${d.name||'este produto'}"?`)) return;
+  devices.splice(i,1); markDirty();
+  if(fromEditor){ edIdx=-1; closeProductEditor(true); }
+  renderProducts(); renderCats();
+}
+function dupProduct(i){
+  const d=devices[i]; if(!d) return;
+  const c=normProduct({ ...clone(d), id:'', name:(d.name||'Produto')+' (cópia)' });
+  devices.splice(i+1,0,c); markDirty(); renderProducts();
+  if(edIdx>=0) openProductEditor(i+1); else notify('Produto duplicado. Edite a cópia logo abaixo do original.','ok');
+}
+function addProduct(){
+  const f=document.getElementById('pFilter').value;
+  const cat=shopCats.some(c=>c.k===f)?f:(shopCats[0]?shopCats[0].k:'celulares');
+  devices.unshift(normProduct({ cat, name:'', brand:'', badge:'', op:'none', imgs:[], price:0, oldPrice:0, installments:0, installmentValue:0, desc:'', specs:[], link:'', cta:'Ver detalhes', featured:false, hidden:false }));
+  markDirty(); renderProducts(); openProductEditor(0, true);
+}
+
+/* gaveta de edição */
+let edIdx=-1, edIsNew=false;
+function openProductEditor(i,isNew){
+  edIdx=i; edIsNew=!!isNew;
+  renderEditor();
+  document.getElementById('drawerBg').classList.add('open');
+  document.getElementById('prodDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{ const n=document.getElementById('eName'); if(n&&!devices[i].name) n.focus(); },260);
+}
+function closeProductEditor(skipCheck){
+  const d=devices[edIdx];
+  if(!skipCheck && d && !d.name.trim()){
+    if(edIsNew && !(d.imgs||[]).length){ devices.splice(edIdx,1); }
+    else { notify('Dê um nome ao produto antes de concluir.','err'); document.getElementById('eName').focus(); return; }
+  }
+  document.getElementById('drawerBg').classList.remove('open');
+  document.getElementById('prodDrawer').classList.remove('open');
+  document.body.style.overflow='';
+  edIdx=-1; renderProducts(); renderCats(); updateCounts();
+}
+function eSet(k,v,full){
+  const d=devices[edIdx]; if(!d) return;
+  d[k]=v; markDirty();
+  if(full) renderEditor(); else edRefresh();
+}
+function edRefresh(){
+  const d=devices[edIdx]; if(!d) return;
+  document.getElementById('edTitle').textContent=d.name?`Editando: ${d.name}`:'Novo produto';
+  const pv=document.getElementById('edPrev'); if(pv) pv.innerHTML=devPreview(d);
+  const wh=document.getElementById('edWhere'); if(wh) wh.innerHTML=whereProduct(d);
+}
+function whereProduct(d){
+  if(d.hidden) return '<div class="off">🙈 Oculto: não aparece em nenhuma página até você desmarcar “Ocultar”.</div>';
+  if(!d.name) return '<div class="off">Dê um nome ao produto para ele aparecer.</div>';
+  const l=[`<a href="loja.html?cat=${encodeURIComponent(d.cat)}" target="_blank">Loja › ${esc(catName(d.cat))} <span>↗</span></a>`];
+  if(d.cat==='celulares') l.push('<a href="movel.html#aparelhos" target="_blank">Telefonia móvel › vitrine <span>↗</span></a>');
+  l.push('<a href="solucoes.html#aparelhos" target="_blank">Soluções › vitrine de aparelhos <span>↗</span></a>');
+  return l.join('')+'<div class="hint" style="margin-top:4px">Os links abrem o site publicado: salve e publique antes para ver a versão nova.</div>';
+}
+function renderEditor(){
+  const d=devices[edIdx]; if(!d) return;
+  const opts=knownOps().map(s=>`<option value="${s}" ${opSlug(d.op)===s?'selected':''}>${esc(getOpLabel(s))}</option>`).join('');
+  const photos=(d.imgs||[]).map((u,k)=>`<div class="ph-item${k===0?' main':''}">
+      ${k===0?'<span class="tag">PRINCIPAL</span>':''}<img src="${esc(imgSrc(u))}" alt="">
+      <div class="acts">
+        ${k>0?`<button type="button" title="Tornar principal" onclick="phMain(${k})">★</button><button type="button" title="Mover para a esquerda" onclick="phMove(${k},-1)">←</button>`:''}
+        ${k<d.imgs.length-1?`<button type="button" title="Mover para a direita" onclick="phMove(${k},1)">→</button>`:''}
+        <button type="button" title="Remover foto" onclick="phDel(${k})">✕</button>
+      </div></div>`).join('');
+  document.getElementById('edBody').innerHTML=`
+  <div>
+    <div class="ed-sec">
+      <h4>📸 Fotos <small>a primeira é a principal · fundo branco ou transparente fica melhor · arraste para cá</small></h4>
+      <div class="photos" id="edPhotos">${photos}
+        <label class="ph-add" id="phDrop"><span>＋</span>Adicionar fotos<small style="font-weight:500;color:var(--muted)">pode escolher várias</small><input type="file" accept="image/*" multiple onchange="phUpload(this.files);this.value=''"></label>
       </div>
-    </div>`).join('') || '<div class="card" style="text-align:center;color:var(--muted)">Nenhum aparelho — a seção fica oculta na loja.</div>';
+      <div class="img-field" style="margin-top:10px"><input type="text" id="phUrl" placeholder="…ou cole o link de uma foto (https://...)"><button class="btn btn-ghost" type="button" onclick="phAddUrl()">Adicionar link</button></div>
+      <div class="ph-note">${ghReady()?'✅ As fotos são salvas no GitHub do site em alta qualidade e aparecem cerca de 1 minuto depois de publicar.':'⚠️ Fotos no GitHub não configuradas: cada foto é reduzida (~45 KB) e guardada junto com os dados, o que limita a quantidade. <a href="#" onclick="closeProductEditor();showTab(\'config\');return false;" style="color:var(--blue);font-weight:700">Configurar agora</a>'}</div>
+    </div>
+    <div class="ed-sec">
+      <h4>📝 Informações</h4>
+      <div class="form-grid">
+        <div class="f-group half"><label class="f-label" for="eName">Nome do produto <span>*</span></label><input type="text" id="eName" value="${esc(d.name)}" placeholder="Ex: Samsung Galaxy A57 256GB" oninput="eSet('name',this.value)"></div>
+        <div class="f-group"><label class="f-label">Marca</label><input type="text" value="${esc(d.brand)}" placeholder="Ex: Samsung, JBL" oninput="eSet('brand',this.value)"></div>
+        <div class="f-group"><label class="f-label">Categoria <span>*</span></label><select onchange="if(this.value==='__new'){ const k=addCat(true); if(k) eSet('cat',k,true); else this.value='${esc(d.cat)}'; } else eSet('cat',this.value)">${shopCats.map(c=>`<option value="${esc(c.k)}" ${c.k===d.cat?'selected':''}>${esc(c.label)}</option>`).join('')}<option value="__new">➕ Nova categoria…</option></select></div>
+        <div class="f-group"><label class="f-label">Selo (opcional)</label><input type="text" value="${esc(d.badge)}" placeholder="Ex: Lançamento, Baixou" oninput="eSet('badge',this.value)"><span class="hint">Use só se for verdade (ex.: “Baixou” quando o preço caiu de fato).</span></div>
+        <div class="f-group"><label class="f-label">Operadora ligada (opcional)</label><select onchange="eSet('op',this.value)"><option value="none" ${!d.op||d.op==='none'?'selected':''}>Nenhuma (produto livre)</option>${opts}</select></div>
+        <div class="f-group full"><label class="f-label">Descrição</label><textarea oninput="eSet('desc',this.value)" placeholder="Fale do produto em 1 ou 2 frases: para quem é, principal vantagem.">${esc(d.desc)}</textarea></div>
+        <div class="f-group full"><label class="f-label">Ficha técnica <span style="color:var(--muted);font-weight:500">(uma por linha · formato “Rótulo: valor”)</span></label><textarea oninput="eSet('specs',this.value.split('\\n').map(l=>l.trim()).filter(Boolean))" placeholder="Armazenamento: 256 GB&#10;Bateria: 5000 mAh&#10;Cor: Preto">${esc((d.specs||[]).join('\n'))}</textarea></div>
+      </div>
+    </div>
+    <div class="ed-sec">
+      <h4>💰 Preço <small>só preços reais: o preço anterior aparece riscado</small></h4>
+      <div class="form-grid">
+        <div class="f-group"><label class="f-label">Preço à vista (R$)</label><input type="number" step="0.01" min="0" value="${d.price||''}" placeholder="Vazio = sob consulta" oninput="eSet('price',numIn(this.value))"></div>
+        <div class="f-group"><label class="f-label">Preço anterior (opcional)</label><input type="number" step="0.01" min="0" value="${d.oldPrice||''}" placeholder="—" oninput="eSet('oldPrice',numIn(this.value))"></div>
+        <div class="f-group"><label class="f-label">Parcelas</label><input type="number" step="1" min="0" id="eInst" value="${d.installments||''}" placeholder="Ex: 12" oninput="eSet('installments',parseInt(this.value)||0)"></div>
+        <div class="f-group"><label class="f-label">Valor da parcela (R$)</label><div class="img-field"><input type="number" step="0.01" min="0" id="eInstV" value="${d.installmentValue||''}" placeholder="—" oninput="eSet('installmentValue',numIn(this.value))"><button class="btn btn-ghost btn-sm" type="button" title="Preço ÷ parcelas (sem juros)" onclick="calcInst()">÷</button></div></div>
+      </div>
+      <span class="hint">Sem preço, o produto aparece como “Sob consulta” e o botão vira “Solicitar orçamento”.</span>
+    </div>
+    <div class="ed-sec">
+      <h4>⚙️ Exibição</h4>
+      <div class="form-grid">
+        <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(d.cta)}" placeholder="Ver detalhes" oninput="eSet('cta',this.value)"></div>
+        <div class="f-group half"><label class="f-label">Link externo (opcional)</label><input type="text" value="${esc(d.link)}" placeholder="https://... (página do fabricante ou parceiro)" oninput="eSet('link',this.value)"><span class="hint">Aparece como botão extra “Ver no site parceiro” na janela do produto.</span></div>
+        <div class="f-group full"><label class="checkbox-row"><input type="checkbox" ${d.featured?'checked':''} onchange="eSet('featured',this.checked)"> ⭐ Destaque: aparece primeiro na loja e nas vitrines</label></div>
+        <div class="f-group full"><label class="checkbox-row"><input type="checkbox" ${d.hidden?'checked':''} onchange="eSet('hidden',this.checked)"> 🙈 Ocultar do site (rascunho ou sem estoque)</label></div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-side">
+    <div class="pv-card"><div class="lbl">Prévia do cartão no site</div><div id="edPrev">${devPreview(d)}</div></div>
+    <div class="pv-card"><div class="lbl">📍 Onde aparece</div><div class="wh-list" id="edWhere">${whereProduct(d)}</div></div>
+  </div>`;
+  edRefresh();
+  const drop=document.getElementById('phDrop');
+  ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{ e.preventDefault(); drop.classList.remove('drag'); }));
+  drop.addEventListener('drop',e=>{ if(e.dataTransfer.files.length) phUpload(e.dataTransfer.files); });
 }
-function dSet(i,k,v,full){
-  devices[i][k]=v; markDirty();
-  if(full) renderDevices();
-  else { const el=document.getElementById('dPrev'+i); if(el) el.innerHTML=devPreview(devices[i]); if(k==='name'){ const t=document.querySelector(`#dev-${i} .item-title`); if(t) t.textContent=v||'Novo aparelho'; } }
+function calcInst(){
+  const d=devices[edIdx]; if(!d.price||!d.installments){ notify('Preencha o preço e o número de parcelas.','err'); return; }
+  d.installmentValue=Math.round(d.price/d.installments*100)/100; document.getElementById('eInstV').value=d.installmentValue; markDirty(); edRefresh();
 }
-function dImgUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; dSet(i,'img',v,true); }
-async function dUpload(i,file){
-  if(!file) return;
-  try{ setLoading(true,'Otimizando foto...'); const r=await compressImage(file,600,600,45,true); dSet(i,'img',r.dataUrl,true); notify(`Foto otimizada: ${r.w}×${r.h}px · ${r.kb} KB`, r.kb>60?'err':'ok'); }
-  catch(e){ notify('❌ '+e.message,'err'); }
+async function phUpload(files){
+  const d=devices[edIdx]; if(!d) return;
+  const list=[...files].filter(f=>/^image\//.test(f.type)); if(!list.length){ notify('Escolha arquivos de imagem.','err'); return; }
+  let ok=0;
+  for(const [n,f] of list.entries()){
+    try{
+      setLoading(true,`Preparando foto ${n+1} de ${list.length}...`);
+      const r=await uploadImage(f,{folder:'produtos',name:d.name||f.name.replace(/\.\w+$/,''),maxW:600,maxH:600,kb:45,ghW:1200,ghH:1200,ghKB:220,alpha:true});
+      d.imgs.push(r.url); ok++;
+    }catch(e){ notify('❌ '+e.message,'err'); }
+  }
   setLoading(false);
+  if(ok){ markDirty(); renderEditor(); notify(`${ok} foto${ok>1?'s':''} adicionada${ok>1?'s':''}.${ghReady()?' Aparecem no site ~1 min depois de publicar.':''}`,'ok'); }
 }
-function dMove(i,d){ const j=i+d; if(j<0||j>=devices.length) return; [devices[i],devices[j]]=[devices[j],devices[i]]; markDirty(); renderDevices(); }
-function dDelete(i){ if(!confirm(`Excluir "${devices[i].name||'este aparelho'}"?`)) return; devices.splice(i,1); markDirty(); renderDevices(); }
-function addDevice(){
-  devices.unshift({ op:'vivo', name:'', badge:'', img:'', price:0, oldPrice:0, installments:12, installmentValue:0, link:'', cta:'Comprar agora' });
-  markDirty(); renderDevices();
-  const f=document.querySelector('#dev-0 input'); if(f) f.focus();
+function phAddUrl(){ const v=document.getElementById('phUrl').value.trim(); if(!v) return; devices[edIdx].imgs.push(v); markDirty(); renderEditor(); }
+function phDel(k){ if(!confirm('Remover esta foto do produto?')) return; devices[edIdx].imgs.splice(k,1); markDirty(); renderEditor(); }
+function phMain(k){ const a=devices[edIdx].imgs; a.unshift(a.splice(k,1)[0]); markDirty(); renderEditor(); }
+function phMove(k,dd){ const a=devices[edIdx].imgs, j=k+dd; if(j<0||j>=a.length) return; [a[k],a[j]]=[a[j],a[k]]; markDirty(); renderEditor(); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&edIdx>=0) closeProductEditor(); });
+
+/* ═══════════════════════ LOJA: CATEGORIAS ═══════════════════════ */
+function renderCats(){
+  const el=document.getElementById('catList'); if(!el) return;
+  el.innerHTML=shopCats.map((c,i)=>{ const n=devices.filter(d=>d.cat===c.k).length; return `<div class="cat-row">
+    <input type="text" value="${esc(c.label)}" oninput="shopCats[${i}].label=this.value;markDirty()" aria-label="Nome da categoria">
+    <span class="k">${n} produto${n===1?'':'s'}</span>
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('pFilter').value='${esc(c.k)}';showTab('produtos');renderProducts()">Ver produtos</button>
+    <button class="btn btn-ghost btn-icon" onclick="catMove(${i},-1)" ${i===0?'disabled':''}>↑</button>
+    <button class="btn btn-ghost btn-icon" onclick="catMove(${i},1)" ${i===shopCats.length-1?'disabled':''}>↓</button>
+    <button class="btn btn-danger btn-icon" onclick="catDel(${i})" title="Excluir">🗑</button></div>`; }).join('') || '<div class="empty">Nenhuma categoria.</div>';
+  updateCounts();
+}
+function addCat(silent){
+  const nm=prompt('Nome da nova categoria (ex: Fones de ouvido):'); if(!nm||!nm.trim()) return null;
+  let k=fileSlug(nm); if(shopCats.some(c=>c.k===k)){ if(!silent) notify('Essa categoria já existe.','err'); return k; }
+  shopCats.push({k,label:nm.trim()}); markDirty(); renderCats(); renderProducts(); return k;
+}
+function catMove(i,d){ const j=i+d; if(j<0||j>=shopCats.length) return; [shopCats[i],shopCats[j]]=[shopCats[j],shopCats[i]]; markDirty(); renderCats(); }
+function catDel(i){
+  const c=shopCats[i], n=devices.filter(d=>d.cat===c.k).length;
+  if(!confirm(`Excluir a categoria "${c.label}"?`+(n?`\n\nEla tem ${n} produto(s), que ficarão em “Outros” na loja até você escolher outra categoria.`:''))) return;
+  shopCats.splice(i,1); markDirty(); renderCats(); renderProducts();
+}
+
+/* ═══════════════════════ MAPA DO SITE ═══════════════════════ */
+function renderDash(){
+  const map=document.getElementById('siteMap'); if(!map) return;
+  const live=p=>p.cat==='imperdivel'||p.featured;
+  const vis=devices.filter(d=>!d.hidden&&d.name);
+  const B=(name,sub,tab,count)=>`<div class="map-block${tab?' edit':' fixed'}" ${tab?`onclick="showTab('${tab}')"`:''}><div class="bn">${name}${sub?`<small>${sub}</small>`:''}</div>${count!=null?`<span class="bc">${count}</span>`:''}${tab?'<span class="bgo">Editar →</span>':''}</div>`;
+  const P=(ico,title,file,blocks)=>`<div class="map-card"><div class="map-head"><span class="mi">${ico}</span><h4>${title}<small>${file}</small></h4><a href="${file}" target="_blank">Abrir ↗</a></div><div class="map-blocks">${blocks.join('')}</div></div>`;
+  map.innerHTML=[
+    P('🏠','Página inicial','index.html',[B('Banner do topo','faixa larga de imagem','banners',banners.length),B('Atalhos e busca','texto fixo'),B('Operadoras','blocos com serviços de cada uma','operadoras',operators.length),B('Ofertas imperdíveis','planos 🔥 ou em destaque','planos',plans.filter(live).length),B('Diferenciais e perguntas frequentes','texto fixo'),B('Clientes','faixa de logos','clientes',clients.length)]),
+    P('📱','Telefonia móvel','movel.html',[B('Recomendador de plano','usa os planos cadastrados','planos',null),B('Lista de planos e filtros','todos os planos móveis','planos',plans.filter(p=>p.cat!=='internet').length),B('Vitrine de celulares','produtos da categoria Celulares','produtos',vis.filter(d=>d.cat==='celulares').length)]),
+    P('🌐','Internet e Fibra','internet.html',[B('Planos de internet','categorias Banda larga e Combo','planos',plans.filter(p=>p.cat==='internet'||p.cat==='combo').length),B('Textos e vantagens','texto fixo')]),
+    P('🛍','Loja','loja.html',[B('Filtros de categoria','botões no topo da loja','categorias',shopCats.length),B('Produtos','celulares, caixas de som, acessórios…','produtos',vis.length),B('Janela do produto','fotos, ficha técnica, adicionar ao pedido','produtos',null)]),
+    P('🧩','Soluções empresariais','solucoes.html',[B('Soluções (chips, eSIM, roaming…)','texto fixo'),B('Vitrine de aparelhos','produtos em destaque','produtos',vis.length)]),
+    P('☎️','PABX Virtual e Auditoria','pabx.html · auditoria.html',[B('Textos, vantagens e formulários','texto fixo — pedidos chegam por e-mail')])
+  ].join('');
+  const st=[];
+  st.push(cloudOK===false?'<div class="status bad"><span class="dot"></span>Nuvem: sem conexão (usando dados padrão)</div>':cloudOK?`<div class="status ok"><span class="dot"></span>Nuvem conectada${lastLoad?' · lida às '+lastLoad.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div>`:'<div class="status"><span class="dot"></span>Nuvem: conectando…</div>');
+  if(cloudEmpty) st.push('<div class="status warn"><span class="dot"></span>A nuvem ainda está sem planos: o site mostra os planos padrão. Clique em Salvar e publicar para gravar.</div>');
+  st.push(ghReady()?'<div class="status ok"><span class="dot"></span>Fotos no GitHub: configurado</div>':`<div class="status warn"><span class="dot"></span>Fotos no GitHub: não configurado <button class="btn btn-ghost btn-sm" onclick="showTab('config')">Configurar</button></div>`);
+  if(dirty) st.push('<div class="status warn"><span class="dot"></span>Há alterações não publicadas</div>');
+  const sr=document.getElementById('statusRow'); if(sr) sr.innerHTML=st.join('');
+}
+
+/* ═══════════════════════ CONFIGURAÇÕES ═══════════════════════ */
+function renderConfig(){
+  const c=ghCfg();
+  document.getElementById('ghToken').value=c.token||'';
+  document.getElementById('ghRepo').value=c.repo;
+  document.getElementById('ghBranch').value=c.branch;
+  const p=document.getElementById('ghPill'); p.textContent=c.token?'configurado':'não configurado'; p.className='pill '+(c.token?'':'y');
+  const kb=Math.round(new Blob([JSON.stringify(buildRecord())]).size/1024);
+  document.getElementById('cloudInfo').innerHTML=`Tamanho atual dos dados: <strong>${kb} KB</strong> (limite aproximado: 100 KB${kb>80?' — ⚠️ perto do limite: prefira fotos no GitHub':''}).`;
+}
+function downloadBackup(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(buildRecord(),null,2)],{type:'application/json'}));
+  a.download=`fatura-expert-site-${new Date().toISOString().slice(0,10)}.json`; a.click();
+}
+function restoreBackup(file){
+  if(!file) return;
+  const fr=new FileReader();
+  fr.onload=()=>{ try{ const rec=JSON.parse(fr.result); if(!rec||typeof rec!=='object'||!('plans' in rec)) throw new Error('arquivo não é uma cópia do painel');
+    if(!confirm('Substituir os dados do painel por esta cópia? (só vai para o site ao clicar em Salvar e publicar)')) return;
+    applyRecord(rec); renderAll(); markDirty(); notify('Cópia carregada. Confira e clique em 💾 Salvar e publicar.','ok'); }
+    catch(e){ notify('❌ '+e.message,'err'); } };
+  fr.readAsText(file);
 }
 
 /* ═══════════════════════ CLIENTES ═══════════════════════ */
@@ -1014,7 +1528,7 @@ function renderClients(){
   const el=document.getElementById('clientList');
   el.innerHTML = clients.map((c,i)=>`
     <div class="client-card">
-      <div class="client-logo">${c.logo?`<img src="${esc(c.logo)}" alt="">`:`<span>${esc(c.name||'Logo')}</span>`}</div>
+      <div class="client-logo">${c.logo?`<img src="${esc(imgSrc(c.logo))}" alt="">`:`<span>${esc(c.name||'Logo')}</span>`}</div>
       <div class="f-group"><label class="f-label">Nome da empresa</label><input type="text" value="${esc(c.name)}" oninput="cSet(${i},'name',this.value)"></div>
       <div class="img-field"><input type="text" value="${esc(imgLabel(c.logo))}" placeholder="Link da logo" onchange="cLogoUrl(${i},this.value)">
         <label class="btn btn-ghost upload-btn">⬆<input type="file" accept="image/*" onchange="cUpload(${i},this.files[0])"></label></div>
@@ -1029,7 +1543,7 @@ function cSet(i,k,v){ clients[i][k]=v; markDirty(); if(k==='logo') renderClients
 function cLogoUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; cSet(i,'logo',v); }
 async function cUpload(i,file){
   if(!file) return;
-  try{ setLoading(true,'Otimizando logo...'); const r=await compressImage(file,320,120,20,true); cSet(i,'logo',r.dataUrl); notify(`Logo otimizada: ${r.kb} KB`,'ok'); }
+  try{ setLoading(true,'Otimizando logo...'); const r=await uploadImage(file,{folder:'clientes',name:clients[i].name,maxW:320,maxH:120,kb:20,ghW:600,ghH:220,ghKB:60,alpha:true}); cSet(i,'logo',r.url); notify(r.gh?'Logo salva no site.':`Logo otimizada: ${r.kb} KB`,'ok'); }
   catch(e){ notify('❌ '+e.message,'err'); }
   setLoading(false);
 }
@@ -1039,12 +1553,12 @@ function addClient(){ clients.push({name:'',logo:''}); markDirty(); renderClient
 
 /* ─── RESET ─── */
 function resetToDefault(what) {
-  const names={plans:'os planos',banners:'os banners',operators:'as operadoras',devices:'os aparelhos'};
+  const names={plans:'os planos',banners:'os banners',operators:'as operadoras',devices:'os produtos da loja'};
   if (!confirm(`Restaurar ${names[what]} para o padrão original? (só será publicado ao clicar em Salvar)`)) return;
   if(what==='plans'){ plans = clone(PLANS_DEFAULT).map((p, i) => ({ ...p, _id: i })); nextId = plans.length; clearForm(); }
   if(what==='banners') banners = clone(BANNERS_DEFAULT);
   if(what==='operators') operators = clone(OPERATORS_DEFAULT);
-  if(what==='devices') devices = clone(DEVICES_DEFAULT);
+  if(what==='devices'){ devices = clone(DEVICES_DEFAULT).map(normProduct); shopCats = clone(SHOPCATS_DEFAULT); }
   renderAll(); markDirty();
   notify('Padrão restaurado. Clique em 💾 Salvar e publicar para aplicar na loja.', 'ok');
 }
