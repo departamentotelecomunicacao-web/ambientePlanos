@@ -3,144 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fatura Expert — Painel de Planos</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Fatura Expert — Painel do Site</title>
+<link rel="icon" href="img/logo-fatura-expert.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{
+  --cyan:#00AFEF;--blue:#0078C8;--logo:#3397D1;--yellow:#FFCC29;--ink:#282829;
+  --bg:#F3F6FA;--white:#fff;--text:#282829;--soft:#5E6B7A;--muted:#8B97A6;--border:#E3EAF1;
+  --ok:#16A34A;--err:#C62828;
+}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:#F4F6FB;color:#0D1B35;min-height:100vh;}
-a{text-decoration:none;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;}
+img{display:block;max-width:100%;}
 
 /* ── TOP BAR ── */
-.topbar{background:#fff;border-bottom:1px solid #E2E8F4;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(13,27,53,.06);}
-.topbar-brand{font-family:'Sora',sans-serif;font-weight:800;font-size:1.1rem;color:#0D1B35;}
-.topbar-brand span{color:#2563EB;}
-.topbar-actions{display:flex;gap:8px;align-items:center;}
-.btn{border:none;border-radius:9px;padding:9px 16px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .18s;display:inline-flex;align-items:center;gap:6px;}
-.btn-primary{background:linear-gradient(135deg,#2563EB,#3A7BD5);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.22);}
-.btn-primary:hover{box-shadow:0 4px 14px rgba(37,99,235,.32);transform:translateY(-1px);}
-.btn-danger{background:#FFF0F0;color:#cc0000;border:1px solid #FFBCBC;}
-.btn-danger:hover{background:#FFE0E0;}
-.btn-ghost{background:#F0F5FF;color:#2563EB;border:1px solid #C7D9FF;}
-.btn-ghost:hover{background:#E0ECFF;}
-.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;}
-.btn-success:hover{transform:translateY(-1px);}
-.btn-sm{padding:6px 11px;font-size:.74rem;}
-.btn-preview{background:#0D1B35;color:#fff;border-radius:9px;padding:9px 16px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .18s;display:inline-flex;align-items:center;gap:6px;}
-.btn-preview:hover{background:#1A2B4A;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.topbar-accent{height:4px;background:linear-gradient(90deg,var(--cyan),var(--blue) 70%,var(--yellow));}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.topbar-logo{height:38px;width:auto;}
+.topbar-title{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;color:var(--soft);padding-left:14px;border-left:1px solid var(--border);}
+.topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.dirty-pill{display:none;align-items:center;gap:6px;font-size:.76rem;font-weight:700;color:#8A5A00;background:#FFF6D6;border:1px solid #FFE08A;border-radius:50px;padding:5px 11px;}
+.dirty-pill.show{display:inline-flex;}
+.dirty-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:#F5A300;}
+
+.btn{border:none;border-radius:10px;padding:10px 16px;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;}
+.btn:disabled{opacity:.55;cursor:not-allowed;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover:not(:disabled){background:var(--cyan);}
+.btn-save{background:var(--yellow);color:var(--ink);box-shadow:0 3px 10px rgba(255,204,41,.35);}
+.btn-save:hover:not(:disabled){background:#FFD95C;}
+.btn-dark{background:var(--ink);color:#fff;}
+.btn-dark:hover{background:#000;}
+.btn-ghost{background:#EEF7FC;color:var(--blue);border:1px solid #CDE8F7;}
+.btn-ghost:hover{background:#E0F1FB;}
+.btn-danger{background:#FFF1F1;color:var(--err);border:1px solid #FFCDCD;}
+.btn-danger:hover{background:#FFE3E3;}
+.btn-sm{padding:7px 11px;font-size:.76rem;border-radius:8px;}
+.btn-icon{width:32px;height:32px;padding:0;border-radius:8px;}
+.logout-btn{background:none;border:1px solid var(--border);border-radius:50px;padding:7px 13px;font-size:.76rem;font-weight:600;color:var(--soft);cursor:pointer;}
+.logout-btn:hover{border-color:var(--err);color:var(--err);}
 
 /* ── LAYOUT ── */
-.main{max-width:1100px;margin:0 auto;padding:24px 20px 60px;}
-.page-title{font-family:'Sora',sans-serif;font-weight:800;font-size:1.4rem;color:#0D1B35;margin-bottom:4px;}
-.page-sub{font-size:.82rem;color:#5A6B8A;margin-bottom:24px;}
-
-/* ── STATS ROW ── */
-.stats-row{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
-.stat-card{background:#fff;border:1px solid #E2E8F4;border-radius:12px;padding:14px 18px;flex:1;min-width:120px;box-shadow:0 1px 6px rgba(13,27,53,.05);}
-.stat-val{font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;color:#0D1B35;}
-.stat-lbl{font-size:.72rem;color:#5A6B8A;margin-top:2px;}
+.main{max-width:1180px;margin:0 auto;padding:22px 20px 80px;}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px;margin-bottom:20px;overflow-x:auto;}
+.tab{flex:1;min-width:max-content;border:none;background:none;border-radius:10px;padding:11px 16px;font-size:.9rem;font-weight:700;color:var(--soft);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+.tab:hover{color:var(--blue);background:#F4FAFE;}
+.tab.active{background:var(--blue);color:#fff;}
+.tab .count{font-size:.72rem;background:rgba(0,0,0,.08);padding:1px 8px;border-radius:50px;}
+.tab.active .count{background:rgba(255,255,255,.22);}
+.pane{display:none;}
+.pane.active{display:block;}
+.pane-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.page-title{font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;}
+.page-sub{font-size:.84rem;color:var(--soft);margin-top:3px;max-width:720px;line-height:1.5;}
 
 /* ── NOTIFICATION ── */
-.notif{display:none;padding:11px 16px;border-radius:10px;font-size:.82rem;font-weight:600;margin-bottom:16px;align-items:center;gap:8px;}
-.notif.show{display:flex;}
-.notif.ok{background:#F0FBF4;border:1px solid #A7E8C0;color:#166534;}
-.notif.err{background:#FFF0F0;border:1px solid #FFBCBC;color:#cc0000;}
+.notif{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:600;padding:12px 18px;border-radius:12px;font-size:.86rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:all .25s;max-width:min(92vw,560px);}
+.notif.show{opacity:1;transform:translateX(-50%);pointer-events:auto;}
+.notif.ok{background:#0F5132;color:#fff;}
+.notif.err{background:var(--err);color:#fff;}
 
-/* ── PLAN LIST ── */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;}
-.section-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:#5A6B8A;display:flex;align-items:center;gap:6px;}
-.section-title::after{content:'';flex:1;height:1px;background:#E2E8F4;}
-.plan-list{display:flex;flex-direction:column;gap:8px;margin-bottom:32px;}
-.plan-row{background:#fff;border:1px solid #E2E8F4;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(13,27,53,.04);transition:border-color .18s;}
-.plan-row:hover{border-color:#C7D9FF;}
-.plan-row-op{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.62rem;flex-shrink:0;line-height:1.1;text-align:center;}
-.op-vivo{background:#f0ebff;color:#6610f2;border:1px solid rgba(102,16,242,.2);}
-.op-claro{background:#fff0f0;color:#e61e1e;border:1px solid rgba(230,30,30,.2);}
+/* ── STATS ── */
+.stats-row{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:110px;}
+.stat-val{font-family:'Sora',sans-serif;font-weight:800;font-size:1.45rem;}
+.stat-lbl{font-size:.72rem;color:var(--soft);margin-top:2px;}
+
+/* ── LISTS ── */
+.section-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--soft);display:flex;align-items:center;gap:8px;margin:6px 0 10px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.plan-list{display:flex;flex-direction:column;gap:8px;margin-bottom:26px;}
+.plan-row{background:#fff;border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:12px;transition:border-color .18s;}
+.plan-row:hover{border-color:#BFE3F6;}
+.plan-row.editing{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,120,200,.12);}
+.op-badge{min-width:44px;height:36px;padding:0 6px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.6rem;flex-shrink:0;text-align:center;line-height:1.1;}
 .plan-row-info{flex:1;min-width:0;}
-.plan-row-name{font-weight:700;font-size:.86rem;color:#0D1B35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.plan-row-meta{font-size:.7rem;color:#5A6B8A;margin-top:2px;display:flex;gap:8px;flex-wrap:wrap;}
-.meta-badge{display:inline-flex;align-items:center;background:#F0F5FF;border-radius:50px;padding:1px 8px;font-size:.65rem;font-weight:600;color:#2563EB;}
-.meta-badge.imperdivel{background:#fce4ec;color:#c2185b;}
-.meta-badge.passaporte{background:#E0F5EE;color:#0E7C66;}
-.meta-badge.combo{background:#ede9fe;color:#7c3aed;}
-.meta-badge.movel{background:#EEF4FF;color:#2563EB;}
-.meta-badge.internet{background:#e0f7fa;color:#0891b2;}
-.plan-row-price{font-family:'Sora',sans-serif;font-weight:800;font-size:.96rem;color:#0D1B35;flex-shrink:0;text-align:right;}
-.plan-row-price small{font-size:.62rem;color:#5A6B8A;font-weight:500;display:block;}
-.featured-dot{width:7px;height:7px;border-radius:50%;background:#FF6B1A;flex-shrink:0;title:'Destaque';}
-.plan-row-actions{display:flex;gap:6px;flex-shrink:0;}
+.plan-row-name{font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.plan-row-meta{font-size:.72rem;color:var(--soft);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.meta-badge{display:inline-flex;align-items:center;border-radius:50px;padding:1px 8px;font-size:.66rem;font-weight:700;background:#EEF7FC;color:var(--blue);}
+.meta-badge.imperdivel{background:#FFF6D6;color:#8A5A00;}
+.meta-badge.combo{background:#EFEAFE;color:#6D3FD8;}
+.meta-badge.internet{background:#E3F7FB;color:#0E7490;}
+.meta-badge.passaporte{background:#E3F6EE;color:#0E7C66;}
+.plan-row-price{font-family:'Sora',sans-serif;font-weight:800;font-size:.95rem;flex-shrink:0;text-align:right;}
+.plan-row-price small{font-size:.62rem;color:var(--soft);font-weight:500;display:block;}
+.featured-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px #FFF3C4;flex-shrink:0;}
+.row-actions{display:flex;gap:6px;flex-shrink:0;}
 
-/* ── ADD FORM ── */
-.add-form-card{background:#fff;border:1.5px solid #C7D9FF;border-radius:16px;padding:22px 22px 18px;box-shadow:0 2px 12px rgba(37,99,235,.07);}
-.add-form-card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:#0D1B35;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+/* ── FORMS ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px;}
+.card + .card{margin-top:14px;}
+.card h3{font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:14px;}
-.f-group{display:flex;flex-direction:column;gap:4px;}
+.f-group{display:flex;flex-direction:column;gap:4px;min-width:0;}
 .f-group.full{grid-column:1/-1;}
-.f-label{font-size:.72rem;font-weight:600;color:#5A6B8A;}
-.f-label span{color:#2563EB;}
-input,select,textarea{background:#F8FAFF;border:1.5px solid #E2E8F4;border-radius:9px;padding:10px 12px;color:#0D1B35;font-family:'Outfit',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
-input::placeholder,textarea::placeholder{color:#8A9BB8;}
-input:focus,select:focus,textarea:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.1);background:#fff;}
-textarea{resize:vertical;min-height:72px;}
-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235A6B8A' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
-.checkbox-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#F8FAFF;border:1.5px solid #E2E8F4;border-radius:9px;cursor:pointer;}
-.checkbox-row input[type=checkbox]{width:16px;height:16px;accent-color:#FF6B1A;cursor:pointer;flex-shrink:0;}
-.checkbox-row label{font-size:.84rem;color:#0D1B35;cursor:pointer;font-weight:500;}
-.hint{font-size:.68rem;color:#8A9BB8;margin-top:3px;}
+.f-group.half{grid-column:span 2;}
+.f-label{font-size:.72rem;font-weight:700;color:var(--soft);}
+.f-label span{color:var(--blue);}
+input,select,textarea{background:#F8FBFD;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+input::placeholder,textarea::placeholder{color:var(--muted);}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,175,239,.14);background:#fff;}
+input[type=color]{padding:3px;height:42px;cursor:pointer;}
+textarea{resize:vertical;min-height:76px;line-height:1.45;}
+select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235E6B7A' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;}
+.checkbox-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#F8FBFD;border:1.5px solid var(--border);border-radius:9px;cursor:pointer;font-size:.86rem;font-weight:500;}
+.checkbox-row input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer;flex-shrink:0;}
+.hint{font-size:.7rem;color:var(--muted);line-height:1.4;}
 .form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+.img-field{display:flex;gap:6px;}
+.img-field input{flex:1;}
+.upload-btn{position:relative;overflow:hidden;}
+.upload-btn input{position:absolute;inset:0;opacity:0;cursor:pointer;}
 
-/* ── RESET CONFIRM ── */
-.danger-zone{margin-top:28px;padding:16px 18px;background:#FFF8F5;border:1.5px solid #FFD5B8;border-radius:12px;}
-.danger-zone h4{font-size:.8rem;font-weight:700;color:#cc4400;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-.danger-zone p{font-size:.74rem;color:#5A6B8A;margin-bottom:10px;line-height:1.6;}
+/* ── ITEM CARDS (banners / operadoras / clientes) ── */
+.items{display:flex;flex-direction:column;gap:14px;}
+.item{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.item-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);background:#FAFCFE;}
+.item-num{width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.item-title{font-weight:700;font-size:.9rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.item-body{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;}
+.item-body.single{grid-template-columns:1fr;}
+.add-bar{display:flex;justify-content:center;margin-top:14px;}
+.add-bar .btn{padding:12px 22px;}
+.seg{display:inline-flex;background:#F1F5F9;border-radius:10px;padding:4px;gap:4px;}
+.seg button{border:none;background:none;padding:7px 12px;border-radius:7px;font-size:.8rem;font-weight:700;color:var(--soft);cursor:pointer;}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.08);}
 
-/* ── LOGIN OVERLAY ── */
-.login-overlay{position:fixed;inset:0;z-index:999;background:#F4F6FB;display:flex;align-items:center;justify-content:center;padding:20px;}
-.login-card{background:#fff;border:1.5px solid #E2E8F4;border-radius:20px;padding:36px 32px 28px;width:100%;max-width:380px;box-shadow:0 8px 40px rgba(13,27,53,.12);}
-.login-logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;color:#0D1B35;text-align:center;margin-bottom:4px;}
-.login-logo span{color:#2563EB;}
-.login-sub{text-align:center;font-size:.78rem;color:#5A6B8A;margin-bottom:28px;}
-.login-field{display:flex;flex-direction:column;gap:4px;margin-bottom:13px;}
-.login-field label{font-size:.72rem;font-weight:600;color:#5A6B8A;}
-.login-field input{background:#F8FAFF;border:1.5px solid #E2E8F4;border-radius:10px;padding:12px 14px;color:#0D1B35;font-family:'Outfit',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
-.login-field input:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.1);background:#fff;}
-.login-err{background:#FFF0F0;border:1px solid #FFBCBC;border-radius:8px;padding:9px 13px;font-size:.78rem;color:#cc0000;text-align:center;display:none;margin-bottom:10px;}
+/* ── PRÉVIA DO BANNER (mesmo visual da loja) ── */
+.pv-wrap{display:flex;flex-direction:column;gap:10px;}
+.pv-label{font-size:.7rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;}
+.pv-box{position:relative;width:100%;overflow:hidden;border-radius:14px;box-shadow:0 8px 22px rgba(11,42,69,.14);background:#DDEFF8;}
+.pv-box.desk{aspect-ratio:3/1;}
+.pv-box.mob{width:46%;aspect-ratio:4/3;border-radius:10px;}
+.pv-row{display:flex;gap:12px;align-items:flex-end;}
+.pv-scale{position:absolute;left:0;top:0;transform-origin:0 0;}
+.pv-desk-inner{width:1200px;height:400px;}
+.pv-mob-inner{width:343px;height:257px;}
+.pv-note{font-size:.7rem;color:var(--muted);flex:1;line-height:1.45;}
+/* slide */
+.s-img{position:absolute;inset:0;}
+.s-img .bg-blur{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.2);opacity:.85;}
+.s-img img{position:relative;width:100%;height:100%;object-fit:cover;}
+.s-img.contain img{object-fit:contain;}
+.fit-left img{object-position:left center;} .fit-right img{object-position:right center;}
+.fit-top img{object-position:center top;} .fit-bottom img{object-position:center bottom;}
+.s-img.fit-contain img{object-fit:contain;}
+.s-cta{position:absolute;left:5%;bottom:13%;}
+.mob .s-cta{left:50%;transform:translateX(-50%);}
+.s-art{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:0 6%;color:#fff;overflow:hidden;font-family:'Outfit',sans-serif;}
+.mob .s-art{grid-template-columns:1fr;padding:22px 22px 30px;align-items:center;}
+.s-art.t-azul{background:radial-gradient(ellipse 60% 90% at 85% 50%,rgba(255,255,255,.18),transparent 60%),linear-gradient(115deg,#0068B3,#0090DA 48%,#00AFEF);}
+.s-art.t-escuro{background:radial-gradient(ellipse 55% 85% at 82% 45%,rgba(0,175,239,.35),transparent 62%),linear-gradient(115deg,#1D1D1F,#282829 40%,#0B3A5C);}
+.s-art.t-amarelo{color:var(--ink);background:radial-gradient(ellipse 55% 85% at 85% 50%,rgba(255,255,255,.45),transparent 62%),linear-gradient(115deg,#FFC107,#FFCC29 45%,#FFE38A);}
+.s-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:50px;margin-bottom:14px;}
+.t-amarelo .s-tag{background:rgba(40,40,41,.08);border-color:rgba(40,40,41,.16);}
+.s-hl{font-family:'Sora',sans-serif;font-weight:800;font-size:84px;line-height:.95;letter-spacing:-2px;margin-right:14px;}
+.mob .s-hl{font-size:44px;letter-spacing:-1px;}
+.s-title{font-family:'Sora',sans-serif;font-weight:700;font-size:28px;line-height:1.15;}
+.mob .s-title{font-size:17px;}
+.s-head{display:flex;align-items:baseline;flex-wrap:wrap;margin-bottom:10px;}
+.s-sub{font-size:16px;opacity:.9;line-height:1.5;max-width:470px;margin-bottom:22px;}
+.mob .s-sub{font-size:12px;margin-bottom:12px;}
+.s-btn{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);border-radius:12px;padding:14px 26px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;}
+.mob .s-btn{padding:9px 14px;font-size:12px;border-radius:9px;}
+.t-amarelo .s-btn{background:var(--ink);color:#fff;}
+.s-vis{display:flex;align-items:center;justify-content:center;}
+.mob .s-vis{display:none;}
+.s-vis svg{width:300px;height:auto;filter:drop-shadow(0 20px 36px rgba(0,0,0,.22));}
+
+/* ── OPERADORAS ── */
+.op-prev{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;min-height:120px;border:1.5px solid var(--border);border-radius:16px;position:relative;overflow:hidden;padding:16px;}
+.op-prev::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:var(--op);}
+.op-prev.dark{background:linear-gradient(150deg,#282829,#0B3A5C);border-color:transparent;color:#fff;}
+.op-prev.dark::before{background:var(--yellow);}
+.op-prev .word{font-family:'Sora',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.8px;color:var(--op);}
+.op-prev img{max-height:44px;max-width:80%;object-fit:contain;}
+.op-prev small{font-size:.74rem;color:var(--soft);}
+.op-prev.dark small{color:rgba(255,255,255,.7);}
+.svc-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;justify-content:center;}
+.svc-list span{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:50px;background:var(--op-soft);color:var(--op);}
+.op-prev.dark .svc-list span{background:rgba(255,255,255,.12);color:#fff;}
+
+/* ── CLIENTES ── */
+.clients-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.client-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;}
+.client-logo{height:76px;border:1.5px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;background:#FAFCFE;}
+.client-logo img{max-height:56px;max-width:100%;object-fit:contain;}
+.client-logo span{font-family:'Sora',sans-serif;font-weight:700;color:var(--soft);}
+
+/* ── APARELHOS ── */
+.dev-prev{border:1.5px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;max-width:280px;}
+.dev-prev .im{height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;border-radius:12px;background:#F7FAFD;}
+.dev-prev .im img{max-height:100%;max-width:100%;object-fit:contain;}
+.dev-prev .bd{align-self:flex-start;font-size:.64rem;font-weight:800;text-transform:uppercase;color:#fff;padding:3px 8px;border-radius:5px;margin-bottom:6px;}
+.dev-prev .nm{font-family:'Sora',sans-serif;font-weight:600;font-size:.92rem;margin-bottom:10px;}
+.dev-prev .old{font-size:.74rem;color:var(--muted);text-decoration:line-through;}
+.dev-prev .pr{font-size:1.2rem;}
+.dev-prev .pr b{font-family:'Sora',sans-serif;}
+.dev-prev .in{font-size:.76rem;color:var(--soft);margin-top:2px;}
+.dev-prev .bt{margin-top:14px;align-self:flex-start;color:#fff;border-radius:9px;padding:9px 16px;font-weight:700;font-size:.82rem;}
+
+/* ── DANGER ZONE ── */
+.danger-zone{margin-top:28px;padding:14px 16px;background:#FFF8F5;border:1.5px solid #FFD9C2;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.danger-zone p{font-size:.78rem;color:var(--soft);line-height:1.5;}
+.danger-zone strong{color:#B34700;}
+
+/* ── LOGIN ── */
+.login-overlay{position:fixed;inset:0;z-index:999;background:linear-gradient(140deg,#EAF6FD,#F3F6FA 50%,#FFF8E1);display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:34px 30px 26px;width:100%;max-width:380px;box-shadow:0 18px 50px rgba(11,42,69,.14);}
+.login-logo{height:54px;width:auto;margin:0 auto 6px;}
+.login-sub{text-align:center;font-size:.8rem;color:var(--soft);margin-bottom:24px;}
+.login-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.login-field label{font-size:.72rem;font-weight:700;color:var(--soft);}
+.login-err{background:#FFF1F1;border:1px solid #FFCDCD;border-radius:8px;padding:9px 13px;font-size:.78rem;color:var(--err);text-align:center;display:none;margin-bottom:10px;}
 .login-err.show{display:block;}
-.login-btn{width:100%;background:linear-gradient(135deg,#2563EB,#3A7BD5);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.92rem;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif;box-shadow:0 3px 12px rgba(37,99,235,.28);transition:transform .2s,box-shadow .2s;margin-top:4px;}
-.login-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(37,99,235,.38);}
-.login-footer{text-align:center;font-size:.68rem;color:#8A9BB8;margin-top:18px;}
-.logout-btn{background:none;border:1px solid #E2E8F4;border-radius:50px;padding:5px 12px;font-size:.72rem;font-weight:600;color:#5A6B8A;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .18s;}
-.logout-btn:hover{border-color:#cc0000;color:#cc0000;}
-
-/* ── BIN ID BANNER ── */
-.bin-banner{display:none;background:#F0FBF4;border:1.5px solid #A7E8C0;border-radius:12px;padding:13px 16px;margin-bottom:18px;gap:10px;align-items:flex-start;flex-wrap:wrap;}
-.bin-banner.show{display:flex;}
-.bin-banner-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
-.bin-banner-body{flex:1;min-width:0;}
-.bin-banner-title{font-size:.78rem;font-weight:700;color:#166534;margin-bottom:4px;}
-.bin-banner-id{font-family:monospace;font-size:.82rem;background:#fff;border:1px solid #A7E8C0;border-radius:6px;padding:5px 10px;color:#0D1B35;word-break:break-all;user-select:all;cursor:pointer;}
-.bin-banner-hint{font-size:.68rem;color:#5A6B8A;margin-top:4px;}
+.login-btn{width:100%;margin-top:4px;padding:13px;font-size:.92rem;}
+.login-footer{text-align:center;font-size:.7rem;color:var(--muted);margin-top:16px;}
 
 /* ── LOADING ── */
-.loading-overlay{display:none;position:fixed;inset:0;background:rgba(244,246,251,.85);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(243,246,250,.85);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
 .loading-overlay.show{display:flex;}
-.loading-spinner{width:38px;height:38px;border:3px solid #E2E8F4;border-top-color:#2563EB;border-radius:50%;animation:spin .7s linear infinite;}
-.loading-text{font-size:.84rem;color:#5A6B8A;font-weight:600;}
+.loading-spinner{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;}
+.loading-text{font-size:.86rem;color:var(--soft);font-weight:600;}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+@media(max-width:820px){
+  .item-body{grid-template-columns:1fr;}
+  .f-group.half{grid-column:1/-1;}
+  .topbar-title{display:none;}
+}
 @media(max-width:640px){
-  .topbar{padding:11px 14px;}
-  .main{padding:16px 12px 60px;}
+  .main{padding:16px 12px 80px;}
   .plan-row-price{display:none;}
-  .plan-row-actions .btn-sm:not(.btn-danger){display:none;}
+  .topbar-inner{padding:10px 12px;}
+  .topbar-logo{height:30px;}
 }
 </style>
 <script src="plans-data.js"></script>
 </head>
-<!-- LOGIN OVERLAY -->
+<body>
+
+<!-- LOGIN -->
 <div class="login-overlay" id="loginOverlay">
   <div class="login-card">
-    <div class="login-logo"><span>Fatura</span> Expert</div>
-    <div class="login-sub">Painel de gerenciamento de planos</div>
+    <img class="login-logo" src="img/logo-fatura-expert.png" alt="Fatura Expert">
+    <div class="login-sub">Painel de gerenciamento do site</div>
     <div class="login-field">
       <label for="loginUser">Usuário</label>
       <input type="text" id="loginUser" placeholder="Digite seu usuário" autocomplete="username"/>
@@ -150,131 +260,176 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
       <input type="password" id="loginPass" placeholder="Digite sua senha" autocomplete="current-password"/>
     </div>
     <div class="login-err" id="loginErr">Usuário ou senha incorretos.</div>
-    <button class="login-btn" onclick="doLogin()">Entrar</button>
+    <button class="btn btn-primary login-btn" onclick="doLogin()">Entrar</button>
     <div class="login-footer">🔒 Acesso restrito — Fatura Expert</div>
   </div>
 </div>
 
-<!-- LOADING OVERLAY -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loading-spinner"></div>
   <div class="loading-text" id="loadingText">Conectando à nuvem...</div>
 </div>
-<body>
 
 <!-- TOP BAR -->
-<div class="topbar">
-  <div class="topbar-brand"><span>Fatura</span> Expert — Painel Admin</div>
-  <div class="topbar-actions">
-    <a class="btn-preview" href="index.html" target="_blank">👁 Ver loja</a>
-    <button class="btn btn-success" id="saveBtn" onclick="saveAndApply()">💾 Salvar alterações</button>
-    <button class="logout-btn" onclick="doLogout()" title="Sair">🚪 Sair</button>
+<header class="topbar">
+  <div class="topbar-accent"></div>
+  <div class="topbar-inner">
+    <img class="topbar-logo" src="img/logo-fatura-expert.png" alt="Fatura Expert">
+    <div class="topbar-title">Painel do site</div>
+    <div class="topbar-actions">
+      <span class="dirty-pill" id="dirtyPill">Alterações não salvas</span>
+      <a class="btn btn-dark" href="index.html" target="_blank">👁 Ver loja</a>
+      <button class="btn btn-save" id="saveBtn" onclick="saveAndApply()">💾 Salvar e publicar</button>
+      <button class="logout-btn" onclick="doLogout()" title="Sair">Sair</button>
+    </div>
   </div>
-</div>
+</header>
 
 <div class="main">
-  <div class="page-title">Gerenciar Planos</div>
-  <div class="page-sub">Adicione, edite ou remova planos. Clique em <strong>Salvar alterações</strong> para publicar na loja.</div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="planos" onclick="showTab('planos')">📋 Planos e ofertas <span class="count" id="cntPlanos">0</span></button>
+    <button class="tab" data-tab="aparelhos" onclick="showTab('aparelhos')">📱 Aparelhos <span class="count" id="cntDevices">0</span></button>
+    <button class="tab" data-tab="banners" onclick="showTab('banners')">🖼 Banners <span class="count" id="cntBanners">0</span></button>
+    <button class="tab" data-tab="operadoras" onclick="showTab('operadoras')">📡 Operadoras e serviços <span class="count" id="cntOps">0</span></button>
+    <button class="tab" data-tab="clientes" onclick="showTab('clientes')">🤝 Clientes <span class="count" id="cntClients">0</span></button>
+  </nav>
 
-  <!-- NOTIFICATION -->
-  <div class="notif" id="notif"></div>
-
-  <!-- BIN ID BANNER -->
-  <div class="bin-banner" id="binBanner">
-    <div class="bin-banner-icon">☁️</div>
-    <div class="bin-banner-body">
-      <div class="bin-banner-title">Armazenamento em nuvem configurado! Copie o ID abaixo e envie para atualizar a loja:</div>
-      <div class="bin-banner-id" id="binIdValue" title="Clique para selecionar">—</div>
-      <div class="bin-banner-hint">Cole esse ID no arquivo index.html na variável JSONBIN_BIN_ID (ou envie ao desenvolvedor).</div>
+  <!-- ═══════════ PLANOS ═══════════ -->
+  <section class="pane active" id="pane-planos">
+    <div class="pane-head">
+      <div>
+        <div class="page-title">Planos e ofertas</div>
+        <div class="page-sub">Planos com categoria <strong>🔥 Oferta Imperdível</strong> aparecem primeiro no carrossel “Ofertas imperdíveis”. Os demais aparecem quando o cliente escolhe a operadora (filtro do carrossel ou botão “Ver planos” no bloco da operadora).</div>
+      </div>
     </div>
-  </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="section-title">Planos cadastrados</div>
+    <div class="plan-list" id="planList"></div>
 
-  <!-- STATS -->
-  <div class="stats-row" id="statsRow"></div>
-
-  <!-- PLAN LIST -->
-  <div class="section-header">
-    <div class="section-title" style="flex:1">Planos cadastrados</div>
-  </div>
-  <div class="plan-list" id="planList"></div>
-
-  <!-- ADD PLAN FORM -->
-  <div class="section-header">
-    <div class="section-title" style="flex:1">➕ Adicionar novo plano</div>
-  </div>
-  <div class="add-form-card">
-    <h3>📋 Dados do plano</h3>
-    <div class="form-grid">
-      <div class="f-group">
-        <label class="f-label" for="fOp">Operadora <span>*</span></label>
-        <select id="fOp" onchange="onOpChange()">
-          <!-- opções geradas por renderOpOptions() -->
-        </select>
-        <input type="text" id="fOpNew" placeholder="Nome da nova operadora (ex: TIM)" style="display:none;margin-top:6px;"/>
-        <span class="hint" id="fOpHint" style="display:none;">A operadora será criada ao adicionar o plano.</span>
-      </div>
-      <div class="f-group">
-        <label class="f-label" for="fCat">Categoria <span>*</span></label>
-        <select id="fCat">
-          <option value="imperdivel">🔥 Oferta Imperdível</option>
-          <option value="movel">📱 Móvel</option>
-          <option value="internet">🌐 Banda Larga</option>
-          <option value="combo">📦 Combo</option>
-          <option value="passaporte">✈️ Passaporte</option>
-        </select>
-      </div>
-      <div class="f-group">
-        <label class="f-label" for="fName">Nome do plano <span>*</span></label>
-        <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB – Portabilidade"/>
-      </div>
-      <div class="f-group">
-        <label class="f-label" for="fSpeed">Velocidade / GB <span>*</span></label>
-        <input type="text" id="fSpeed" placeholder="Ex: 30GB ou 800MB+30GB"/>
-        <span class="hint">Use 30GB, 800MB, ou 800MB+30GB para combos</span>
-      </div>
-      <div class="f-group">
-        <label class="f-label" for="fPrice">Preço mensal (R$) <span>*</span></label>
-        <input type="number" id="fPrice" placeholder="49.99" step="0.01" min="0"/>
-      </div>
-      <div class="f-group">
-        <label class="f-label" for="fSub">Subtítulo / descrição curta <span>*</span></label>
-        <input type="text" id="fSub" placeholder="Ex: Melhor custo-benefício para empresas"/>
-      </div>
-      <div class="f-group full">
-        <label class="f-label" for="fFeatures">Benefícios <span>*</span> <span style="color:#8A9BB8;font-weight:400;">(um por linha)</span></label>
-        <textarea id="fFeatures" placeholder="Ligações ilimitadas&#10;30 GB de internet&#10;WhatsApp ilimitado&#10;Skeelo incluso"></textarea>
-      </div>
-      <div class="f-group full">
-        <label class="f-label" for="fHighlight">Benefício em destaque (highlight)</label>
-        <input type="text" id="fHighlight" placeholder="Ex: 30 GB total + apps ilimitados"/>
-        <span class="hint">Cole aqui um dos benefícios acima para destacá-lo no card</span>
-      </div>
-      <div class="f-group full">
-        <div class="checkbox-row">
-          <input type="checkbox" id="fFeatured"/>
-          <label for="fFeatured">⭐ Marcar como DESTAQUE (borda laranja + botão laranja)</label>
+    <div class="section-title" id="formTitle">➕ Adicionar novo plano</div>
+    <div class="card" id="planForm">
+      <div class="form-grid">
+        <div class="f-group">
+          <label class="f-label" for="fOp">Operadora <span>*</span></label>
+          <select id="fOp" onchange="onOpChange()"></select>
+          <input type="text" id="fOpNew" placeholder="Nome da nova operadora (ex: TIM)" style="display:none;margin-top:6px;"/>
+          <span class="hint" id="fOpHint" style="display:none;">A operadora também será criada na aba “Operadoras e serviços”.</span>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fCat">Categoria <span>*</span></label>
+          <select id="fCat">
+            <option value="imperdivel">🔥 Oferta Imperdível</option>
+            <option value="movel">📱 Móvel</option>
+            <option value="internet">🌐 Banda Larga</option>
+            <option value="combo">📦 Combo</option>
+            <option value="passaporte">✈️ Passaporte</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fName">Nome do plano <span>*</span></label>
+          <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB – Portabilidade"/>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fSpeed">Velocidade / GB <span>*</span></label>
+          <input type="text" id="fSpeed" placeholder="Ex: 30GB ou 800MB+30GB"/>
+          <span class="hint">Aparece em destaque no card. Ex.: 30GB, 800MB, 800MB+30GB</span>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fPrice">Preço mensal (R$) <span>*</span></label>
+          <input type="number" id="fPrice" placeholder="49.99" step="0.01" min="0"/>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="fSub">Subtítulo / descrição curta <span>*</span></label>
+          <input type="text" id="fSub" placeholder="Ex: Melhor custo-benefício para empresas"/>
+        </div>
+        <div class="f-group full">
+          <label class="f-label" for="fFeatures">Benefícios <span>*</span> <span style="color:var(--muted);font-weight:500;">(um por linha)</span></label>
+          <textarea id="fFeatures" placeholder="Ligações ilimitadas&#10;30 GB de internet&#10;WhatsApp ilimitado"></textarea>
+        </div>
+        <div class="f-group full">
+          <label class="f-label" for="fHighlight">Benefício em destaque</label>
+          <input type="text" id="fHighlight" placeholder="Ex: 30 GB total + apps ilimitados"/>
+          <span class="hint">Aparece com ✓ verde logo abaixo do nome do plano.</span>
+        </div>
+        <div class="f-group full">
+          <label class="checkbox-row"><input type="checkbox" id="fFeatured"/> ⭐ Marcar como DESTAQUE (borda e botão amarelos, aparece primeiro)</label>
         </div>
       </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="clearForm()">Limpar / cancelar</button>
+        <button class="btn btn-primary" id="addPlanBtn" onclick="addPlan()">➕ Adicionar plano</button>
+      </div>
     </div>
-    <div class="form-actions">
-      <button class="btn btn-ghost" onclick="clearForm()">Limpar</button>
-      <button class="btn btn-primary" id="addPlanBtn" onclick="addPlan()">➕ Adicionar plano</button>
-    </div>
-  </div>
 
-  <!-- DANGER ZONE -->
-  <div class="danger-zone">
-    <h4>⚠️ Zona de risco</h4>
-    <p>Restaura todos os planos para a lista padrão original, apagando qualquer alteração salva.</p>
-    <button class="btn btn-danger btn-sm" onclick="resetToDefault()">🔄 Restaurar planos originais</button>
-  </div>
+    <div class="danger-zone">
+      <p><strong>⚠️ Zona de risco:</strong> restaura a lista de planos padrão original, apagando as alterações de planos salvas.</p>
+      <button class="btn btn-danger btn-sm" onclick="resetToDefault('plans')">🔄 Restaurar planos originais</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ APARELHOS ═══════════ -->
+  <section class="pane" id="pane-aparelhos">
+    <div class="pane-head">
+      <div>
+        <div class="page-title">Aparelhos e dispositivos</div>
+        <div class="page-sub">Vitrine “Celulares e dispositivos” da loja. Use fotos do aparelho com <strong>fundo branco ou transparente</strong> (quadradas, ex.: 600 × 600 px). Se o link de compra ficar vazio, o botão abre o WhatsApp com o nome do aparelho.</div>
+      </div>
+      <button class="btn btn-primary" onclick="addDevice()">➕ Adicionar aparelho</button>
+    </div>
+    <div class="items" id="devList"></div>
+  </section>
+
+  <!-- ═══════════ BANNERS ═══════════ -->
+  <section class="pane" id="pane-banners">
+    <div class="pane-head">
+      <div>
+        <div class="page-title">Banners do topo</div>
+        <div class="page-sub">Use uma <strong>imagem</strong> (recomendado <strong>1600 × 533 px</strong> para computador e <strong>1200 × 900 px</strong> para celular) ou monte um banner <strong>desenhado</strong> com as cores da marca. A prévia mostra exatamente como o banner encaixa na loja, com as bordas arredondadas.</div>
+      </div>
+    </div>
+    <div class="items" id="bannerList"></div>
+    <div class="add-bar"><button class="btn btn-primary" onclick="addBanner()">➕ Adicionar banner</button></div>
+    <div class="danger-zone">
+      <p><strong>⚠️ Zona de risco:</strong> volta aos 3 banners padrão.</p>
+      <button class="btn btn-danger btn-sm" onclick="resetToDefault('banners')">🔄 Restaurar banners padrão</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ OPERADORAS ═══════════ -->
+  <section class="pane" id="pane-operadoras">
+    <div class="pane-head">
+      <div>
+        <div class="page-title">Operadoras e serviços</div>
+        <div class="page-sub">Cada operadora vira um bloco na loja. Ao clicar, abre um dropdown com os serviços (ex.: Voz, Dados). Se a operadora tiver planos cadastrados, o botão “Ver planos” aparece no dropdown.</div>
+      </div>
+    </div>
+    <div class="items" id="opList"></div>
+    <div class="add-bar"><button class="btn btn-primary" onclick="addOperator()">➕ Adicionar operadora</button></div>
+    <div class="danger-zone">
+      <p><strong>⚠️ Zona de risco:</strong> volta às 6 operadoras padrão (Vivo, Claro, Giga, Light, Algar, Fatura Expert).</p>
+      <button class="btn btn-danger btn-sm" onclick="resetToDefault('operators')">🔄 Restaurar operadoras padrão</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ CLIENTES ═══════════ -->
+  <section class="pane" id="pane-clientes">
+    <div class="pane-head">
+      <div>
+        <div class="page-title">Clientes</div>
+        <div class="page-sub">Logos exibidas na faixa “Empresas que confiam na Fatura Expert”. A seção só aparece na loja quando houver pelo menos 1 cliente. Use logos em PNG com fundo transparente.</div>
+      </div>
+      <button class="btn btn-primary" onclick="addClient()">➕ Adicionar cliente</button>
+    </div>
+    <div class="clients-grid" id="clientList"></div>
+  </section>
 </div>
+
+<div class="notif" id="notif"></div>
 
 <script>
 /* ─── LOGIN ─── */
 const _u = 'RGVwYXJ0YW1lbnRv';
 const _p = 'TGlnaHRAMjI1NQ==';
-
 function doLogin() {
   const u = document.getElementById('loginUser').value.trim();
   const p = document.getElementById('loginPass').value;
@@ -290,24 +445,19 @@ function doLogin() {
     document.getElementById('loginPass').focus();
   }
 }
-
 function doLogout() {
+  if (dirty && !confirm('Há alterações não salvas. Sair mesmo assim?')) return;
+  dirty = false;
   sessionStorage.removeItem('fe_auth');
   location.reload();
 }
-
 document.addEventListener('DOMContentLoaded', () => {
-  const loginOverlay = document.getElementById('loginOverlay');
   if (sessionStorage.getItem('fe_auth') === '1') {
-    loginOverlay.style.display = 'none';
+    document.getElementById('loginOverlay').style.display = 'none';
     init();
   }
-  document.getElementById('loginPass').addEventListener('keydown', e => {
-    if (e.key === 'Enter') doLogin();
-  });
-  document.getElementById('loginUser').addEventListener('keydown', e => {
-    if (e.key === 'Enter') document.getElementById('loginPass').focus();
-  });
+  document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  document.getElementById('loginUser').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginPass').focus(); });
 });
 
 /* ─── JSONBIN CONFIG ─── */
@@ -316,54 +466,56 @@ const JB_URL    = 'https://api.jsonbin.io/v3/b';
 const JB_BIN_ID = '69f5596caaba8821975fce30';
 
 /* ─── STATE ─── */
-let plans        = [];
-let nextId       = 0;
-let binId        = JB_BIN_ID;
-let editingIndex = -1; // -1 = adicionando novo; >= 0 = índice do plano sendo editado
+let plans = [], operators = [], banners = [], clients = [], devices = [];
+let nextId = 0, binId = JB_BIN_ID, editingIndex = -1, dirty = false;
 
+const clone = o => JSON.parse(JSON.stringify(o));
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function fmtBRL(v){ return 'R$ '+Number(v).toFixed(2).replace('.',','); }
 const catLabels = { movel:'📱 Móvel', internet:'🌐 Banda Larga', combo:'📦 Combo', imperdivel:'🔥 Imperdível', passaporte:'✈️ Passaporte' };
+function markDirty(){ dirty = true; document.getElementById('dirtyPill').classList.add('show'); updateCounts(); }
+function clearDirty(){ dirty = false; document.getElementById('dirtyPill').classList.remove('show'); }
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
-/* ═══ OPERADORAS — registro dinâmico (mesma lógica da loja) ═══ */
-const OP_BASE = {
-  vivo: { label:'Vivo',  light:{bg:'#f0ebff',fg:'#6610f2',bd:'rgba(102,16,242,.22)'} },
-  claro:{ label:'Claro', light:{bg:'#fff0f0',fg:'#e61e1e',bd:'rgba(230,30,30,.22)'} },
-  tim:  { label:'TIM',   hue:214 },
-  nio:  { label:'NIO',   hue:145 }
-};
+/* ─── TABS ─── */
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+t));
+  if(t==='banners') scalePreviews();
+  try{ sessionStorage.setItem('fe_tab',t); }catch(e){}
+}
+function updateCounts(){
+  document.getElementById('cntPlanos').textContent=plans.length;
+  document.getElementById('cntBanners').textContent=banners.length;
+  document.getElementById('cntOps').textContent=operators.length;
+  document.getElementById('cntClients').textContent=clients.length;
+  document.getElementById('cntDevices').textContent=devices.length;
+}
+
+/* ═══ OPERADORAS — utilidades ═══ */
 function opSlug(s){ return (s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''); }
 function hueFromSlug(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%360; } return h; }
-function opStyleLight(op){
-  const slug=opSlug(op); const e=OP_BASE[slug];
-  if(e&&e.light) return e.light;
-  const H=(e&&e.hue!=null)? e.hue : hueFromSlug(slug||'x');
-  return { bg:`hsl(${H},72%,94%)`, fg:`hsl(${H},68%,40%)`, bd:`hsla(${H},68%,40%,.22)` };
-}
+function hexToRgb(hex){ const m=/^#?([0-9a-f]{6})$/i.exec((hex||'').trim()); if(!m) return null; const n=parseInt(m[1],16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function hslToHex(h,s,l){ s/=100; l/=100; const k=n=>(n+h/30)%12, a=s*Math.min(l,1-l), f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join(''); }
+function findOp(op){ const s=opSlug(op); return operators.find(o=>opSlug(o.slug)===s); }
+function opColor(op){ const o=findOp(op); if(o&&hexToRgb(o.color)) return o.color; return hslToHex(hueFromSlug(opSlug(op)||'x'),62,42); }
+function opSoft(op,a=.1){ const rgb=hexToRgb(opColor(op)); return rgb?`rgba(${rgb.join(',')},${a})`:'#EEF7FC'; }
 function getOpLabel(op){
-  const slug=opSlug(op);
-  if(OP_BASE[slug]) return OP_BASE[slug].label;
-  const found=plans.find(p=>opSlug(p.op)===slug);
-  if(found&&found.opLabel) return found.opLabel;
+  const o=findOp(op); if(o) return o.label;
+  const f=plans.find(p=>opSlug(p.op)===opSlug(op)); if(f&&f.opLabel) return f.opLabel;
   return op? op.charAt(0).toUpperCase()+op.slice(1):op;
 }
-/* lista de operadoras conhecidas: base + as já usadas nos planos */
 function knownOps(){
-  const list=[];
-  Object.keys(OP_BASE).forEach(s=>list.push(s));
+  const list=operators.map(o=>opSlug(o.slug));
   plans.forEach(p=>{ const s=opSlug(p.op); if(s&&!list.includes(s)) list.push(s); });
   return list;
 }
-/* preenche o <select> de operadora */
 function renderOpOptions(selected){
-  const sel=document.getElementById('fOp'); if(!sel) return;
+  const sel=document.getElementById('fOp');
   const cur = selected!=null ? opSlug(selected) : opSlug(sel.value);
-  let html='';
-  knownOps().forEach(s=>{ html+=`<option value="${s}">${getOpLabel(s)}</option>`; });
-  html+=`<option value="__new__">➕ Outra operadora…</option>`;
-  sel.innerHTML=html;
-  if(cur && cur!=='__new__' && knownOps().includes(cur)) sel.value=cur;
+  sel.innerHTML = knownOps().map(s=>`<option value="${s}">${esc(getOpLabel(s))}</option>`).join('') + `<option value="__new__">➕ Outra operadora…</option>`;
+  if(cur && knownOps().includes(cur)) sel.value=cur;
 }
-/* mostra/esconde o campo de nova operadora */
 function onOpChange(){
   const isNew=document.getElementById('fOp').value==='__new__';
   document.getElementById('fOpNew').style.display  = isNew?'block':'none';
@@ -373,255 +525,532 @@ function onOpChange(){
 
 /* ─── LOADING ─── */
 function setLoading(show, txt='Conectando à nuvem...') {
-  const ov = document.getElementById('loadingOverlay');
   document.getElementById('loadingText').textContent = txt;
-  ov.classList.toggle('show', show);
-}
-
-/* ─── BIN ID BANNER ─── */
-function showBinBanner(id) {
-  const b = document.getElementById('binBanner');
-  document.getElementById('binIdValue').textContent = id;
-  b.classList.add('show');
-}
-
-/* ─── JSONBIN: CRIAR BIN ─── */
-async function createBin() {
-  setLoading(true, 'Criando armazenamento em nuvem pela primeira vez...');
-  const res = await fetch(JB_URL, {
-    method: 'POST',
-    headers: { 'Content-Type':'application/json', 'X-Master-Key': JB_MASTER, 'X-Bin-Name': 'fatura-expert-planos' },
-    body: JSON.stringify({ plans: PLANS_DEFAULT })
-  });
-  if (!res.ok) throw new Error('Falha ao criar bin (' + res.status + ')');
-  const data = await res.json();
-  binId = data.metadata.id;
-  localStorage.setItem('fe_bin_id', binId);
-  plans = PLANS_DEFAULT.map((p, i) => ({ ...p, _id: i }));
-  nextId = plans.length;
+  document.getElementById('loadingOverlay').classList.toggle('show', show);
 }
 
 /* ─── JSONBIN: CARREGAR ─── */
+function applyRecord(rec){
+  rec = rec || {};
+  plans     = clone(rec.plans && rec.plans.length ? rec.plans : PLANS_DEFAULT).map((p,i)=>({...p,_id:i}));
+  operators = clone(rec.operators && rec.operators.length ? rec.operators : OPERATORS_DEFAULT);
+  banners   = clone(rec.banners && rec.banners.length ? rec.banners : BANNERS_DEFAULT);
+  clients   = clone(Array.isArray(rec.clients) ? rec.clients : CLIENTS_DEFAULT);
+  devices   = clone(Array.isArray(rec.devices) ? rec.devices : DEVICES_DEFAULT);
+  nextId    = plans.length;
+}
 async function loadFromBin() {
-  setLoading(true, 'Carregando planos da nuvem...');
+  setLoading(true, 'Carregando dados da nuvem...');
   const ctrl = new AbortController();
   const tid  = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res  = await fetch(`${JB_URL}/${binId}/latest`, {
-      headers: { 'X-Master-Key': JB_MASTER },
-      signal: ctrl.signal
-    });
+    const res = await fetch(`${JB_URL}/${binId}/latest`, { headers: { 'X-Master-Key': JB_MASTER }, signal: ctrl.signal });
     clearTimeout(tid);
     if (!res.ok) throw new Error('Falha ao carregar (' + res.status + ')');
     const data = await res.json();
-    const raw  = (data.record && data.record.plans) || PLANS_DEFAULT;
-    plans  = raw.map((p, i) => ({ ...p, _id: i }));
-    nextId = plans.length;
-  } catch(e) {
-    clearTimeout(tid);
-    throw e;
-  }
+    applyRecord(data.record);
+  } catch(e) { clearTimeout(tid); throw e; }
 }
 
 /* ─── JSONBIN: SALVAR ─── */
+function buildRecord(){
+  return {
+    plans: plans.map(({ _id, price, ...rest }) => rest),
+    operators: operators.map(o=>({ ...o, slug: opSlug(o.slug||o.label), services:(o.services||[]).filter(s=>s&&s.name) })),
+    banners: banners.map(({ _mode, ...b }) => b),
+    clients: clients.filter(c=>c&&(c.name||c.logo)),
+    devices: devices.filter(d=>d&&d.name)
+  };
+}
 async function saveAndApply() {
-  const btn  = document.getElementById('saveBtn');
-  btn.disabled = true;
-  btn.textContent = '⏳ Salvando...';
-  const clean = plans.map(({ _id, price, ...rest }) => rest);
-  const ctrl  = new AbortController();
-  const tid   = setTimeout(() => ctrl.abort(), 15000);
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = '⏳ Salvando...';
+  const rec = buildRecord();
+  const body = JSON.stringify(rec);
+  const kb = Math.round(new Blob([body]).size/1024);
+  const ctrl = new AbortController();
+  const tid  = setTimeout(() => ctrl.abort(), 20000);
   try {
     const res = await fetch(`${JB_URL}/${binId}`, {
       method: 'PUT',
       headers: { 'Content-Type':'application/json', 'X-Master-Key': JB_MASTER },
-      body: JSON.stringify({ plans: clean }),
-      signal: ctrl.signal
+      body, signal: ctrl.signal
     });
     clearTimeout(tid);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    try { localStorage.setItem('fe_plans', JSON.stringify(clean)); } catch(e) {}
-    notify('✅ Planos salvos! A loja atualizará em alguns instantes.', 'ok');
+    if (!res.ok) {
+      let msg=''; try{ msg=(await res.json()).message||''; }catch(_){}
+      throw new Error('HTTP ' + res.status + (msg?' — '+msg:'') + (kb>90?` (dados com ${kb} KB: se o limite foi excedido, use links de imagem em vez de upload)`:''));
+    }
+    try { localStorage.setItem('fe_site', JSON.stringify(rec)); } catch(e) {}
+    clearDirty();
+    notify(`✅ Publicado! A loja atualiza em alguns instantes. (${kb} KB)`, 'ok');
   } catch(e) {
     clearTimeout(tid);
-    const msg = e.name === 'AbortError'
-      ? '⏱ Timeout: a conexão demorou demais. Verifique a internet e tente novamente.'
-      : '❌ Erro ao salvar: ' + e.message;
-    notify(msg, 'err');
+    notify(e.name === 'AbortError' ? '⏱ Timeout: a conexão demorou demais. Tente novamente.' : '❌ Erro ao salvar: ' + e.message, 'err');
   }
-  btn.disabled = false;
-  btn.textContent = '💾 Salvar alterações';
+  btn.disabled = false; btn.textContent = '💾 Salvar e publicar';
 }
 
 /* ─── INIT ─── */
 async function init() {
-  try {
-    await loadFromBin();
-    showBinBanner(binId);
-  } catch(e) {
-    notify('Erro de conexão: ' + e.message + ' — usando dados locais.', 'err');
-    plans  = PLANS_DEFAULT.map((p, i) => ({ ...p, _id: i }));
-    nextId = plans.length;
-  }
+  try { await loadFromBin(); }
+  catch(e) { notify('Erro de conexão: ' + e.message + ' — usando dados padrão.', 'err'); applyRecord(null); }
   setLoading(false);
-  renderOpOptions('vivo');
-  onOpChange();
-  renderList();
+  renderOpOptions(knownOps()[0]); onOpChange();
+  renderAll();
+  let t='planos'; try{ t=sessionStorage.getItem('fe_tab')||'planos'; }catch(e){}
+  showTab(t);
 }
+function renderAll(){ renderList(); renderDevices(); renderBanners(); renderOperators(); renderClients(); updateCounts(); }
 
-/* ─── RENDER LIST ─── */
+/* ═══════════════════════ PLANOS ═══════════════════════ */
 function renderList() {
   const el = document.getElementById('planList');
-  if (!plans.length) {
-    el.innerHTML = '<div style="text-align:center;padding:30px;color:#8A9BB8;font-size:.84rem;">Nenhum plano cadastrado. Adicione abaixo.</div>';
-    renderStats(); return;
-  }
+  if (!plans.length) { el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);font-size:.86rem;">Nenhum plano cadastrado. Adicione abaixo.</div>'; renderStats(); return; }
   el.innerHTML = plans.map((p, i) => `
-    <div class="plan-row" id="row-${p._id}">
-      ${p.featured ? '<div class="featured-dot" title="Destaque"></div>' : '<div style="width:7px"></div>'}
-      <div class="plan-row-op" style="background:${opStyleLight(p.op).bg};color:${opStyleLight(p.op).fg};border:1px solid ${opStyleLight(p.op).bd};">${(p.opLabel||p.op).toUpperCase()}</div>
+    <div class="plan-row${i===editingIndex?' editing':''}">
+      ${p.featured ? '<div class="featured-dot" title="Destaque"></div>' : '<div style="width:8px"></div>'}
+      <div class="op-badge" style="background:${opSoft(p.op)};color:${opColor(p.op)};border:1px solid ${opSoft(p.op,.25)}">${esc((p.opLabel||getOpLabel(p.op)).toUpperCase())}</div>
       <div class="plan-row-info">
-        <div class="plan-row-name">${p.name}</div>
-        <div class="plan-row-meta">
-          <span class="meta-badge ${p.cat}">${catLabels[p.cat]||p.cat}</span>
-          <span>${p.speed}</span>
-          <span>${p.sub}</span>
-        </div>
+        <div class="plan-row-name">${esc(p.name)}</div>
+        <div class="plan-row-meta"><span class="meta-badge ${esc(p.cat)}">${catLabels[p.cat]||esc(p.cat)}</span><span>${esc(p.speed)}</span><span>${esc(p.sub)}</span></div>
       </div>
-      <div class="plan-row-price">${fmtBRL(p.priceNum)}<small>/unid./mês</small></div>
-      <div class="plan-row-actions">
-        <button class="btn btn-ghost btn-sm" onclick="editPlan(${i})" title="Editar">✏️</button>
-        <button class="btn btn-danger btn-sm" onclick="deletePlan(${i})" title="Excluir">🗑</button>
+      <div class="plan-row-price">${fmtBRL(p.priceNum)}<small>/linha/mês</small></div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-icon" onclick="movePlan(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
+        <button class="btn btn-ghost btn-icon" onclick="movePlan(${i},1)" title="Descer" ${i===plans.length-1?'disabled':''}>↓</button>
+        <button class="btn btn-ghost btn-icon" onclick="editPlan(${i})" title="Editar">✏️</button>
+        <button class="btn btn-danger btn-icon" onclick="deletePlan(${i})" title="Excluir">🗑</button>
       </div>
     </div>`).join('');
   renderStats();
 }
-
-/* ─── STATS (dinâmico: um card por operadora presente) ─── */
 function renderStats() {
-  const total = plans.length;
-  const dest  = plans.filter(p => p.featured).length;
-  const byOp  = {};
-  plans.forEach(p => { const s = opSlug(p.op); if(!s) return; byOp[s] = (byOp[s]||0) + 1; });
-  let cards = `<div class="stat-card"><div class="stat-val">${total}</div><div class="stat-lbl">Total de planos</div></div>`;
-  Object.keys(byOp).forEach(s => {
-    cards += `<div class="stat-card"><div class="stat-val" style="color:${opStyleLight(s).fg}">${byOp[s]}</div><div class="stat-lbl">${getOpLabel(s)}</div></div>`;
-  });
-  cards += `<div class="stat-card"><div class="stat-val" style="color:#FF6B1A">${dest}</div><div class="stat-lbl">Destaques</div></div>`;
+  const byOp = {};
+  plans.forEach(p => { const s = opSlug(p.op); if(s) byOp[s] = (byOp[s]||0) + 1; });
+  let cards = `<div class="stat-card"><div class="stat-val">${plans.length}</div><div class="stat-lbl">Total de planos</div></div>`;
+  cards += `<div class="stat-card"><div class="stat-val" style="color:#B37A00">${plans.filter(p=>p.cat==='imperdivel').length}</div><div class="stat-lbl">Ofertas imperdíveis</div></div>`;
+  Object.keys(byOp).forEach(s => { cards += `<div class="stat-card"><div class="stat-val" style="color:${opColor(s)}">${byOp[s]}</div><div class="stat-lbl">${esc(getOpLabel(s))}</div></div>`; });
+  cards += `<div class="stat-card"><div class="stat-val" style="color:var(--blue)">${plans.filter(p=>p.featured).length}</div><div class="stat-lbl">Destaques</div></div>`;
   document.getElementById('statsRow').innerHTML = cards;
 }
-
-/* ─── ADD / ATUALIZAR PLAN ─── */
+function movePlan(i,d){
+  const j=i+d; if(j<0||j>=plans.length) return;
+  [plans[i],plans[j]]=[plans[j],plans[i]];
+  if(editingIndex===i) editingIndex=j; else if(editingIndex===j) editingIndex=i;
+  renderList(); markDirty();
+}
 function addPlan() {
-  const opRaw       = document.getElementById('fOp').value;
-  const cat         = document.getElementById('fCat').value;
-  const name        = document.getElementById('fName').value.trim();
-  const speed       = document.getElementById('fSpeed').value.trim();
-  const priceRaw    = document.getElementById('fPrice').value.trim();
-  const sub         = document.getElementById('fSub').value.trim();
+  const opRaw = document.getElementById('fOp').value;
+  const cat   = document.getElementById('fCat').value;
+  const name  = document.getElementById('fName').value.trim();
+  const speed = document.getElementById('fSpeed').value.trim();
+  const priceRaw = document.getElementById('fPrice').value.trim();
+  const sub   = document.getElementById('fSub').value.trim();
   const featuresRaw = document.getElementById('fFeatures').value;
-  const highlight   = document.getElementById('fHighlight').value.trim();
-  const featured    = document.getElementById('fFeatured').checked;
-
-  if (!name || !speed || !priceRaw || !sub || !featuresRaw.trim()) {
-    notify('Preencha todos os campos obrigatórios.', 'err'); return;
-  }
+  const highlight = document.getElementById('fHighlight').value.trim();
+  const featured  = document.getElementById('fFeatured').checked;
+  if (!name || !speed || !priceRaw || !sub || !featuresRaw.trim()) { notify('Preencha todos os campos obrigatórios.', 'err'); return; }
   const priceNum = parseFloat(priceRaw.replace(',', '.'));
   if (isNaN(priceNum) || priceNum <= 0) { notify('Preço inválido.', 'err'); return; }
   const features = featuresRaw.split('\n').map(l => l.trim()).filter(Boolean);
-  if (!features.length) { notify('Informe ao menos um benefício.', 'err'); return; }
 
-  // Resolve a operadora: existente OU nova digitada
   let op, opLabel;
   if (opRaw === '__new__') {
     const nm = document.getElementById('fOpNew').value.trim();
     if (!nm) { notify('Digite o nome da nova operadora.', 'err'); return; }
     op = opSlug(nm);
     if (!op) { notify('Nome de operadora inválido.', 'err'); return; }
-    opLabel = OP_BASE[op] ? OP_BASE[op].label : nm;
-  } else {
-    op = opSlug(opRaw);
-    opLabel = getOpLabel(op);
-  }
+    opLabel = findOp(op) ? findOp(op).label : nm;
+    if (!findOp(op)) { operators.push({ slug:op, label:nm, color:hslToHex(hueFromSlug(op),62,42), logo:'', tagline:'', services:[] }); renderOperators(); }
+  } else { op = opSlug(opRaw); opLabel = getOpLabel(op); }
 
+  const data = { op, opLabel, cat, name, speed, priceNum, sub, features, highlight: highlight || features[0], featured };
   if (editingIndex >= 0) {
-    // ATUALIZA o plano existente no lugar — sem apagar e sem criar duplicata
-    plans[editingIndex] = {
-      ...plans[editingIndex],
-      op, opLabel, cat, name, speed, priceNum, sub, features,
-      highlight: highlight || features[0], featured
-    };
-    notify(`Plano "${name}" atualizado! Clique em 💾 Salvar para publicar.`, 'ok');
+    plans[editingIndex] = { ...plans[editingIndex], ...data };
+    notify(`Plano "${name}" atualizado. Clique em 💾 Salvar e publicar.`, 'ok');
   } else {
-    // ADICIONA novo plano
-    plans.push({ _id: nextId++, op, opLabel, cat, name, speed, priceNum, sub, features, highlight: highlight || features[0], featured });
-    notify(`Plano "${name}" adicionado! Clique em 💾 Salvar para publicar na loja.`, 'ok');
+    plans.push({ _id: nextId++, ...data });
+    notify(`Plano "${name}" adicionado. Clique em 💾 Salvar e publicar.`, 'ok');
   }
-
-  clearForm();
-  renderList();
+  clearForm(); renderList(); markDirty();
 }
-
-/* ─── DELETE PLAN ─── */
 function deletePlan(i) {
-  const p = plans[i];
-  if (!confirm(`Excluir o plano "${p.name}"?`)) return;
-  if (editingIndex === i) {
-    clearForm(); // estava editando este plano — cancela
-  } else if (editingIndex > i) {
-    editingIndex--; // índices deslocaram após o splice
-  }
+  if (!confirm(`Excluir o plano "${plans[i].name}"?`)) return;
+  if (editingIndex === i) clearForm(); else if (editingIndex > i) editingIndex--;
   plans.splice(i, 1);
-  renderList();
-  notify(`Plano excluído. Clique em 💾 Salvar para publicar.`, 'ok');
+  renderList(); markDirty();
+  notify('Plano excluído. Clique em 💾 Salvar e publicar.', 'ok');
 }
-
-/* ─── EDIT PLAN ─── */
 function editPlan(i) {
   const p = plans[i];
-  renderOpOptions(p.op);                 // garante que a operadora do plano esteja no select
-  document.getElementById('fOp').value        = opSlug(p.op);
-  document.getElementById('fOpNew').value      = '';
-  onOpChange();                          // esconde o campo de nova operadora
-  document.getElementById('fCat').value       = p.cat;
-  document.getElementById('fName').value      = p.name;
-  document.getElementById('fSpeed').value     = p.speed;
-  document.getElementById('fPrice').value     = p.priceNum;
-  document.getElementById('fSub').value       = p.sub;
-  document.getElementById('fFeatures').value  = p.features.join('\n');
+  renderOpOptions(p.op);
+  document.getElementById('fOp').value = opSlug(p.op);
+  document.getElementById('fOpNew').value = '';
+  onOpChange();
+  document.getElementById('fCat').value = p.cat;
+  document.getElementById('fName').value = p.name;
+  document.getElementById('fSpeed').value = p.speed;
+  document.getElementById('fPrice').value = p.priceNum;
+  document.getElementById('fSub').value = p.sub;
+  document.getElementById('fFeatures').value = (p.features||[]).join('\n');
   document.getElementById('fHighlight').value = p.highlight || '';
-  document.getElementById('fFeatured').checked = p.featured;
-
-  // Registra qual índice está sendo editado — NÃO remove da lista
+  document.getElementById('fFeatured').checked = !!p.featured;
   editingIndex = i;
   document.getElementById('addPlanBtn').textContent = '💾 Atualizar plano';
-
-  document.querySelector('.add-form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  notify('Plano carregado. Edite os campos e clique em 💾 Atualizar plano.', 'ok');
+  document.getElementById('formTitle').textContent = '✏️ Editando plano';
+  renderList();
+  document.getElementById('planForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-
-/* ─── CLEAR FORM ─── */
 function clearForm() {
   ['fName','fSpeed','fPrice','fSub','fFeatures','fHighlight'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('fFeatured').checked = false;
-  renderOpOptions('vivo');
-  document.getElementById('fOp').value  = 'vivo';
+  renderOpOptions(knownOps()[0]);
   document.getElementById('fOpNew').value = '';
   onOpChange();
   document.getElementById('fCat').value = 'imperdivel';
-  // Reseta modo de edição
   editingIndex = -1;
   document.getElementById('addPlanBtn').textContent = '➕ Adicionar plano';
+  document.getElementById('formTitle').textContent = '➕ Adicionar novo plano';
+  renderList();
 }
 
-/* ─── RESET TO DEFAULT ─── */
-async function resetToDefault() {
-  if (!confirm('Tem certeza? Isso vai restaurar os planos originais na nuvem.')) return;
-  plans  = PLANS_DEFAULT.map((p, i) => ({ ...p, _id: i }));
-  nextId = plans.length;
-  renderList();
-  await saveAndApply();
-  notify('Planos restaurados para o padrão original.', 'ok');
+/* ═══════════════════════ IMAGENS (upload com compressão) ═══════════════════════ */
+/* Converte a imagem em WebP/JPEG redimensionado e comprimido.
+   As imagens ficam salvas junto com os dados — por isso mantemos cada uma pequena. */
+function compressImage(file, maxW, maxH, targetKB, keepAlpha){
+  return new Promise((resolve,reject)=>{
+    if(!file || !/^image\//.test(file.type)) return reject(new Error('Arquivo não é uma imagem.'));
+    const fr=new FileReader();
+    fr.onerror=()=>reject(new Error('Não foi possível ler o arquivo.'));
+    fr.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Imagem inválida.'));
+      img.onload=()=>{
+        let w=img.naturalWidth, h=img.naturalHeight;
+        const r=Math.min(1,maxW/w,maxH/h); w=Math.round(w*r); h=Math.round(h*r);
+        const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        const cx=cv.getContext('2d');
+        if(!keepAlpha){ cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); }
+        cx.imageSmoothingQuality='high'; cx.drawImage(img,0,0,w,h);
+        const webp=cv.toDataURL('image/webp',.8).startsWith('data:image/webp');
+        const type=webp?'image/webp':(keepAlpha?'image/png':'image/jpeg');
+        let q=.86, out=cv.toDataURL(type,q);
+        while(out.length*0.75/1024>targetKB && q>.38 && type!=='image/png'){ q-=.08; out=cv.toDataURL(type,q); }
+        resolve({ dataUrl:out, kb:Math.round(out.length*0.75/1024), w, h });
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function imgLabel(v){ return v && v.startsWith('data:') ? `[imagem enviada · ${Math.round(v.length*0.75/1024)} KB]` : (v||''); }
+
+/* ═══════════════════════ BANNERS ═══════════════════════ */
+const ART_SVG=`<svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"><path d="M214 70a70 70 0 0 1 0 100"/><path d="M240 44a106 106 0 0 1 0 152"/></g><rect x="96" y="22" width="128" height="250" rx="26" fill="#282829"/><rect x="104" y="32" width="112" height="230" rx="19" fill="#F2FAFE"/><rect x="138" y="40" width="44" height="7" rx="3.5" fill="#282829"/><rect x="118" y="70" width="84" height="54" rx="12" fill="#0078C8"/><text x="160" y="105" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="24" fill="#fff">5G</text><rect x="118" y="134" width="84" height="10" rx="5" fill="#CFE7F5"/><rect x="118" y="134" width="58" height="10" rx="5" fill="#00AFEF"/><rect x="118" y="156" width="40" height="40" rx="10" fill="#FFCC29"/><rect x="162" y="156" width="40" height="40" rx="10" fill="#E4F4FC"/><rect x="118" y="204" width="84" height="40" rx="10" fill="#E4F4FC"/><circle cx="60" cy="210" r="34" fill="#FFCC29"/><text x="60" y="218" text-anchor="middle" font-family="Sora,Arial" font-weight="800" font-size="20" fill="#282829">%</text></svg>`;
+function slideHTML(b, mobile){
+  if(b.img){
+    const src = mobile && b.imgMobile ? b.imgMobile : b.img;
+    const contain = mobile && !b.imgMobile;
+    const cta = (b.cta && b.showCta) ? `<span class="s-btn s-cta">${esc(b.cta)} →</span>` : '';
+    return `<div class="s-img fit-${esc(b.fit||'center')}${contain?' contain':''}"><div class="bg-blur" style="background-image:url('${esc(src)}')"></div><img src="${esc(src)}" alt="">${cta}</div>`;
+  }
+  return `<div class="s-art t-${esc(b.theme||'azul')}"><div>
+    ${b.tag?`<div class="s-tag">${esc(b.tag)}</div>`:''}
+    <div class="s-head">${b.highlight?`<span class="s-hl">${esc(b.highlight)}</span>`:''}${b.title?`<span class="s-title">${esc(b.title)}</span>`:''}</div>
+    ${b.sub?`<div class="s-sub">${esc(b.sub)}</div>`:''}
+    ${b.cta?`<span class="s-btn">${esc(b.cta)} →</span>`:''}
+  </div><div class="s-vis">${ART_SVG}</div></div>`;
+}
+function bannerPreview(i){
+  const b=banners[i];
+  return `<div class="pv-wrap">
+    <div class="pv-label"><span>Computador</span><span>proporção 3:1</span></div>
+    <div class="pv-box desk"><div class="pv-scale pv-desk-inner">${slideHTML(b,false)}</div></div>
+    <div class="pv-row">
+      <div class="pv-box mob"><div class="pv-scale pv-mob-inner">${slideHTML(b,true)}</div></div>
+      <div class="pv-note">📱 Celular (4:3).${b.img&&!b.imgMobile?' Sem imagem de celular: a imagem inteira aparece, com fundo desfocado preenchendo as laterais.':''}${b.img?' Use “Enquadramento” para escolher qual parte da imagem fica visível no computador.':''}</div>
+    </div>
+  </div>`;
+}
+function scalePreviews(){
+  document.querySelectorAll('.pv-box').forEach(box=>{
+    const inner=box.querySelector('.pv-scale'); if(!inner) return;
+    const baseW=box.classList.contains('mob')?343:1200;
+    if(box.clientWidth) inner.style.transform=`scale(${box.clientWidth/baseW})`;
+  });
+}
+window.addEventListener('resize',()=>{ clearTimeout(window._rs); window._rs=setTimeout(scalePreviews,100); });
+
+function bannerFields(i){
+  const b=banners[i], isImg=!!(b.img||b._mode==='img');
+  const linkOpts=[['#ofertas','Ofertas imperdíveis'],['#operadoras','Operadoras'],['movel.html','Página: Telefonia móvel'],['internet.html','Página: Internet e Fibra'],['pabx.html','Página: PABX Virtual'],['solucoes.html','Página: Soluções empresariais'],['solucoes.html#aparelhos','Página: Aparelhos'],['auditoria.html','Página: Auditoria'],['whatsapp','WhatsApp (especialista)'],['','Sem link']];
+  const linkIsCustom=!linkOpts.some(o=>o[0]===(b.link||''));
+  const linkSel=`<select onchange="bLink(${i},this.value)">${linkOpts.map(o=>`<option value="${o[0]}" ${!linkIsCustom&&(b.link||'')===o[0]?'selected':''}>${o[1]}</option>`).join('')}<option value="__url" ${linkIsCustom?'selected':''}>Outro endereço (URL)…</option></select>
+    <input type="text" placeholder="https://..." value="${linkIsCustom?esc(b.link):''}" style="margin-top:6px;${linkIsCustom?'':'display:none'}" id="bUrl${i}" oninput="bSet(${i},'link',this.value)">`;
+  const common=`
+    <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(b.cta)}" placeholder="Ex: Contrate" oninput="bSet(${i},'cta',this.value)"></div>
+    <div class="f-group"><label class="f-label">Ao clicar, levar para</label>${linkSel}</div>`;
+  if(isImg) return `
+    <div class="f-group full"><label class="f-label">Imagem para computador <span>*</span> <span style="color:var(--muted);font-weight:500">(1600 × 533 px)</span></label>
+      <div class="img-field"><input type="text" value="${esc(imgLabel(b.img))}" placeholder="Cole o link da imagem ou envie um arquivo" onchange="bImgUrl(${i},'img',this.value)">
+      <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'img',this.files[0])"></label></div></div>
+    <div class="f-group full"><label class="f-label">Imagem para celular <span style="color:var(--muted);font-weight:500">(opcional · 1200 × 900 px)</span></label>
+      <div class="img-field"><input type="text" value="${esc(imgLabel(b.imgMobile))}" placeholder="Opcional" onchange="bImgUrl(${i},'imgMobile',this.value)">
+      <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'imgMobile',this.files[0])"></label>
+      ${b.imgMobile?`<button class="btn btn-danger btn-icon" title="Remover" onclick="bSet(${i},'imgMobile','',true)">✕</button>`:''}</div></div>
+    <div class="f-group"><label class="f-label">Enquadramento</label><select onchange="bSet(${i},'fit',this.value,true)">
+      ${[['center','Preencher · centro'],['left','Preencher · esquerda'],['right','Preencher · direita'],['top','Preencher · topo'],['bottom','Preencher · base'],['contain','Mostrar inteira (fundo desfocado)']].map(o=>`<option value="${o[0]}" ${(b.fit||'center')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="f-group"><label class="f-label">Descrição da imagem (acessibilidade)</label><input type="text" value="${esc(b.alt)}" placeholder="Ex: Oferta Vivo 10GB" oninput="bSet(${i},'alt',this.value)"></div>
+    ${common}
+    <div class="f-group full"><label class="checkbox-row"><input type="checkbox" ${b.showCta?'checked':''} onchange="bSet(${i},'showCta',this.checked,true)"> Mostrar o botão por cima da imagem (desmarque se a arte já tiver um botão)</label></div>`;
+  return `
+    <div class="f-group"><label class="f-label">Cor do banner</label><select onchange="bSet(${i},'theme',this.value,true)">
+      ${[['azul','Azul Fatura Expert'],['escuro','Grafite / azul'],['amarelo','Amarelo']].map(o=>`<option value="${o[0]}" ${(b.theme||'azul')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="f-group"><label class="f-label">Etiqueta</label><input type="text" value="${esc(b.tag)}" placeholder="Ex: Oferta especial" oninput="bSet(${i},'tag',this.value,true)"></div>
+    <div class="f-group"><label class="f-label">Destaque grande</label><input type="text" value="${esc(b.highlight)}" placeholder="Ex: 10GB" oninput="bSet(${i},'highlight',this.value,true)"></div>
+    <div class="f-group"><label class="f-label">Título</label><input type="text" value="${esc(b.title)}" placeholder="Ex: com até 30% OFF" oninput="bSet(${i},'title',this.value,true)"></div>
+    <div class="f-group full"><label class="f-label">Texto de apoio</label><textarea oninput="bSet(${i},'sub',this.value,true)" style="min-height:56px">${esc(b.sub)}</textarea></div>
+    <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(b.cta)}" placeholder="Ex: Contrate" oninput="bSet(${i},'cta',this.value,true)"></div>
+    <div class="f-group"><label class="f-label">Ao clicar, levar para</label>${linkSel}</div>`;
+}
+function renderBanners(){
+  document.getElementById('bannerList').innerHTML = banners.map((b,i)=>{
+    const isImg=!!(b.img||b._mode==='img');
+    return `<div class="item" id="banner-${i}">
+      <div class="item-head">
+        <div class="item-num">${i+1}</div>
+        <div class="item-title">${esc(b.alt||b.highlight||b.title||b.tag||'Banner')} ${isImg?'· imagem':'· desenhado'}</div>
+        <div class="seg"><button class="${isImg?'':'on'}" onclick="bMode(${i},'art')">Desenhado</button><button class="${isImg?'on':''}" onclick="bMode(${i},'img')">Imagem</button></div>
+        <div class="row-actions">
+          <button class="btn btn-ghost btn-icon" onclick="bMove(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
+          <button class="btn btn-ghost btn-icon" onclick="bMove(${i},1)" title="Descer" ${i===banners.length-1?'disabled':''}>↓</button>
+          <button class="btn btn-danger btn-icon" onclick="bDelete(${i})" title="Excluir">🗑</button>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="form-grid" style="margin:0;align-content:start">${bannerFields(i)}</div>
+        <div id="bPrev${i}">${bannerPreview(i)}</div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="card" style="text-align:center;color:var(--muted)">Nenhum banner. A loja mostrará os banners padrão.</div>';
+  scalePreviews();
+}
+function refreshPreview(i){ const el=document.getElementById('bPrev'+i); if(el){ el.innerHTML=bannerPreview(i); scalePreviews();} }
+function bSet(i,k,v,rerenderFields){ banners[i][k]=v; markDirty(); if(rerenderFields&&(k==='imgMobile'||k==='img')) renderBanners(); else refreshPreview(i); }
+function bLink(i,v){ const u=document.getElementById('bUrl'+i); if(v==='__url'){ u.style.display='block'; u.focus(); banners[i].link=u.value; } else { u.style.display='none'; banners[i].link=v; } markDirty(); }
+function bImgUrl(i,k,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; banners[i][k]=v; markDirty(); renderBanners(); }
+async function bUpload(i,k,file){
+  if(!file) return;
+  try{
+    setLoading(true,'Otimizando imagem...');
+    const r = await compressImage(file, k==='img'?1600:1200, k==='img'?800:900, 70, false);
+    banners[i][k]=r.dataUrl; banners[i]._mode='img';
+    let extra='';
+    if(k==='img'){
+      const off=Math.abs((r.w/r.h)/3-1);
+      if(off>.15){ banners[i].fit='contain'; extra=' · fora da proporção 3:1, exibida inteira com fundo desfocado'; }
+      else if(banners[i].fit==='contain') banners[i].fit='center';
+    }
+    markDirty(); renderBanners();
+    notify(`Imagem otimizada: ${r.w}×${r.h}px · ${r.kb} KB${extra}`, r.kb>90?'err':'ok');
+  }catch(e){ notify('❌ '+e.message,'err'); }
+  setLoading(false);
+}
+function bMode(i,m){
+  const b=banners[i];
+  if(m==='img'){ b._mode='img'; }
+  else { if(b.img && !confirm('Remover a imagem deste banner e usar o banner desenhado?')) return; b.img=''; b.imgMobile=''; delete b._mode; }
+  markDirty(); renderBanners();
+}
+function bMove(i,d){ const j=i+d; if(j<0||j>=banners.length) return; [banners[i],banners[j]]=[banners[j],banners[i]]; markDirty(); renderBanners(); }
+function bDelete(i){ if(!confirm('Excluir este banner?')) return; banners.splice(i,1); markDirty(); renderBanners(); }
+function addBanner(){
+  banners.push({ img:'', imgMobile:'', fit:'center', theme:'azul', tag:'Nova oferta', highlight:'20GB', title:'por R$ 39,99', sub:'Descreva a oferta em uma frase curta.', cta:'Eu quero', link:'#ofertas', showCta:false });
+  markDirty(); renderBanners();
+  setTimeout(()=>document.getElementById('banner-'+(banners.length-1)).scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+/* ═══════════════════════ OPERADORAS ═══════════════════════ */
+function svcToText(list){ return (list||[]).map(s=>s.desc?`${s.name} | ${s.desc}`:s.name).join('\n'); }
+function textToSvc(t){ return t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [n,...d]=l.split('|'); return { name:n.trim(), desc:d.join('|').trim() }; }); }
+function opPreview(o){
+  const rgb=hexToRgb(o.color)||[0,120,200];
+  return `<div class="op-prev${o.dark?' dark':''}" style="--op:${o.color};--op-soft:rgba(${rgb.join(',')},.1)">
+    ${o.logo?`<img src="${esc(o.logo)}" alt="">`:`<span class="word">${esc(o.label||'Operadora')}</span>`}
+    ${o.tagline?`<small>${esc(o.tagline)}</small>`:''}
+    <div class="svc-list">${(o.services||[]).filter(s=>s.name).map(s=>`<span>${esc(s.name)}</span>`).join('')}</div>
+  </div>`;
+}
+function renderOperators(){
+  document.getElementById('opList').innerHTML = operators.map((o,i)=>{
+    const n=plans.filter(p=>opSlug(p.op)===opSlug(o.slug)).length;
+    return `<div class="item">
+      <div class="item-head">
+        <div class="item-num" style="background:${esc(o.color)}">${i+1}</div>
+        <div class="item-title">${esc(o.label)} <span style="color:var(--muted);font-weight:500">· ${n} plano${n!==1?'s':''} vinculado${n!==1?'s':''}</span></div>
+        <div class="row-actions">
+          <button class="btn btn-ghost btn-icon" onclick="oMove(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
+          <button class="btn btn-ghost btn-icon" onclick="oMove(${i},1)" title="Descer" ${i===operators.length-1?'disabled':''}>↓</button>
+          <button class="btn btn-danger btn-icon" onclick="oDelete(${i})" title="Excluir">🗑</button>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="form-grid" style="margin:0;align-content:start">
+          <div class="f-group"><label class="f-label">Nome <span>*</span></label><input type="text" value="${esc(o.label)}" oninput="oSet(${i},'label',this.value)"></div>
+          <div class="f-group"><label class="f-label">Cor da marca</label><input type="color" value="${esc(hexToRgb(o.color)?o.color:'#0078C8')}" oninput="oSet(${i},'color',this.value)"></div>
+          <div class="f-group"><label class="f-label">Frase curta</label><input type="text" value="${esc(o.tagline)}" placeholder="Ex: Móvel empresarial" oninput="oSet(${i},'tagline',this.value)"></div>
+          <div class="f-group"><label class="f-label">Estilo do bloco</label><select onchange="oSet(${i},'dark',this.value==='1')"><option value="0" ${o.dark?'':'selected'}>Claro (fundo branco)</option><option value="1" ${o.dark?'selected':''}>Escuro (destaque)</option></select></div>
+          <div class="f-group full"><label class="f-label">Logo <span style="color:var(--muted);font-weight:500">(opcional — sem logo, o nome aparece escrito na cor da marca)</span></label>
+            <div class="img-field"><input type="text" value="${esc(imgLabel(o.logo))}" placeholder="Link da logo (PNG transparente)" onchange="oLogoUrl(${i},this.value)">
+            <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="oUpload(${i},this.files[0])"></label>
+            ${o.logo?`<button class="btn btn-danger btn-icon" title="Remover logo" onclick="oSet(${i},'logo','');renderOperators()">✕</button>`:''}</div></div>
+          <div class="f-group full"><label class="f-label">Serviços do dropdown <span style="color:var(--muted);font-weight:500">(um por linha · formato: Nome | descrição)</span></label>
+            <textarea oninput="oSvc(${i},this.value)" placeholder="Voz | Ligações ilimitadas&#10;Dados | Internet 5G">${esc(svcToText(o.services))}</textarea>
+            <span class="hint">Ao clicar num serviço, o cliente vê os planos desta operadora. Se ela não tiver planos, abre o WhatsApp com o serviço já escrito na mensagem.</span></div>
+          <div class="f-group full"><span class="hint">Código interno: <strong>${esc(opSlug(o.slug))}</strong> (é o que liga os planos a esta operadora)</span></div>
+        </div>
+        <div id="oPrev${i}">${opPreview(o)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function oRefresh(i){ const el=document.getElementById('oPrev'+i); if(el) el.innerHTML=opPreview(operators[i]); }
+function oSet(i,k,v){
+  operators[i][k]=v;
+  if(k==='label'){ plans.forEach(p=>{ if(opSlug(p.op)===opSlug(operators[i].slug)) p.opLabel=v; }); renderList(); renderOpOptions(); }
+  if(k==='color'){ renderList(); }
+  markDirty(); oRefresh(i);
+}
+function oSvc(i,t){ operators[i].services=textToSvc(t); markDirty(); oRefresh(i); }
+function oLogoUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; operators[i].logo=v; markDirty(); renderOperators(); }
+async function oUpload(i,file){
+  if(!file) return;
+  try{ setLoading(true,'Otimizando logo...'); const r=await compressImage(file,360,120,25,true); operators[i].logo=r.dataUrl; markDirty(); renderOperators(); notify(`Logo otimizada: ${r.kb} KB`,'ok'); }
+  catch(e){ notify('❌ '+e.message,'err'); }
+  setLoading(false);
+}
+function oMove(i,d){ const j=i+d; if(j<0||j>=operators.length) return; [operators[i],operators[j]]=[operators[j],operators[i]]; markDirty(); renderOperators(); }
+function oDelete(i){
+  const o=operators[i]; const n=plans.filter(p=>opSlug(p.op)===opSlug(o.slug)).length;
+  if(!confirm(`Excluir a operadora "${o.label}"?`+(n?`\n\nEla tem ${n} plano(s). Os planos continuam no catálogo, mas a operadora some da seção de operadoras.`:''))) return;
+  operators.splice(i,1); markDirty(); renderOperators(); renderOpOptions();
+}
+function addOperator(){
+  const nm=prompt('Nome da nova operadora (ex: TIM):'); if(!nm||!nm.trim()) return;
+  const slug=opSlug(nm); if(!slug) return;
+  if(findOp(slug)){ notify('Essa operadora já existe.','err'); return; }
+  operators.push({ slug, label:nm.trim(), color:hslToHex(hueFromSlug(slug),62,42), logo:'', tagline:'', services:[{name:'Voz',desc:''},{name:'Dados',desc:''}] });
+  markDirty(); renderOperators(); renderOpOptions();
+}
+
+/* ═══════════════════════ APARELHOS ═══════════════════════ */
+function fmtMoney(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function numIn(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; }
+function devPreview(d){
+  const c=opColor(d.op||'vivo');
+  const inst=(d.installments>1&&d.installmentValue)?`Ou em até ${d.installments}x de ${fmtMoney(d.installmentValue)}`:'&nbsp;';
+  return `<div class="dev-prev">
+    <div class="im">${d.img?`<img src="${esc(d.img)}" alt="">`:'<span style="color:var(--muted);font-size:.78rem">sem foto</span>'}</div>
+    ${d.badge?`<span class="bd" style="background:${c}">${esc(d.badge)}</span>`:''}
+    <div class="nm">${esc(d.name||'Nome do aparelho')}</div>
+    ${d.oldPrice?`<div class="old">${fmtMoney(d.oldPrice)}</div>`:''}
+    <div class="pr"><b>${fmtMoney(d.price)}</b> à vista</div>
+    <div class="in">${inst}</div>
+    <span class="bt" style="background:${c}">${esc(d.cta||'Comprar agora')}</span>
+  </div>`;
+}
+function renderDevices(){
+  const el=document.getElementById('devList');
+  el.innerHTML = devices.map((d,i)=>`
+    <div class="item" id="dev-${i}">
+      <div class="item-head">
+        <div class="item-num" style="background:${opColor(d.op||'vivo')}">${i+1}</div>
+        <div class="item-title">${esc(d.name||'Novo aparelho')}</div>
+        <div class="row-actions">
+          <button class="btn btn-ghost btn-icon" onclick="dMove(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
+          <button class="btn btn-ghost btn-icon" onclick="dMove(${i},1)" title="Descer" ${i===devices.length-1?'disabled':''}>↓</button>
+          <button class="btn btn-danger btn-icon" onclick="dDelete(${i})" title="Excluir">🗑</button>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="form-grid" style="margin:0;align-content:start">
+          <div class="f-group half"><label class="f-label">Nome do aparelho <span>*</span></label><input type="text" value="${esc(d.name)}" placeholder="Ex: Samsung Galaxy A57 256GB" oninput="dSet(${i},'name',this.value)"></div>
+          <div class="f-group"><label class="f-label">Selo</label><input type="text" value="${esc(d.badge)}" placeholder="Ex: Baixou, Lançamento" oninput="dSet(${i},'badge',this.value)"></div>
+          <div class="f-group"><label class="f-label">Operadora</label><select onchange="dSet(${i},'op',this.value,true)">${knownOps().map(s=>`<option value="${s}" ${opSlug(d.op||'vivo')===s?'selected':''}>${esc(getOpLabel(s))}</option>`).join('')}</select></div>
+          <div class="f-group"><label class="f-label">Preço à vista (R$) <span>*</span></label><input type="number" step="0.01" min="0" value="${d.price||''}" placeholder="2042.10" oninput="dSet(${i},'price',numIn(this.value))"></div>
+          <div class="f-group"><label class="f-label">Preço antigo (riscado, opcional)</label><input type="number" step="0.01" min="0" value="${d.oldPrice||''}" placeholder="—" oninput="dSet(${i},'oldPrice',numIn(this.value))"></div>
+          <div class="f-group"><label class="f-label">Nº de parcelas</label><input type="number" step="1" min="0" value="${d.installments||''}" placeholder="12" oninput="dSet(${i},'installments',parseInt(this.value)||0)"></div>
+          <div class="f-group"><label class="f-label">Valor da parcela (R$)</label><input type="number" step="0.01" min="0" value="${d.installmentValue||''}" placeholder="189.08" oninput="dSet(${i},'installmentValue',numIn(this.value))"></div>
+          <div class="f-group full"><label class="f-label">Foto do aparelho</label>
+            <div class="img-field"><input type="text" value="${esc(imgLabel(d.img))}" placeholder="Link da foto ou envie um arquivo" onchange="dImgUrl(${i},this.value)">
+            <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="dUpload(${i},this.files[0])"></label>
+            ${d.img?`<button class="btn btn-danger btn-icon" title="Remover foto" onclick="dSet(${i},'img','',true)">✕</button>`:''}</div></div>
+          <div class="f-group half"><label class="f-label">Link de compra <span style="color:var(--muted);font-weight:500">(opcional — vazio abre o WhatsApp)</span></label><input type="text" value="${esc(d.link)}" placeholder="https://..." oninput="dSet(${i},'link',this.value)"></div>
+          <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(d.cta)}" placeholder="Comprar agora" oninput="dSet(${i},'cta',this.value)"></div>
+        </div>
+        <div id="dPrev${i}">${devPreview(d)}</div>
+      </div>
+    </div>`).join('') || '<div class="card" style="text-align:center;color:var(--muted)">Nenhum aparelho — a seção fica oculta na loja.</div>';
+}
+function dSet(i,k,v,full){
+  devices[i][k]=v; markDirty();
+  if(full) renderDevices();
+  else { const el=document.getElementById('dPrev'+i); if(el) el.innerHTML=devPreview(devices[i]); if(k==='name'){ const t=document.querySelector(`#dev-${i} .item-title`); if(t) t.textContent=v||'Novo aparelho'; } }
+}
+function dImgUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; dSet(i,'img',v,true); }
+async function dUpload(i,file){
+  if(!file) return;
+  try{ setLoading(true,'Otimizando foto...'); const r=await compressImage(file,600,600,45,true); dSet(i,'img',r.dataUrl,true); notify(`Foto otimizada: ${r.w}×${r.h}px · ${r.kb} KB`, r.kb>60?'err':'ok'); }
+  catch(e){ notify('❌ '+e.message,'err'); }
+  setLoading(false);
+}
+function dMove(i,d){ const j=i+d; if(j<0||j>=devices.length) return; [devices[i],devices[j]]=[devices[j],devices[i]]; markDirty(); renderDevices(); }
+function dDelete(i){ if(!confirm(`Excluir "${devices[i].name||'este aparelho'}"?`)) return; devices.splice(i,1); markDirty(); renderDevices(); }
+function addDevice(){
+  devices.unshift({ op:'vivo', name:'', badge:'', img:'', price:0, oldPrice:0, installments:12, installmentValue:0, link:'', cta:'Comprar agora' });
+  markDirty(); renderDevices();
+  const f=document.querySelector('#dev-0 input'); if(f) f.focus();
+}
+
+/* ═══════════════════════ CLIENTES ═══════════════════════ */
+function renderClients(){
+  const el=document.getElementById('clientList');
+  el.innerHTML = clients.map((c,i)=>`
+    <div class="client-card">
+      <div class="client-logo">${c.logo?`<img src="${esc(c.logo)}" alt="">`:`<span>${esc(c.name||'Logo')}</span>`}</div>
+      <div class="f-group"><label class="f-label">Nome da empresa</label><input type="text" value="${esc(c.name)}" oninput="cSet(${i},'name',this.value)"></div>
+      <div class="img-field"><input type="text" value="${esc(imgLabel(c.logo))}" placeholder="Link da logo" onchange="cLogoUrl(${i},this.value)">
+        <label class="btn btn-ghost upload-btn">⬆<input type="file" accept="image/*" onchange="cUpload(${i},this.files[0])"></label></div>
+      <div class="row-actions" style="justify-content:flex-end">
+        <button class="btn btn-ghost btn-icon" onclick="cMove(${i},-1)" ${i===0?'disabled':''}>←</button>
+        <button class="btn btn-ghost btn-icon" onclick="cMove(${i},1)" ${i===clients.length-1?'disabled':''}>→</button>
+        <button class="btn btn-danger btn-sm" onclick="cDelete(${i})">🗑 Remover</button>
+      </div>
+    </div>`).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Nenhum cliente cadastrado — a seção “Clientes” fica oculta na loja.</div>';
+}
+function cSet(i,k,v){ clients[i][k]=v; markDirty(); if(k==='logo') renderClients(); else { const card=document.querySelectorAll('.client-card')[i]; if(card&&!clients[i].logo) card.querySelector('.client-logo').innerHTML=`<span>${esc(v||'Logo')}</span>`; } }
+function cLogoUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; cSet(i,'logo',v); }
+async function cUpload(i,file){
+  if(!file) return;
+  try{ setLoading(true,'Otimizando logo...'); const r=await compressImage(file,320,120,20,true); cSet(i,'logo',r.dataUrl); notify(`Logo otimizada: ${r.kb} KB`,'ok'); }
+  catch(e){ notify('❌ '+e.message,'err'); }
+  setLoading(false);
+}
+function cMove(i,d){ const j=i+d; if(j<0||j>=clients.length) return; [clients[i],clients[j]]=[clients[j],clients[i]]; markDirty(); renderClients(); }
+function cDelete(i){ if(!confirm('Remover este cliente?')) return; clients.splice(i,1); markDirty(); renderClients(); }
+function addClient(){ clients.push({name:'',logo:''}); markDirty(); renderClients(); const inp=document.querySelectorAll('.client-card input[type=text]'); if(inp.length) inp[inp.length-2].focus(); }
+
+/* ─── RESET ─── */
+function resetToDefault(what) {
+  const names={plans:'os planos',banners:'os banners',operators:'as operadoras',devices:'os aparelhos'};
+  if (!confirm(`Restaurar ${names[what]} para o padrão original? (só será publicado ao clicar em Salvar)`)) return;
+  if(what==='plans'){ plans = clone(PLANS_DEFAULT).map((p, i) => ({ ...p, _id: i })); nextId = plans.length; clearForm(); }
+  if(what==='banners') banners = clone(BANNERS_DEFAULT);
+  if(what==='operators') operators = clone(OPERATORS_DEFAULT);
+  if(what==='devices') devices = clone(DEVICES_DEFAULT);
+  renderAll(); markDirty();
+  notify('Padrão restaurado. Clique em 💾 Salvar e publicar para aplicar na loja.', 'ok');
 }
 
 /* ─── NOTIFY ─── */
@@ -630,7 +1059,7 @@ function notify(msg, type='ok') {
   el.textContent = msg;
   el.className = `notif show ${type}`;
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('show'), 6000);
+  el._t = setTimeout(() => el.classList.remove('show'), 5500);
 }
 </script>
 </body>

@@ -219,6 +219,71 @@ const PLANS_DEFAULT = [
   }
 ];
 
+/* ═══════════════════════════════════════════════════════
+   OPERADORAS — blocos da seção "Operadoras" (com dropdown de serviços)
+   slug: identificador usado nos planos (campo op)
+   ═══════════════════════════════════════════════════════ */
+const OPERATORS_DEFAULT = [
+  { slug:'vivo',  label:'Vivo',  color:'#660099', logo:'', tagline:'Móvel empresarial',
+    services:[ {name:'Voz',   desc:'Ligações ilimitadas para todo o Brasil'},
+               {name:'Dados', desc:'Internet móvel 4G/5G para sua equipe'} ] },
+  { slug:'claro', label:'Claro', color:'#DA291C', logo:'', tagline:'Móvel empresarial',
+    services:[ {name:'Voz',   desc:'Ligações ilimitadas e portabilidade'},
+               {name:'Dados', desc:'Planos pós-pagos com bônus de internet'} ] },
+  { slug:'giga',  label:'Giga',  color:'#0B4EA2', logo:'', tagline:'Conectividade',
+    services:[ {name:'Dados',        desc:'Internet corporativa'},
+               {name:'Link dedicado',desc:'Link com banda garantida e SLA'},
+               {name:'Banda larga',  desc:'Fibra óptica para escritórios'} ] },
+  { slug:'light', label:'Light', color:'#00A3E4', logo:'', tagline:'Telefonia fixa',
+    services:[ {name:'PABX em nuvem', desc:'Ramais virtuais, URA e gravação'},
+               {name:'Linha fixa',    desc:'Mantenha seu número e reduza custos'} ] },
+  { slug:'algar', label:'Algar', color:'#00A651', logo:'', tagline:'Conectividade',
+    services:[ {name:'Dados',        desc:'Internet corporativa'},
+               {name:'Link dedicado',desc:'Link com banda garantida e SLA'},
+               {name:'Banda larga',  desc:'Fibra óptica para escritórios'} ] },
+  { slug:'faturaexpert', label:'Fatura Expert', color:'#3397D1', logo:'img/logo-fatura-expert-branco.png', tagline:'Gestão de contas', dark:true,
+    services:[ {name:'Serviços sob demanda', desc:'Auditoria e contestação de faturas'},
+               {name:'Expert Premium',       desc:'Gestão completa da sua telefonia'},
+               {name:'Success fee',          desc:'Você só paga sobre a economia gerada'} ] }
+];
+
+/* ═══════════════════════════════════════════════════════
+   BANNERS — carrossel do topo
+   Banner com imagem: preencha img (e opcionalmente imgMobile).
+   Banner sem imagem: é desenhado com as cores da marca usando os textos.
+   link: '#ofertas', '#planos', '#operadoras', 'whatsapp' ou uma URL
+   ═══════════════════════════════════════════════════════ */
+const BANNERS_DEFAULT = [
+  { img:'', imgMobile:'', fit:'center', theme:'azul',
+    tag:'Oferta especial', highlight:'10GB', title:'com até 30% OFF',
+    sub:'Planos móveis empresariais com portabilidade e bônus de internet.',
+    cta:'Contrate', link:'#ofertas' },
+  { img:'', imgMobile:'', fit:'center', theme:'escuro',
+    tag:'Fatura Expert', highlight:'-30%', title:'na sua conta de telefonia',
+    sub:'Auditamos suas faturas e encontramos cobranças indevidas. Você só paga sobre a economia.',
+    cta:'Fale com um especialista', link:'whatsapp' },
+  { img:'', imgMobile:'', fit:'center', theme:'amarelo',
+    tag:'Conectividade', highlight:'Link', title:'dedicado e banda larga',
+    sub:'Internet corporativa com SLA para manter sua empresa sempre online.',
+    cta:'Ver operadoras', link:'#operadoras' }
+];
+
+/* ═══════════════════════════════════════════════════════
+   CLIENTES — faixa de logos no fim da página
+   { name:'Nome', logo:'url-ou-caminho-da-imagem' }
+   ═══════════════════════════════════════════════════════ */
+const CLIENTS_DEFAULT = [];
+
+/* ═══════════════════════════════════════════════════════
+   APARELHOS — vitrine "Celulares e dispositivos"
+   price: preço à vista · installments/installmentValue: parcelamento
+   link: endereço de compra (vazio = abre o WhatsApp com o aparelho)
+   ═══════════════════════════════════════════════════════ */
+const DEVICES_DEFAULT = [
+  { op:'vivo', name:'Samsung Galaxy A57 256GB', badge:'Baixou', img:'', price:2042.10, oldPrice:0, installments:12, installmentValue:189.08, link:'', cta:'Comprar agora' },
+  { op:'vivo', name:'Samsung Galaxy S26 FE 256GB', badge:'Baixou', img:'', price:3662.10, oldPrice:0, installments:15, installmentValue:271.27, link:'', cta:'Comprar agora' }
+];
+
 /* Carrega do localStorage (admin) ou usa os dados padrão */
 function loadPlans() {
   try {

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Anti-cache: garante que iframe no Wix sempre carregue a versão nova -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Telefonia móvel para empresas — Fatura Expert</title>
+<meta name="description" content="Planos de celular para empresas de várias operadoras: compare franquias, benefícios e preços e contrate com um consultor.">
+<meta name="theme-color" content="#00A3E4">
+<link rel="icon" href="img/logo-fatura-expert.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style"
+  href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap"
+  onload="this.rel='stylesheet'">
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&display=swap">
+</noscript>
+<link rel="stylesheet" href="assets/site.css?v=2">
+</head>
+<body data-page="movel">
+<script src="assets/layout.js?v=2"></script>
+<script>feHeader()</script>
+
+<main id="inicio">
+<section class="page-hero">
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span>›</span><span>Telefonia móvel</span></nav>
+      <h1>Planos de celular para empresas</h1>
+      <p>Compare franquias, benefícios e preços de diferentes operadoras e contrate com o acompanhamento de um consultor.</p>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-y" type="button" onclick="openLead('Telefonia móvel')">Solicitar proposta</button>
+      <a class="btn btn-ghost-w" href="#" data-wa="Olá! Quero uma proposta de planos de celular para a minha empresa.">Falar com consultor</a>
+    </div>
+  </div>
+</section>
+<nav class="page-tabs" aria-label="Soluções"><div class="wrap"><a href="movel.html" data-ico="dados" class="on" aria-current="page">Telefonia móvel</a><a href="internet.html" data-ico="banda">Internet e Fibra</a><a href="pabx.html" data-ico="pabx">PABX Virtual</a><a href="solucoes.html" data-ico="grid">Soluções empresariais</a><a href="auditoria.html" data-ico="chart">Auditoria e redução de custos</a></div></nav>
+
+<!-- ═══════════ TELEFONIA MÓVEL ═══════════ -->
+<section class="section wrap page-first" id="movel">
+  <!-- Recomendador -->
+  <div class="reco rv" id="recomendador">
+    <div class="reco-form">
+      <h3>Descubra o plano ideal em 30 segundos</h3>
+      <p>Responda três perguntas e veja as opções que combinam com a sua empresa.</p>
+      <div class="reco-step">
+        <label for="recoLines"><span class="n">1</span>Quantas linhas?</label>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">
+          <div class="stepper">
+            <button type="button" aria-label="Menos linhas" onclick="recoSetLines(recoLines-1)">−</button>
+            <input id="recoLines" type="number" min="1" max="999" value="5" inputmode="numeric" oninput="recoSetLines(this.value,true)">
+            <button type="button" aria-label="Mais linhas" onclick="recoSetLines(recoLines+1)">+</button>
+          </div>
+          <span class="stepper-hint">linhas para a equipe</span>
+        </div>
+      </div>
+      <div class="reco-step">
+        <div class="lbl"><span class="n">2</span>Como a equipe usa o celular?</div>
+        <div class="opt-grid" id="recoUse"></div>
+      </div>
+      <div class="reco-step" style="margin-bottom:0">
+        <div class="lbl"><span class="n">3</span>Prefere alguma operadora?</div>
+        <div class="chip-row" id="recoOps"></div>
+      </div>
+      <div class="reco-help">
+        <p><strong>Prefere que um consultor monte para você?</strong>Comparamos as operadoras e enviamos a proposta por e-mail, sem custo.</p>
+        <a class="btn btn-y btn-sm" href="#" data-wa="Olá! Quero ajuda para escolher o plano de celular ideal para a minha empresa.">Falar com consultor</a>
+      </div>
+    </div>
+    <div class="reco-out">
+      <div class="reco-out-head"><h4>Recomendados para você</h4><span id="recoSummary"></span></div>
+      <div class="reco-list" id="recoList"></div>
+      <p class="reco-note">Valores estimados com base nos preços por linha exibidos. Condições finais confirmadas pelo consultor, sujeitas à análise de crédito.</p>
+    </div>
+  </div>
+
+  <!-- Ofertas -->
+  <div id="ofertas">
+    <div class="sec-head" style="margin-bottom:16px">
+      <div>
+        <h3 class="sec-title" style="font-size:clamp(1.3rem,2.3vw,1.75rem)" id="offersTitle">Ofertas em destaque</h3>
+        <p class="sec-sub" style="margin-top:6px">Marque <strong>Comparar</strong> em até 3 planos para ver as diferenças lado a lado.</p>
+      </div>
+      <div class="car-ctrl">
+        <button class="car-btn" id="offPrev" type="button" aria-label="Ofertas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="car-btn" id="offNext" type="button" aria-label="Próximas ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+    <div class="filters-row">
+      <div class="chips" id="offerChips"></div>
+      <div class="chips" id="typeChips"></div>
+    </div>
+    <div class="offers-track" id="offersTrack"></div>
+    <div class="offers-foot">
+      <span>Não encontrou o que procura?</span>
+      <button class="link-arrow" type="button" onclick="openLead('Telefonia móvel')">Peça uma proposta personalizada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ APARELHOS ═══════════ -->
+<section class="section wrap" id="aparelhos">
+  <div class="sec-head rv">
+    <div>
+      <div class="sec-kicker">Celulares e aparelhos</div>
+      <h2 class="sec-title" id="devTitle">Equipe sua empresa <em>com os aparelhos certos</em></h2>
+      <p class="sec-sub">Smartphones com condições especiais para empresas. Combine com um plano e resolva tudo de uma vez.</p>
+    </div>
+    <div class="car-ctrl">
+      <button class="car-btn" id="devPrev" type="button" aria-label="Aparelhos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="car-btn" id="devNext" type="button" aria-label="Próximos aparelhos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="offers-track dev-track" id="devTrack"></div>
+</section>
+
+<!-- ═══════════ CTA FINAL ═══════════ -->
+<section class="wrap">
+  <div class="cta-band rv">
+    <div>
+      <h3>Todas as soluções de telecomunicações para sua empresa, em um só lugar.</h3>
+      <p>Conte o que sua empresa precisa e receba uma proposta comparando as operadoras — sem custo.</p>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-y" type="button" onclick="openLead('Telefonia móvel')">Solicitar proposta</button>
+      <a class="btn btn-ink" href="#" data-wa="Olá! Quero uma proposta personalizada da Fatura Expert." target="_blank" rel="noopener">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>feFooter()</script>
+<script src="plans-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="assets/site.js?v=2"></script>
+</body>
+</html>
