@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   FATURA EXPERT — Dados dos Planos
+   FATURA EXPERT, Dados dos Planos
    Edite este arquivo diretamente OU use o painel admin.html
    ═══════════════════════════════════════════════════════ */
 
@@ -8,7 +8,7 @@ const PLANS_DEFAULT = [
     op: 'vivo',
     opLabel: 'Vivo',
     cat: 'imperdivel',
-    name: 'Vivo Pós – Até 19GB (Port In)',
+    name: 'Vivo Pós - Até 19GB (Port In)',
     speed: '19GB',
     priceNum: 39.99,
     features: [
@@ -26,7 +26,7 @@ const PLANS_DEFAULT = [
     op: 'vivo',
     opLabel: 'Vivo',
     cat: 'imperdivel',
-    name: 'Vivo Pós – Até 28GB (Port In)',
+    name: 'Vivo Pós - Até 28GB (Port In)',
     speed: '28GB',
     priceNum: 54.99,
     features: [
@@ -44,7 +44,7 @@ const PLANS_DEFAULT = [
     op: 'vivo',
     opLabel: 'Vivo',
     cat: 'movel',
-    name: 'Vivo Smart 1GB – Empresas',
+    name: 'Vivo Smart 1GB - Empresas',
     speed: '1GB',
     priceNum: 19.99,
     features: [
@@ -61,7 +61,7 @@ const PLANS_DEFAULT = [
     op: 'vivo',
     opLabel: 'Vivo',
     cat: 'combo',
-    name: 'Vivo Total Empresas 2P – Smart 16GB',
+    name: 'Vivo Total Empresas 2P - Smart 16GB',
     speed: '16GB+BL',
     priceNum: 129.98,
     features: [
@@ -78,7 +78,7 @@ const PLANS_DEFAULT = [
     op: 'vivo',
     opLabel: 'Vivo',
     cat: 'combo',
-    name: 'Vivo Total Empresas 2P – Smart 25GB',
+    name: 'Vivo Total Empresas 2P - Smart 25GB',
     speed: '25GB+BL',
     priceNum: 144.98,
     features: [
@@ -95,7 +95,7 @@ const PLANS_DEFAULT = [
     op: 'claro',
     opLabel: 'Claro',
     cat: 'imperdivel',
-    name: 'Claro Pós 6GB – Oferta Portabilidade',
+    name: 'Claro Pós 6GB - Oferta Portabilidade',
     speed: '6GB',
     priceNum: 29.99,
     features: [
@@ -103,9 +103,9 @@ const PLANS_DEFAULT = [
       '+ 5 GB bônus extra',
       'WhatsApp e Messenger ilimitados',
       'Gestor Online + McAfee + Claro Recados',
-      'Exclusivo CNPJ – portabilidade'
+      'Exclusivo CNPJ - portabilidade'
     ],
-    highlight: 'Exclusivo CNPJ – Portabilidade',
+    highlight: 'Exclusivo CNPJ - Portabilidade',
     featured: false,
     sub: 'Oferta exclusiva para CNPJ com portabilidade'
   },
@@ -113,7 +113,7 @@ const PLANS_DEFAULT = [
     op: 'claro',
     opLabel: 'Claro',
     cat: 'imperdivel',
-    name: 'Claro Pós 21GB – Oferta Portabilidade',
+    name: 'Claro Pós 21GB - Oferta Portabilidade',
     speed: '21GB',
     priceNum: 39.99,
     features: [
@@ -131,7 +131,7 @@ const PLANS_DEFAULT = [
     op: 'claro',
     opLabel: 'Claro',
     cat: 'imperdivel',
-    name: 'Claro Pós 25GB – Portabilidade',
+    name: 'Claro Pós 25GB - Portabilidade',
     speed: '25GB',
     priceNum: 44.99,
     features: [
@@ -139,7 +139,7 @@ const PLANS_DEFAULT = [
       'WhatsApp e Messenger ilimitados',
       'Gestor Online + Skeelo + McAfee',
       'Claro-banca, Claro-monitor, Claro-recados',
-      'Exclusivo CNPJ – Portabilidade'
+      'Exclusivo CNPJ - Portabilidade'
     ],
     highlight: '25 GB total + apps ilimitados',
     featured: false,
@@ -149,7 +149,7 @@ const PLANS_DEFAULT = [
     op: 'claro',
     opLabel: 'Claro',
     cat: 'imperdivel',
-    name: 'Claro Pós 60GB – Portabilidade',
+    name: 'Claro Pós 60GB - Portabilidade',
     speed: '60GB',
     priceNum: 54.99,
     features: [
@@ -157,7 +157,7 @@ const PLANS_DEFAULT = [
       'WhatsApp e Messenger ilimitados',
       'Gestor Online + Skeelo + McAfee',
       'Claro-banca, Claro-monitor, Claro-recados',
-      'Exclusivo CNPJ – Portabilidade'
+      'Exclusivo CNPJ - Portabilidade'
     ],
     highlight: '60 GB total + apps ilimitados',
     featured: false,
@@ -179,7 +179,7 @@ const PLANS_DEFAULT = [
     ],
     highlight: '70 GB total + Globoplay incluso',
     featured: true,
-    sub: 'Até 2 linhas – apps e streaming inclusos no plano'
+    sub: 'Até 2 linhas - apps e streaming inclusos no plano'
   },
   {
     op: 'claro',
@@ -197,7 +197,7 @@ const PLANS_DEFAULT = [
     ],
     highlight: '30 GB MegaBônus compartilháveis',
     featured: true,
-    sub: 'Combo fibra + móvel com MegaBônus – R$149,89/mês boleto'
+    sub: 'Combo fibra + móvel com MegaBônus - R$149,89/mês boleto'
   },
   {
     op: 'claro',
@@ -215,12 +215,12 @@ const PLANS_DEFAULT = [
     ],
     highlight: '55 GB total + 30 GB MegaBônus',
     featured: false,
-    sub: 'Combo premium fibra + móvel – R$149,89/mês boleto'
+    sub: 'Combo premium fibra + móvel - R$149,89/mês boleto'
   }
 ];
 
 /* ═══════════════════════════════════════════════════════
-   OPERADORAS — blocos da seção "Operadoras" (com dropdown de serviços)
+   OPERADORAS, blocos da seção "Operadoras" (com dropdown de serviços)
    slug: identificador usado nos planos (campo op)
    ═══════════════════════════════════════════════════════ */
 const OPERATORS_DEFAULT = [
@@ -248,7 +248,7 @@ const OPERATORS_DEFAULT = [
 ];
 
 /* ═══════════════════════════════════════════════════════
-   BANNERS — carrossel do topo
+   BANNERS, carrossel do topo
    Banner com imagem: preencha img (e opcionalmente imgMobile).
    Banner sem imagem: é desenhado com as cores da marca usando os textos.
    link: '#ofertas', '#planos', '#operadoras', 'whatsapp' ou uma URL
@@ -260,13 +260,13 @@ const BANNERS_DEFAULT = [
 ];
 
 /* ═══════════════════════════════════════════════════════
-   CLIENTES — faixa de logos no fim da página
+   CLIENTES, faixa de logos no fim da página
    { name:'Nome', logo:'url-ou-caminho-da-imagem' }
    ═══════════════════════════════════════════════════════ */
 const CLIENTS_DEFAULT = [];
 
 /* ═══════════════════════════════════════════════════════
-   LOJA — categorias e produtos (celulares, caixas de som, acessórios…)
+   LOJA, categorias e produtos (celulares, caixas de som, acessórios…)
    Edite pelo painel admin.html › Loja. Campos do produto:
    cat: categoria (k de SHOPCATS_DEFAULT) · brand: marca · imgs: fotos (a 1ª é a principal)
    price: preço à vista · oldPrice: preço anterior real (opcional, aparece riscado)

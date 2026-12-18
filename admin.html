@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="robots" content="noindex">
-<title>Fatura Expert — Painel do Site</title>
+<title>Fatura Expert | Painel do Site</title>
 <link rel="icon" href="img/logo-fatura-expert.png">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -237,7 +237,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 @keyframes spin{to{transform:rotate(360deg)}}
 
 
-/* ══════════ v2 — navegação por página do site ══════════ */
+/* ══════════ v2, navegação por página do site ══════════ */
 .shell{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:22px 20px 80px;align-items:start;}
 .shell .main{max-width:none;margin:0;padding:0;min-width:0;}
 .side{position:sticky;top:84px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;max-height:calc(100vh - 100px);overflow:auto;}
@@ -283,7 +283,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .howto b{display:block;font-family:'Sora',sans-serif;color:var(--text);font-size:.9rem;margin-bottom:3px;}
 .howto .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:800;font-size:.74rem;align-items:center;justify-content:center;margin-bottom:8px;}
 
-/* loja — lista de produtos */
+/* loja, lista de produtos */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
 .toolbar input,.toolbar select{width:auto;min-width:180px;}
 .toolbar .grow{flex:1;}
@@ -401,7 +401,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
   .topbar-logo{height:30px;}
 }
 </style>
-<script src="plans-data.js?v=6"></script>
+<script src="plans-data.js?v=7"></script>
 </head>
 <body>
 
@@ -417,7 +417,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
     <label class="login-remember"><input type="checkbox" id="loginRemember"> Lembrar neste computador</label>
     <div class="login-err" id="loginErr">Chave inválida.</div>
     <button class="btn btn-primary login-btn" onclick="doLogin()">Entrar</button>
-    <div class="login-footer">🔒 Acesso restrito — Fatura Expert<br>A chave é a “X-Master-Key” da conta JSONBin. Não a compartilhe nem a envie por e-mail.</div>
+    <div class="login-footer">🔒 Acesso restrito, Fatura Expert<br>A chave é a “X-Master-Key” da conta JSONBin. Não a compartilhe nem a envie por e-mail.</div>
   </div>
 </div>
 
@@ -550,7 +550,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
       <div class="page-sub">Onde ficam guardadas as fotos e os dados do site.</div>
     </div></div>
     <div class="card">
-      <h3>📸 Fotos no GitHub do site <span class="pill" id="ghPill">—</span></h3>
+      <h3>📸 Fotos no GitHub do site <span class="pill" id="ghPill">-</span></h3>
       <p class="page-sub" style="margin-bottom:10px">Com a chave configurada, cada foto enviada no painel é salva no próprio repositório do site (pasta <code>img/</code>) e fica com qualidade alta. Sem a chave, a foto é reduzida e guardada junto com os dados, o que limita a quantidade de fotos.</p>
       <div class="form-grid">
         <div class="f-group half"><label class="f-label" for="ghToken">Chave de acesso (token) do GitHub</label><input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off"></div>
@@ -675,7 +675,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
         </div>
         <div class="f-group">
           <label class="f-label" for="fName">Nome do plano <span>*</span></label>
-          <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB – Portabilidade"/>
+          <input type="text" id="fName" placeholder="Ex: Claro Pós 30GB - Portabilidade"/>
         </div>
         <div class="f-group">
           <label class="f-label" for="fSpeed">Velocidade / GB <span>*</span></label>
@@ -808,7 +808,7 @@ function updateCounts(){
   document.getElementById('cntCats').textContent=shopCats.length;
 }
 
-/* ═══ OPERADORAS — utilidades ═══ */
+/* ═══ OPERADORAS, utilidades ═══ */
 function opSlug(s){ return (s||'').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,''); }
 function hueFromSlug(s){ let h=0; for(let i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%360; } return h; }
 function hexToRgb(hex){ const m=/^#?([0-9a-f]{6})$/i.exec((hex||'').trim()); if(!m) return null; const n=parseInt(m[1],16); return [(n>>16)&255,(n>>8)&255,n&255]; }
@@ -899,7 +899,7 @@ async function saveAndApply() {
     clearTimeout(tid);
     if (!res.ok) {
       let msg=''; try{ msg=(await res.json()).message||''; }catch(_){}
-      throw new Error('HTTP ' + res.status + (msg?' — '+msg:'') + (kb>90?` (dados com ${kb} KB: se o limite foi excedido, use links de imagem em vez de upload)`:''));
+      throw new Error('HTTP ' + res.status + (msg?', '+msg:'') + (kb>90?` (dados com ${kb} KB: se o limite foi excedido, use links de imagem em vez de upload)`:''));
     }
     try { localStorage.setItem('fe_site', JSON.stringify(rec)); } catch(e) {}
     clearDirty(); cloudOK = true; cloudEmpty = false; renderDash();
@@ -914,7 +914,7 @@ async function saveAndApply() {
 /* ─── INIT ─── */
 async function init() {
   try { await loadFromBin(); }
-  catch(e) { cloudOK = false; notify('Erro de conexão: ' + e.message + ' — usando dados padrão.', 'err'); applyRecord(null); }
+  catch(e) { cloudOK = false; notify('Erro de conexão: ' + e.message + ', usando dados padrão.', 'err'); applyRecord(null); }
   setLoading(false);
   renderOpOptions(knownOps()[0]); onOpChange();
   renderAll();
@@ -1067,11 +1067,11 @@ function planPrev(){
   el.innerHTML=`<div class="pl-card${p.featured?' feat':''}" style="--op:${c};--op-soft:${opSoft(p.op||'x')}">
     ${p.featured?'<span class="rib">★ Recomendado</span>':''}
     <span class="chip">${esc(p.opLabel||'Operadora')}</span><span class="cat">${catLabels[p.cat]||''}</span>
-    <div class="gb">${esc(p.speed||'—')}</div>
+    <div class="gb">${esc(p.speed||'-')}</div>
     <div class="nm">${esc(p.name||'Nome do plano')}</div>
     ${p.highlight?`<div class="hl">✓ ${esc(p.highlight)}</div>`:''}
     <ul>${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-    <div class="pr"><b>${p.priceNum?fmtBRL(p.priceNum):'R$ —'}</b><small>por linha/mês</small></div>
+    <div class="pr"><b>${p.priceNum?fmtBRL(p.priceNum):'R$ -'}</b><small>por linha/mês</small></div>
     <span class="bt">Eu quero →</span>
   </div>`;
   const w=[], live=p.cat==='imperdivel'||p.featured;
@@ -1099,7 +1099,7 @@ function clearForm() {
 
 /* ═══════════════════════ IMAGENS (upload com compressão) ═══════════════════════ */
 /* Converte a imagem em WebP/JPEG redimensionado e comprimido.
-   As imagens ficam salvas junto com os dados — por isso mantemos cada uma pequena. */
+   As imagens ficam salvas junto com os dados, por isso mantemos cada uma pequena. */
 function compressImage(file, maxW, maxH, targetKB, keepAlpha){
   return new Promise((resolve,reject)=>{
     if(!file || !/^image\//.test(file.type)) return reject(new Error('Arquivo não é uma imagem.'));
@@ -1160,7 +1160,7 @@ async function ghUpload(dataUrl, folder, base){
   const path=`img/${folder}/${fileSlug(base)}-${Date.now().toString(36)}.${ext==='jpeg'?'jpg':ext}`;
   const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
     body:JSON.stringify({ message:`Painel: foto ${path}`, content:dataUrl.split(',')[1], branch:c.branch })});
-  if(!r.ok){ let m=''; try{ m=(await r.json()).message||''; }catch(_){} throw new Error(`GitHub recusou o envio (${r.status}${m?' — '+m:''})`); }
+  if(!r.ok){ let m=''; try{ m=(await r.json()).message||''; }catch(_){} throw new Error(`GitHub recusou o envio (${r.status}${m?', '+m:''})`); }
   previewCache[path]=dataUrl;
   return path;
 }
@@ -1418,7 +1418,7 @@ function renderProducts(){
     return `<div class="prod-row${d.hidden?' is-hidden':''}">
       <div class="th">${im?`<img src="${esc(imgSrc(im))}" alt="">`:'sem<br>foto'}</div>
       <div class="inf" onclick="openProductEditor(${i})"><div class="nm">${esc(d.name||'(sem nome)')}${d.brand?` <span style="color:var(--muted);font-weight:500">· ${esc(d.brand)}</span>`:''}</div><div class="mt">${pills.join('')}</div></div>
-      <div class="pr">${d.price?fmtMoney(d.price):'—'}<small>à vista</small></div>
+      <div class="pr">${d.price?fmtMoney(d.price):'-'}<small>à vista</small></div>
       <div class="row-actions">
         <button class="btn btn-ghost btn-icon" onclick="moveProduct(${i},-1)" title="Subir" ${i===0?'disabled':''}>↑</button>
         <button class="btn btn-ghost btn-icon" onclick="moveProduct(${i},1)" title="Descer" ${i===devices.length-1?'disabled':''}>↓</button>
@@ -1526,9 +1526,9 @@ function renderEditor(){
       <h4>💰 Preço <small>só preços reais: o preço anterior aparece riscado</small></h4>
       <div class="form-grid">
         <div class="f-group"><label class="f-label">Preço à vista (R$)</label><input type="number" step="0.01" min="0" value="${d.price||''}" placeholder="Vazio = sob consulta" oninput="eSet('price',numIn(this.value))"></div>
-        <div class="f-group"><label class="f-label">Preço anterior (opcional)</label><input type="number" step="0.01" min="0" value="${d.oldPrice||''}" placeholder="—" oninput="eSet('oldPrice',numIn(this.value))"></div>
+        <div class="f-group"><label class="f-label">Preço anterior (opcional)</label><input type="number" step="0.01" min="0" value="${d.oldPrice||''}" placeholder="-" oninput="eSet('oldPrice',numIn(this.value))"></div>
         <div class="f-group"><label class="f-label">Parcelas</label><input type="number" step="1" min="0" id="eInst" value="${d.installments||''}" placeholder="Ex: 12" oninput="eSet('installments',parseInt(this.value)||0)"></div>
-        <div class="f-group"><label class="f-label">Valor da parcela (R$)</label><div class="img-field"><input type="number" step="0.01" min="0" id="eInstV" value="${d.installmentValue||''}" placeholder="—" oninput="eSet('installmentValue',numIn(this.value))"><button class="btn btn-ghost btn-sm" type="button" title="Preço ÷ parcelas (sem juros)" onclick="calcInst()">÷</button></div></div>
+        <div class="f-group"><label class="f-label">Valor da parcela (R$)</label><div class="img-field"><input type="number" step="0.01" min="0" id="eInstV" value="${d.installmentValue||''}" placeholder="-" oninput="eSet('installmentValue',numIn(this.value))"><button class="btn btn-ghost btn-sm" type="button" title="Preço ÷ parcelas (sem juros)" onclick="calcInst()">÷</button></div></div>
       </div>
       <span class="hint">Sem preço, o produto aparece como “Sob consulta” e o botão vira “Solicitar orçamento”.</span>
     </div>
@@ -1613,7 +1613,7 @@ function renderDash(){
     P('🌐','Internet e Fibra','internet.html',[B('Planos de internet','categorias Banda larga e Combo','planos',plans.filter(p=>p.cat==='internet'||p.cat==='combo').length),B('Textos e vantagens','texto fixo')]),
     P('🛍','Loja','loja.html',[B('Filtros de categoria','botões no topo da loja','categorias',shopCats.length),B('Produtos','celulares, caixas de som, acessórios…','produtos',vis.length),B('Janela do produto','fotos, ficha técnica, adicionar ao pedido','produtos',null)]),
     P('🧩','Soluções empresariais','solucoes.html',[B('Soluções (chips, eSIM, roaming…)','texto fixo'),B('Vitrine de aparelhos','produtos em destaque','produtos',vis.length)]),
-    P('☎️','PABX Virtual e Auditoria','pabx.html · auditoria.html',[B('Textos, vantagens e formulários','texto fixo — pedidos chegam por e-mail')])
+    P('☎️','PABX Virtual e Auditoria','pabx.html · auditoria.html',[B('Textos, vantagens e formulários','texto fixo, pedidos chegam por e-mail')])
   ].join('');
   const st=[];
   st.push(cloudOK===false?'<div class="status bad"><span class="dot"></span>Nuvem: sem conexão (usando dados padrão)</div>':cloudOK?`<div class="status ok"><span class="dot"></span>Nuvem conectada${lastLoad?' · lida às '+lastLoad.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div>`:'<div class="status"><span class="dot"></span>Nuvem: conectando…</div>');
@@ -1631,7 +1631,7 @@ function renderConfig(){
   document.getElementById('ghBranch').value=c.branch;
   const p=document.getElementById('ghPill'); p.textContent=c.token?'configurado':'não configurado'; p.className='pill '+(c.token?'':'y');
   const kb=Math.round(new Blob([JSON.stringify(buildRecord())]).size/1024);
-  document.getElementById('cloudInfo').innerHTML=`Tamanho atual dos dados: <strong>${kb} KB</strong> (limite aproximado: 100 KB${kb>80?' — ⚠️ perto do limite: prefira fotos no GitHub':''}).`;
+  document.getElementById('cloudInfo').innerHTML=`Tamanho atual dos dados: <strong>${kb} KB</strong> (limite aproximado: 100 KB${kb>80?', ⚠️ perto do limite: prefira fotos no GitHub':''}).`;
 }
 function downloadBackup(){
   const a=document.createElement('a');
@@ -1662,7 +1662,7 @@ function renderClients(){
         <button class="btn btn-ghost btn-icon" onclick="cMove(${i},1)" ${i===clients.length-1?'disabled':''}>→</button>
         <button class="btn btn-danger btn-sm" onclick="cDelete(${i})">🗑 Remover</button>
       </div>
-    </div>`).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Nenhum cliente cadastrado — a seção “Clientes” fica oculta na loja.</div>';
+    </div>`).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">Nenhum cliente cadastrado, a seção “Clientes” fica oculta na loja.</div>';
 }
 function cSet(i,k,v){ clients[i][k]=v; markDirty(); if(k==='logo') renderClients(); else { const card=document.querySelectorAll('.client-card')[i]; if(card&&!clients[i].logo) card.querySelector('.client-logo').innerHTML=`<span>${esc(v||'Logo')}</span>`; } }
 function cLogoUrl(i,v){ v=v.trim(); if(v.startsWith('[imagem enviada')) return; cSet(i,'logo',v); }
