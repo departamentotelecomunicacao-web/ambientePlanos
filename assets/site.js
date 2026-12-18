@@ -244,13 +244,19 @@ async function finalizeCart(){
   if(box){
     const nome=val('cNome'), tel=val('cTel');
     const err=document.getElementById('cartErr');
-    if(!nome||!tel){ err.classList.add('show'); btn.disabled=false; btn.textContent='Finalizar pedido'; document.getElementById('cNome').focus(); return; }
+    const fail=m=>{ err.textContent=m; err.classList.add('show'); btn.disabled=false; btn.textContent='Finalizar pedido'; };
+    if(!nome||!tel){ fail('Preencha nome e WhatsApp para finalizar.'); document.getElementById('cNome').focus(); return; }
+    if(badPhone(tel)){ fail('Confira o WhatsApp: use DDD + número.'); return; }
+    if(badEmail(val('cEmail'))){ fail('Confira o e-mail informado.'); return; }
+    if(sendBlocked()){ fail('Você acabou de enviar um pedido. Aguarde alguns segundos para enviar outro.'); return; }
     err.classList.remove('show');
     cartContact={nome,tel,email:val('cEmail'),cpf:val('cCpf')};
     saveCart();
   }
   const c=cartContact||{};
   const grand=cartGrand();
+  if(isBot('cHp')){ markSent(); btn.style.display='none'; document.getElementById('cartFinalizeSuccess').classList.add('show'); return; }
+  markSent();
 
   /* dispara os dois em paralelo (mais rápido que sequencial) */
   const tasks=[ sendConsolidatedLead(c,grand) ];
@@ -303,7 +309,16 @@ async function sendConsolidatedLead(c, grand){
 }
 
 /* ═══════════════════════ EMAIL BUILDERS ═══════════════════════ */
+function escObj(o){ const r={}; for(const k in (o||{})) r[k]=typeof o[k]==='string'?esc(o[k]):o[k]; return r; }
+/* proteção contra envios em massa: intervalo mínimo entre envios, campo-isca e validação */
+const SEND_GAP_MS=45000;
+function sendBlocked(){ try{ const t=+localStorage.getItem('fe_last_send')||0; return Date.now()-t<SEND_GAP_MS; }catch(e){ return false; } }
+function markSent(){ try{ localStorage.setItem('fe_last_send',String(Date.now())); }catch(e){} }
+function isBot(id){ const h=document.getElementById(id); return !!(h&&h.value); }
+function badEmail(e){ return e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+function badPhone(t){ return (t||'').replace(/\D/g,'').length<10; }
 function buildProposalHTML(d){
+  d=escObj(d);
   const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
   const ps=parseFloat(d.precoNum).toFixed(2).replace('.',',');
   const ts=parseFloat(d.totalNum).toFixed(2).replace('.',',');
@@ -312,6 +327,7 @@ function buildProposalHTML(d){
 }
 
 function buildLeadHTML(d){
+  d=escObj(d);
   const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const ps=parseFloat(d.precoNum).toFixed(2).replace('.',',');
   const ts=parseFloat(d.totalNum).toFixed(2).replace('.',',');
@@ -319,6 +335,7 @@ function buildLeadHTML(d){
 }
 
 function buildConsolidatedProposalHTML(c, grand){
+  c=escObj(c);
   const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
   const cnpj=c.cpf||'—';
   const rowsHtml=cart.map(item=>{
@@ -336,6 +353,7 @@ function buildConsolidatedProposalHTML(c, grand){
 }
 
 function buildConsolidatedLeadHTML(c, grand){
+  c=escObj(c);
   const today=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const grandStr=grand.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
   const plansHtml=cart.map((item,i)=>{
@@ -410,6 +428,11 @@ async function submitLead(){
   const d={nome:v('lNome'),tel:v('lTel'),email:v('lEmail'),interesse:v('lInteresse'),detalhe:leadDetail,cep:document.getElementById('lCepGroup').style.display==='none'?'':v('lCep'),linhas:document.getElementById('lLinesGroup').style.display==='none'?'':v('lLinhas'),msg:v('lMsg')};
   const err=document.getElementById('leadError'); err.classList.remove('show');
   if(!d.nome||!d.tel){ err.textContent='Por favor, preencha nome e WhatsApp.'; err.classList.add('show'); return; }
+  if(badPhone(d.tel)){ err.textContent='Confira o WhatsApp: use DDD + número.'; err.classList.add('show'); return; }
+  if(badEmail(d.email)){ err.textContent='Confira o e-mail informado.'; err.classList.add('show'); return; }
+  if(sendBlocked()){ err.textContent='Você acabou de enviar uma solicitação. Aguarde alguns segundos para enviar outra.'; err.classList.add('show'); return; }
+  if(isBot('lHp')){ document.getElementById('leadFormArea').style.display='none'; document.getElementById('leadSuccess').classList.add('show'); return; }
+  markSent();
   const btn=document.getElementById('leadBtn'); btn.disabled=true; btn.textContent='Enviando...';
   if(!cartContact) cartContact={nome:d.nome,tel:d.tel,cpf:'',email:d.email};
   const waMsg=`Olá! Acabei de pedir pelo site: *${d.interesse}${d.detalhe?' — '+d.detalhe:''}*.\nEmpresa: ${d.nome}${d.cep?`\nCEP: ${d.cep}`:''}${d.linhas?`\nLinhas: ${d.linhas}`:''}${d.msg?`\n${d.msg}`:''}`;
@@ -499,6 +522,8 @@ async function submitForm(){
   const errEl=document.getElementById('formError');
   errEl.classList.remove('show');
   if(!nome||!tel){ errEl.textContent='Por favor, preencha nome e WhatsApp.'; errEl.classList.add('show'); return; }
+  if(badPhone(tel)){ errEl.textContent='Confira o WhatsApp: use DDD + número.'; errEl.classList.add('show'); return; }
+  if(badEmail(email)){ errEl.textContent='Confira o e-mail informado.'; errEl.classList.add('show'); return; }
   const p=plans[currentIdx];
   cartContact={nome,tel,cpf,email};
   cart.push({kind:'plano',name:p.name,opLabel:p.opLabel||getOpLabel(p.op),qty:currentQty,priceNum:p.priceNum});
@@ -513,7 +538,7 @@ async function submitForm(){
 }
 
 /* ═══════════════════════ JSONBIN CONFIG ═══════════════════════ */
-const JB_ACCESS_KEY = '$2a$10$xjmF/PLn73ijTwlYhUiEjuCR6dtJBluxfnwyLhchx7qnZHkgDi9xe';
+/* a nuvem (JSONBin) é de leitura pública: o site não guarda nenhuma chave */
 const JB_BIN_ID     = '69f5596caaba8821975fce30';
 
 /* ═══════════════════════ ESTADO ═══════════════════════ */
@@ -1228,7 +1253,7 @@ async function initSite(){
   let tid;
   try{
     const ctrl=new AbortController(); tid=setTimeout(()=>ctrl.abort(),25000);
-    const res=await fetch(`https://api.jsonbin.io/v3/b/${JB_BIN_ID}/latest`,{headers:{'X-Master-Key':JB_ACCESS_KEY},signal:ctrl.signal});
+    const res=await fetch(`https://api.jsonbin.io/v3/b/${JB_BIN_ID}/latest`,{signal:ctrl.signal});
     clearTimeout(tid);
     if(!res.ok) return;
     const data=await res.json(); const rec=data.record||{};
@@ -1246,6 +1271,7 @@ document.getElementById('leadOverlay').addEventListener('click',function(e){ if(
 document.getElementById('cmpOverlay').addEventListener('click',function(e){ if(e.target===this) closeCompare(); });
 document.getElementById('prodOverlay').addEventListener('click',function(e){ if(e.target===this) closeProduct(); });
 loadCart(); updateCartBar();
+document.querySelectorAll('input[type=text],input[type=tel],input[type=email],input[type=number],textarea').forEach(el=>{ if(!el.maxLength||el.maxLength<0) el.maxLength=el.tagName==='TEXTAREA'?1000:120; });
 document.getElementById('qtyInput').addEventListener('input',updateTotal);
 (function(){
   const u=new URLSearchParams(location.search);

@@ -140,11 +140,11 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .pv-wrap{display:flex;flex-direction:column;gap:10px;}
 .pv-label{font-size:.7rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;}
 .pv-box{position:relative;width:100%;overflow:hidden;border-radius:14px;box-shadow:0 8px 22px rgba(11,42,69,.14);background:#DDEFF8;}
-.pv-box.desk{aspect-ratio:3/1;}
+.pv-box.desk{aspect-ratio:7/2;}
 .pv-box.mob{width:46%;aspect-ratio:4/3;border-radius:10px;}
 .pv-row{display:flex;gap:12px;align-items:flex-end;}
 .pv-scale{position:absolute;left:0;top:0;transform-origin:0 0;}
-.pv-desk-inner{width:1200px;height:400px;}
+.pv-desk-inner{width:1400px;height:400px;}
 .pv-mob-inner{width:343px;height:257px;}
 .pv-note{font-size:.7rem;color:var(--muted);flex:1;line-height:1.45;}
 /* slide */
@@ -225,7 +225,9 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .login-err{background:#FFF1F1;border:1px solid #FFCDCD;border-radius:8px;padding:9px 13px;font-size:.78rem;color:var(--err);text-align:center;display:none;margin-bottom:10px;}
 .login-err.show{display:block;}
 .login-btn{width:100%;margin-top:4px;padding:13px;font-size:.92rem;}
-.login-footer{text-align:center;font-size:.7rem;color:var(--muted);margin-top:16px;}
+.login-remember{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--soft);margin:2px 0 12px;cursor:pointer;}
+.login-remember input{width:16px;height:16px;accent-color:var(--blue);}
+.login-footer{line-height:1.5;text-align:center;font-size:.7rem;color:var(--muted);margin-top:16px;}
 
 /* ── LOADING ── */
 .loading-overlay{display:none;position:fixed;inset:0;background:rgba(243,246,250,.85);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
@@ -237,7 +239,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 
 /* ══════════ v2 — navegação por página do site ══════════ */
 .shell{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;padding:22px 20px 80px;align-items:start;}
-.shell .main{max-width:none;margin:0;padding:0;}
+.shell .main{max-width:none;margin:0;padding:0;min-width:0;}
 .side{position:sticky;top:84px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px;max-height:calc(100vh - 100px);overflow:auto;}
 .side-group{font-size:.66rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:12px 10px 6px;display:flex;align-items:center;gap:6px;}
 .side-group a{margin-left:auto;font-size:.66rem;color:var(--blue);text-transform:none;letter-spacing:0;font-weight:700;}
@@ -354,6 +356,15 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 .pl-card .bt{display:block;text-align:center;margin-top:12px;border-radius:10px;padding:10px;font-weight:800;font-size:.84rem;background:var(--op);color:#fff;}
 .pl-card.feat .bt{background:var(--yellow);color:var(--ink);}
 .plan-row .plan-row-info{cursor:pointer;}
+.spec-card{background:#fff;border:1.5px solid #CDE8F7;border-radius:16px;padding:16px;margin-bottom:16px;}
+.spec-head{font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:12px;}
+.spec-head span{display:block;font-family:'Outfit',sans-serif;font-weight:500;font-size:.78rem;color:var(--soft);margin-top:2px;}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;}
+.spec{background:#F4FAFE;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px;}
+.spec b{font-size:.68rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+.spec strong{font-family:'Sora',sans-serif;font-size:1.05rem;color:var(--blue);}
+.spec small{font-size:.74rem;color:var(--soft);line-height:1.4;}
+.spec-foot{font-size:.76rem;color:var(--soft);margin-top:10px;line-height:1.5;}
 /* categorias */
 .cat-row{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
 .cat-row input{flex:1;}
@@ -400,16 +411,13 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
     <img class="login-logo" src="img/logo-fatura-expert.png" alt="Fatura Expert">
     <div class="login-sub">Painel de gerenciamento do site</div>
     <div class="login-field">
-      <label for="loginUser">Usuário</label>
-      <input type="text" id="loginUser" placeholder="Digite seu usuário" autocomplete="username"/>
+      <label for="loginKey">Chave de acesso do painel</label>
+      <input type="password" id="loginKey" placeholder="Cole aqui a chave de acesso" autocomplete="current-password"/>
     </div>
-    <div class="login-field">
-      <label for="loginPass">Senha</label>
-      <input type="password" id="loginPass" placeholder="Digite sua senha" autocomplete="current-password"/>
-    </div>
-    <div class="login-err" id="loginErr">Usuário ou senha incorretos.</div>
+    <label class="login-remember"><input type="checkbox" id="loginRemember"> Lembrar neste computador</label>
+    <div class="login-err" id="loginErr">Chave inválida.</div>
     <button class="btn btn-primary login-btn" onclick="doLogin()">Entrar</button>
-    <div class="login-footer">🔒 Acesso restrito — Fatura Expert</div>
+    <div class="login-footer">🔒 Acesso restrito — Fatura Expert<br>A chave é a “X-Master-Key” da conta JSONBin. Não a compartilhe nem a envie por e-mail.</div>
   </div>
 </div>
 
@@ -428,7 +436,7 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
       <span class="dirty-pill" id="dirtyPill">Alterações não salvas</span>
       <a class="btn btn-dark" href="index.html" target="_blank">👁 Ver site</a>
       <button class="btn btn-save" id="saveBtn" onclick="saveAndApply()">💾 Salvar e publicar</button>
-      <button class="logout-btn" onclick="doLogout()" title="Sair">Sair</button>
+      <button class="logout-btn" onclick="doLogout()" title="Sair e apagar a chave deste navegador">Sair</button>
     </div>
   </div>
 </header>
@@ -580,10 +588,20 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
       <div>
         <div class="crumb">Página inicial</div>
         <div class="page-title">Banner do topo</div>
-        <div class="page-sub">Formato largo, como o das operadoras: <strong>2400 × 800 px</strong> (proporção 3:1) no computador. No celular use uma versão mais alta (ex.: <strong>1920 × 1080 px</strong>); sem ela, a imagem do computador é usada. Com mais de um banner, eles passam sozinhos em carrossel.</div>
+        <div class="page-sub">Faixa de imagem logo abaixo do menu. Com mais de um banner, eles passam sozinhos em carrossel.</div>
       </div>
     </div>
     <div class="where"><span class="wi">📍</span><div>Primeira faixa da <a href="index.html" target="_blank">Página inicial</a>, logo abaixo do menu.</div></div>
+<div class="spec-card">
+      <div class="spec-head">📐 Medidas certas para o banner <span>siga estas medidas para a imagem ficar nítida e o cliente ainda ver o que vem abaixo</span></div>
+      <div class="spec-grid">
+        <div class="spec"><b>Computador</b><strong>2800 × 800 px</strong><small>proporção 3,5 : 1 (largura = 3,5 × altura)</small></div>
+        <div class="spec"><b>Celular</b><strong>1080 × 1080 px</strong><small>ou 1920 × 1080 px (16:9). Sem ela, o celular mostra a versão larga, bem pequena</small></div>
+        <div class="spec"><b>Arquivo</b><strong>WebP ou JPG</strong><small>qualidade ~85 %, até 400 KB</small></div>
+        <div class="spec"><b>Textos</b><strong>mín. 40 px de altura</strong><small>na arte de 2800 × 800; a imagem aparece inteira, sem cortes</small></div>
+      </div>
+      <div class="spec-foot">Na tela de um notebook o banner fica com ~400 px de altura e o cliente já vê os atalhos abaixo dele. Medidas menores que 1920 px de largura ficam borradas em monitores grandes.</div>
+    </div>
     <div class="items" id="bannerList"></div>
     <div class="add-bar"><button class="btn btn-primary" onclick="addBanner()">➕ Adicionar banner</button></div>
     <div class="danger-zone">
@@ -711,41 +729,48 @@ select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%
 <div class="notif" id="notif"></div>
 
 <script>
-/* ─── LOGIN ─── */
-const _u = 'RGVwYXJ0YW1lbnRv';
-const _p = 'TGlnaHRAMjI1NQ==';
-function doLogin() {
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  const err = document.getElementById('loginErr');
-  if (u === atob(_u) && p === atob(_p)) {
-    sessionStorage.setItem('fe_auth', '1');
+/* ─── LOGIN ───
+   O painel só funciona com a chave da nuvem (JSONBin). Ela não fica no código do site:
+   é digitada aqui e guardada só neste navegador (sessão, ou "lembrar neste computador"). */
+let JB_MASTER = '';
+function storedKey(){ try{ return sessionStorage.getItem('fe_jbk') || localStorage.getItem('fe_jbk') || ''; }catch(e){ return ''; } }
+async function keyValid(k){
+  try{ const r = await fetch('https://api.jsonbin.io/v3/c', { headers:{ 'X-Master-Key': k } }); return r.ok; }catch(e){ return null; }
+}
+async function doLogin() {
+  const inp = document.getElementById('loginKey'), err = document.getElementById('loginErr');
+  const k = inp.value.trim(); if(!k){ inp.focus(); return; }
+  setLoading(true,'Verificando a chave...');
+  const ok = await keyValid(k); setLoading(false);
+  if (ok === true) {
+    JB_MASTER = k;
+    try{ sessionStorage.setItem('fe_jbk', k); if(document.getElementById('loginRemember').checked) localStorage.setItem('fe_jbk', k); else localStorage.removeItem('fe_jbk'); }catch(e){}
+    try{ sessionStorage.removeItem('fe_auth'); }catch(e){}
     document.getElementById('loginOverlay').style.display = 'none';
-    err.classList.remove('show');
-    init();
+    err.classList.remove('show'); init();
   } else {
-    err.classList.add('show');
-    document.getElementById('loginPass').value = '';
-    document.getElementById('loginPass').focus();
+    err.textContent = ok === null ? 'Sem conexão com a nuvem. Tente novamente.' : 'Chave inválida.';
+    err.classList.add('show'); inp.value=''; inp.focus();
   }
 }
 function doLogout() {
   if (dirty && !confirm('Há alterações não salvas. Sair mesmo assim?')) return;
   dirty = false;
-  sessionStorage.removeItem('fe_auth');
+  try{ sessionStorage.removeItem('fe_jbk'); localStorage.removeItem('fe_jbk'); }catch(e){}
   location.reload();
 }
-document.addEventListener('DOMContentLoaded', () => {
-  if (sessionStorage.getItem('fe_auth') === '1') {
+document.addEventListener('DOMContentLoaded', async () => {
+  try{ sessionStorage.removeItem('fe_auth'); }catch(e){}
+  const k = storedKey();
+  if (k && await keyValid(k) === true) {
+    JB_MASTER = k;
     document.getElementById('loginOverlay').style.display = 'none';
     init();
-  }
-  document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  document.getElementById('loginUser').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginPass').focus(); });
+  } else if (k) { try{ sessionStorage.removeItem('fe_jbk'); localStorage.removeItem('fe_jbk'); }catch(e){} }
+  document.getElementById('loginKey').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 });
 
 /* ─── JSONBIN CONFIG ─── */
-const JB_MASTER = '$2a$10$xjmF/PLn73ijTwlYhUiEjuCR6dtJBluxfnwyLhchx7qnZHkgDi9xe';
 const JB_URL    = 'https://api.jsonbin.io/v3/b';
 const JB_BIN_ID = '69f5596caaba8821975fce30';
 
@@ -1171,18 +1196,18 @@ function slideHTML(b, mobile){
 function bannerPreview(i){
   const b=banners[i];
   return `<div class="pv-wrap">
-    <div class="pv-label"><span>Computador</span><span>proporção 3:1</span></div>
+    <div class="pv-label"><span>Computador</span><span>proporção 3,5:1 · 2800 × 800 px</span></div>
     <div class="pv-box desk"><div class="pv-scale pv-desk-inner">${slideHTML(b,false)}</div></div>
     <div class="pv-row">
       <div class="pv-box mob"><div class="pv-scale pv-mob-inner">${slideHTML(b,true)}</div></div>
-      <div class="pv-note">📱 Celular (4:3).${b.img&&!b.imgMobile?' Sem imagem de celular: a imagem inteira aparece, com fundo desfocado preenchendo as laterais.':''}${b.img?' Use “Enquadramento” para escolher qual parte da imagem fica visível no computador.':''}</div>
+      <div class="pv-note">📱 Celular.${b.img&&!b.imgMobile?' Sem imagem de celular: a imagem inteira aparece, com fundo desfocado preenchendo as laterais.':''}${b.img?' Use “Enquadramento” para escolher qual parte da imagem fica visível no computador.':''}</div>
     </div>
   </div>`;
 }
 function scalePreviews(){
   document.querySelectorAll('.pv-box').forEach(box=>{
     const inner=box.querySelector('.pv-scale'); if(!inner) return;
-    const baseW=box.classList.contains('mob')?343:1200;
+    const baseW=box.classList.contains('mob')?343:1400;
     if(box.clientWidth) inner.style.transform=`scale(${box.clientWidth/baseW})`;
   });
 }
@@ -1198,10 +1223,10 @@ function bannerFields(i){
     <div class="f-group"><label class="f-label">Texto do botão</label><input type="text" value="${esc(b.cta)}" placeholder="Ex: Contrate" oninput="bSet(${i},'cta',this.value)"></div>
     <div class="f-group"><label class="f-label">Ao clicar, levar para</label>${linkSel}</div>`;
   if(isImg) return `
-    <div class="f-group full"><label class="f-label">Imagem para computador <span>*</span> <span style="color:var(--muted);font-weight:500">(qualquer proporção · ex.: 1920 × 1080 px)</span></label>
+    <div class="f-group full"><label class="f-label">Imagem para computador <span>*</span> <span style="color:var(--muted);font-weight:500">(2800 × 800 px · proporção 3,5:1)</span></label>
       <div class="img-field"><input type="text" value="${esc(imgLabel(b.img))}" placeholder="Cole o link da imagem ou envie um arquivo" onchange="bImgUrl(${i},'img',this.value)">
       <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'img',this.files[0])"></label></div></div>
-    <div class="f-group full"><label class="f-label">Imagem para celular <span style="color:var(--muted);font-weight:500">(opcional · 1200 × 900 px)</span></label>
+    <div class="f-group full"><label class="f-label">Imagem para celular <span style="color:var(--muted);font-weight:500">(opcional · 1080 × 1080 ou 1920 × 1080 px)</span></label>
       <div class="img-field"><input type="text" value="${esc(imgLabel(b.imgMobile))}" placeholder="Opcional" onchange="bImgUrl(${i},'imgMobile',this.value)">
       <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="bUpload(${i},'imgMobile',this.files[0])"></label>
       ${b.imgMobile?`<button class="btn btn-danger btn-icon" title="Remover" onclick="bSet(${i},'imgMobile','',true)">✕</button>`:''}</div></div>
@@ -1250,11 +1275,12 @@ async function bUpload(i,k,file){
   if(!file) return;
   try{
     setLoading(true,'Otimizando imagem...');
-    const r = await uploadImage(file, { folder:'banners', name:'banner', maxW:k==='img'?1600:1200, maxH:k==='img'?800:900, kb:70, ghW:k==='img'?2400:1920, ghH:k==='img'?1000:1200, ghKB:380 });
+    const r = await uploadImage(file, { folder:'banners', name:'banner', maxW:k==='img'?1600:1200, maxH:k==='img'?800:900, kb:70, ghW:k==='img'?2800:1920, ghH:k==='img'?1100:1920, ghKB:400 });
     banners[i][k]=r.url; banners[i]._mode='img';
     let extra='';
     if(k==='img'){ banners[i].fit='full'; extra=' · exibida em tela inteira'; }
     markDirty(); renderBanners();
+    if(k==='img'){ const ratio=r.w/r.h; if(Math.abs(ratio-3.5)>0.25){ setTimeout(()=>notify(`⚠️ Esta imagem tem proporção ${ratio.toFixed(2).replace('.',',')}:1. O ideal é 3,5:1 (2800 × 800 px): ${ratio<3.5?'mais alta, ela vai ocupar mais espaço e esconder o que vem abaixo':'mais baixa, ela vai ficar fina demais'}.`,'err'),5800); } }
     notify(r.gh?`Imagem salva no site: ${r.w}×${r.h}px${extra}. Aparece no site ~1 min depois de publicar.`:`Imagem otimizada: ${r.w}×${r.h}px · ${r.kb} KB${extra}`, (!r.gh&&r.kb>90)?'err':'ok');
   }catch(e){ notify('❌ '+e.message,'err'); }
   setLoading(false);
@@ -1303,7 +1329,7 @@ function renderOperators(){
           <div class="f-group"><label class="f-label">Cor da marca</label><input type="color" value="${esc(hexToRgb(o.color)?o.color:'#0078C8')}" oninput="oSet(${i},'color',this.value)"></div>
           <div class="f-group"><label class="f-label">Frase curta</label><input type="text" value="${esc(o.tagline)}" placeholder="Ex: Móvel empresarial" oninput="oSet(${i},'tagline',this.value)"></div>
           <div class="f-group"><label class="f-label">Estilo do bloco</label><select onchange="oSet(${i},'dark',this.value==='1')"><option value="0" ${o.dark?'':'selected'}>Claro (fundo branco)</option><option value="1" ${o.dark?'selected':''}>Escuro (destaque)</option></select></div>
-          <div class="f-group full"><label class="f-label">Logo <span style="color:var(--muted);font-weight:500">(opcional — sem logo, o nome aparece escrito na cor da marca)</span></label>
+          <div class="f-group full"><label class="f-label">Logo <span style="color:var(--muted);font-weight:500">(opcional · PNG transparente, ~600 × 200 px · sem logo, o nome aparece escrito na cor da marca)</span></label>
             <div class="img-field"><input type="text" value="${esc(imgLabel(o.logo))}" placeholder="Link da logo (PNG transparente)" onchange="oLogoUrl(${i},this.value)">
             <label class="btn btn-ghost upload-btn">⬆ Enviar<input type="file" accept="image/*" onchange="oUpload(${i},this.files[0])"></label>
             ${o.logo?`<button class="btn btn-danger btn-icon" title="Remover logo" onclick="oSet(${i},'logo','');renderOperators()">✕</button>`:''}</div></div>
@@ -1477,7 +1503,7 @@ function renderEditor(){
   document.getElementById('edBody').innerHTML=`
   <div>
     <div class="ed-sec">
-      <h4>📸 Fotos <small>a primeira é a principal · fundo branco ou transparente fica melhor · arraste para cá</small></h4>
+      <h4>📸 Fotos <small>quadradas, 1200 × 1200 px · fundo branco ou transparente (PNG/WebP) · a primeira é a principal · arraste para cá</small></h4>
       <div class="photos" id="edPhotos">${photos}
         <label class="ph-add" id="phDrop"><span>＋</span>Adicionar fotos<small style="font-weight:500;color:var(--muted)">pode escolher várias</small><input type="file" accept="image/*" multiple onchange="phUpload(this.files);this.value=''"></label>
       </div>
@@ -1629,7 +1655,7 @@ function renderClients(){
     <div class="client-card">
       <div class="client-logo">${c.logo?`<img src="${esc(imgSrc(c.logo))}" alt="">`:`<span>${esc(c.name||'Logo')}</span>`}</div>
       <div class="f-group"><label class="f-label">Nome da empresa</label><input type="text" value="${esc(c.name)}" oninput="cSet(${i},'name',this.value)"></div>
-      <div class="img-field"><input type="text" value="${esc(imgLabel(c.logo))}" placeholder="Link da logo" onchange="cLogoUrl(${i},this.value)">
+      <div class="img-field"><input type="text" value="${esc(imgLabel(c.logo))}" placeholder="Link da logo (PNG transparente, ~600 × 220 px)" onchange="cLogoUrl(${i},this.value)">
         <label class="btn btn-ghost upload-btn">⬆<input type="file" accept="image/*" onchange="cUpload(${i},this.files[0])"></label></div>
       <div class="row-actions" style="justify-content:flex-end">
         <button class="btn btn-ghost btn-icon" onclick="cMove(${i},-1)" ${i===0?'disabled':''}>←</button>
